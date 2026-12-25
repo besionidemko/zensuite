@@ -27,6 +27,16 @@
   --warning-soft: oklch(0.96 0.04 85);
   --success-ink: oklch(0.44 0.095 155);
   --success-soft: oklch(0.955 0.032 155);
+
+  /* Chosen by people for projects and labels. Always shown next to a name. */
+  --name-gray: oklch(0.6 0.015 235);
+  --name-red: oklch(0.6 0.19 25);
+  --name-orange: oklch(0.66 0.16 50);
+  --name-yellow: oklch(0.72 0.14 85);
+  --name-green: oklch(0.6 0.13 150);
+  --name-teal: oklch(0.6 0.095 195);
+  --name-blue: oklch(0.57 0.15 255);
+  --name-purple: oklch(0.56 0.17 300);
 }
 
 [data-theme='dark'] {
@@ -56,6 +66,15 @@
   --warning-soft: oklch(0.32 0.045 80);
   --success-ink: oklch(0.82 0.1 155);
   --success-soft: oklch(0.31 0.045 158);
+
+  --name-gray: oklch(0.68 0.015 235);
+  --name-red: oklch(0.69 0.17 25);
+  --name-orange: oklch(0.74 0.14 55);
+  --name-yellow: oklch(0.82 0.13 88);
+  --name-green: oklch(0.72 0.14 152);
+  --name-teal: oklch(0.73 0.1 195);
+  --name-blue: oklch(0.7 0.13 255);
+  --name-purple: oklch(0.72 0.14 300);
 }
 
 @theme inline {
@@ -87,4 +106,12 @@
   --color-warning-soft: var(--warning-soft);
   --color-success-ink: var(--success-ink);
   --color-success-soft: var(--success-soft);
+  --color-name-gray: var(--name-gray);
+  --color-name-red: var(--name-red);
+  --color-name-orange: var(--name-orange);
+  --color-name-yellow: var(--name-yellow);
+  --color-name-green: var(--name-green);
+  --color-name-teal: var(--name-teal);
+  --color-name-blue: var(--name-blue);
+  --color-name-purple: var(--name-purple);
 }

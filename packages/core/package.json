@@ -13,10 +13,13 @@
     "@zensuite/contracts": "workspace:*",
     "@zensuite/db": "workspace:*",
     "drizzle-orm": "catalog:",
+    "fractional-indexing": "catalog:",
+    "sanitize-html": "2.19.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/sanitize-html": "2.16.2",
     "@zensuite/config": "workspace:*",
     "typescript": "catalog:",
     "vitest": "catalog:"

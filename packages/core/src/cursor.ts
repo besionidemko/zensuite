@@ -6,7 +6,7 @@ import { DomainError } from './domain-error.ts';
 const nameCursorSchema = z.tuple([z.string(), z.uuid()]);
 const idCursorSchema = z.uuid();
 
-function decode<Value>(cursor: string, schema: z.ZodType<Value>): Value {
+export function decodeCursor<Value>(cursor: string, schema: z.ZodType<Value>): Value {
   try {
     return schema.parse(JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8')));
   } catch {
@@ -14,12 +14,12 @@ function decode<Value>(cursor: string, schema: z.ZodType<Value>): Value {
   }
 }
 
-export function encodeCursor(position: string | [name: string, id: string]) {
+export function encodeCursor(position: string | string[]) {
   return Buffer.from(JSON.stringify(position)).toString('base64url');
 }
 
-export const decodeNameCursor = (cursor: string) => decode(cursor, nameCursorSchema);
-export const decodeIdCursor = (cursor: string) => decode(cursor, idCursorSchema);
+export const decodeNameCursor = (cursor: string) => decodeCursor(cursor, nameCursorSchema);
+export const decodeIdCursor = (cursor: string) => decodeCursor(cursor, idCursorSchema);
 
 /** Queries fetch one row more than the limit; that extra row means another page exists. */
 export function toPage<Row, Item>(

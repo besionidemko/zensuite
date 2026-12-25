@@ -18,6 +18,8 @@ function NavigationLink({
   const link = (
     <Link
       to={item.to}
+      // Home is the start of every address, so only an exact match counts for it.
+      activeOptions={{ exact: item.to === '/', includeSearch: false }}
       {...(onNavigate && { onClick: onNavigate })}
       {...(isCollapsed && { 'aria-label': label })}
       className={clsx(

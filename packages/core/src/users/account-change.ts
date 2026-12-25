@@ -26,7 +26,7 @@ async function loadAccount(database: Database, userId: string) {
 }
 
 export async function changeAccount(
-  { database, actor }: ActorContext,
+  { database, actor, publish }: ActorContext,
   { userId, version, apply }: AccountChange,
 ): Promise<ManagedUser> {
   requirePermission(actor, 'manage_users');
@@ -37,7 +37,7 @@ export async function changeAccount(
     );
   }
 
-  return database.transaction(async (transaction) => {
+  const changed = await database.transaction(async (transaction) => {
     // One change at a time, so two Admins cannot remove each other in the same moment.
     await transaction.execute(sql`SELECT pg_advisory_xact_lock(${ACCOUNT_CHANGE_LOCK_ID})`);
 
@@ -55,6 +55,8 @@ export async function changeAccount(
       .where(eq(users.id, userId));
     return toManagedUser(await loadAccount(transaction, userId));
   });
+  publish({ accessChangedFor: userId });
+  return changed;
 }
 
 /** Call before taking the Admin role, or access, away from an account. */

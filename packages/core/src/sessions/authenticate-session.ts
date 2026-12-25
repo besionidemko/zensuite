@@ -8,11 +8,7 @@ import { hashSessionToken } from './session-token.ts';
 
 export type AuthenticatedSession = { sessionId: string; actor: Actor };
 
-export async function authenticateSession(
-  database: Database,
-  token: string,
-  now = new Date(),
-): Promise<AuthenticatedSession | undefined> {
+async function findValidSession(database: Database, token: string, now: Date) {
   const [session] = await database
     .select({
       id: sessions.id,
@@ -30,6 +26,24 @@ export async function authenticateSession(
         gt(sessions.lastSeenAt, idleCutoff(now)),
       ),
     );
+  return session;
+}
+
+/** Checks a session without counting as activity, for connections that stay open by themselves. */
+export async function readSession(
+  database: Database,
+  token: string,
+): Promise<AuthenticatedSession | undefined> {
+  const session = await findValidSession(database, token, new Date());
+  return session && { sessionId: session.id, actor: createActor(session.userId, session.roles) };
+}
+
+export async function authenticateSession(
+  database: Database,
+  token: string,
+  now = new Date(),
+): Promise<AuthenticatedSession | undefined> {
+  const session = await findValidSession(database, token, now);
   if (!session) return undefined;
 
   if (now.getTime() - session.lastSeenAt.getTime() > LAST_SEEN_PRECISION) {

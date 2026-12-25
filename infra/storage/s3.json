@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "zensuite",
+      "credentials": [{ "accessKey": "zensuite", "secretKey": "zensuite-local" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

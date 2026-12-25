@@ -51,6 +51,7 @@
   --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
   --animate-appear: appear 150ms cubic-bezier(0.2, 0, 0, 1);
   --animate-slide-in: slide-in 200ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-slide-in-end: slide-in-end 200ms cubic-bezier(0.2, 0, 0, 1);
   --animate-breathe: breathe 1.6s ease-in-out infinite;
 
   @keyframes appear {
@@ -63,6 +64,13 @@
   @keyframes slide-in {
     from {
       transform: translateX(-100%);
+    }
+  }
+
+  @keyframes slide-in-end {
+    from {
+      transform: translateX(2rem);
+      opacity: 0;
     }
   }
 

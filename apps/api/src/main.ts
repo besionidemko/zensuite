@@ -1,6 +1,7 @@
 /** Starts the API and shuts it down cleanly when the platform asks. */
 import { Redis } from 'ioredis';
 import { connectDatabase } from '@zensuite/db';
+import { S3Storage } from '@zensuite/integrations/storage';
 import { buildServer } from './build-server.ts';
 import { readConfiguration } from './configuration.ts';
 import { createIdentityProviders } from './features/sign-in/create-identity-providers.ts';
@@ -26,6 +27,7 @@ const dependencies: ServerDependencies = {
   redis,
   database: connection.database,
   identityProviders: createIdentityProviders(configuration),
+  storage: new S3Storage(configuration.storage),
 };
 const server = await buildServer(dependencies, await loadDevelopmentRoutes(dependencies));
 redis.on('error', (error) => server.log.error({ err: error }, 'Redis connection problem'));

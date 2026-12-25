@@ -4,5 +4,6 @@
 @import './tokens/colors.css';
 @import './tokens/scale.css';
 @import './base.css';
+@import './rich-text.css';
 
 @source './**/*.tsx';

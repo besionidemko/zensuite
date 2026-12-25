@@ -20,7 +20,8 @@
     "lint:format": "prettier . --check --cache",
     "format": "prettier . --write --cache",
     "db:migrate": "pnpm --filter @zensuite/db db:migrate",
-    "db:seed": "pnpm --filter @zensuite/db db:seed"
+    "db:seed": "pnpm --filter @zensuite/db db:seed",
+    "storage:prepare": "pnpm --filter @zensuite/integrations storage:prepare"
   },
   "devDependencies": {
     "dependency-cruiser": "18.9.1",

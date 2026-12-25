@@ -1,16 +1,30 @@
 /** Areas of the app and who sees them. Areas appear here only once they exist. */
-import { ScrollText, SlidersHorizontal, UserCog, Users, type LucideIcon } from 'lucide-react';
+import {
+  FolderKanban,
+  House,
+  ListChecks,
+  ScrollText,
+  SlidersHorizontal,
+  UserCog,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import type { LinkProps } from '@tanstack/react-router';
 import type { Capabilities } from '@zensuite/contracts';
 
 export type NavigationItem = {
-  labelKey: 'people' | 'preferences' | 'users' | 'auditLog';
+  labelKey: 'home' | 'myWork' | 'projects' | 'people' | 'preferences' | 'users' | 'auditLog';
   to: NonNullable<LinkProps['to']>;
   icon: LucideIcon;
   capability?: keyof Capabilities;
 };
 
-const workItems: NavigationItem[] = [{ labelKey: 'people', to: '/people', icon: Users }];
+const workItems: NavigationItem[] = [
+  { labelKey: 'home', to: '/', icon: House },
+  { labelKey: 'myWork', to: '/my-work', icon: ListChecks },
+  { labelKey: 'projects', to: '/projects', icon: FolderKanban },
+  { labelKey: 'people', to: '/people', icon: Users },
+];
 
 const settingsItems: NavigationItem[] = [
   { labelKey: 'preferences', to: '/settings/preferences', icon: SlidersHorizontal },

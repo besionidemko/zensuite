@@ -14,18 +14,118 @@ const sizes = {
   phone: { width: 390, height: 844 },
 };
 
+const signedInFor = ({ as = 'administrator' }: Screen) =>
+  as === 'nobody' ? undefined : signedInAs[as];
+
 type Screen = {
   name: string;
   path: string;
-  heading: string;
-  isPublic?: boolean;
+  /** Left out where the page behind it is hidden from screen readers. */
+  heading?: string;
+  /** Nobody is signed in on public pages. */
+  as?: keyof typeof signedInAs | 'nobody';
   /** Opens something on top of the page before looking at it. */
   open?: (page: Page) => Promise<void>;
   onlyOn?: keyof typeof sizes;
 };
 
 const screens: Screen[] = [
-  { name: 'sign-in', path: '/sign-in', heading: 'Sign in to ZenSuite', isPublic: true },
+  { name: 'sign-in', path: '/sign-in', heading: 'Sign in to ZenSuite', as: 'nobody' },
+  { name: 'home', path: '/', heading: 'Hello, Mira', as: 'lead' },
+  { name: 'home-empty', path: '/', heading: 'Hello, Ilir', as: 'administrator' },
+  { name: 'my-work', path: '/my-work', heading: 'My Work', as: 'lead' },
+  { name: 'projects', path: '/projects', heading: 'Projects', as: 'lead' },
+  {
+    name: 'projects-no-match',
+    path: '/projects?search=nothing-like-this',
+    heading: 'Projects',
+    as: 'lead',
+  },
+  { name: 'board', path: '/projects/ZEN/board', heading: 'ZenSuite', as: 'lead' },
+  {
+    name: 'board-lanes',
+    path: '/projects/ZEN/board?lanes=assignee',
+    heading: 'ZenSuite',
+    as: 'lead',
+  },
+  {
+    name: 'board-no-match',
+    path: '/projects/ZEN/board?search=nothing-like-this',
+    heading: 'ZenSuite',
+    as: 'lead',
+  },
+  { name: 'list', path: '/projects/ZEN/list?group=status', heading: 'ZenSuite', as: 'lead' },
+  { name: 'backlog', path: '/projects/ZEN/backlog', heading: 'ZenSuite', as: 'lead' },
+  { name: 'timeline', path: '/projects/ZEN/timeline', heading: 'ZenSuite', as: 'lead' },
+  { name: 'calendar', path: '/projects/ZEN/calendar', heading: 'ZenSuite', as: 'lead' },
+  {
+    name: 'project-settings',
+    path: '/projects/SHOP/settings',
+    heading: 'Adriatic Retail online shop',
+    as: 'lead',
+  },
+  {
+    name: 'task-page',
+    path: '/tasks/ZEN-2',
+    heading: 'See the state of a project on one board',
+    as: 'lead',
+  },
+  {
+    name: 'task-panel',
+    path: '/projects/ZEN/board?task=ZEN-2',
+    heading: 'See the state of a project on one board',
+    as: 'lead',
+  },
+  {
+    name: 'project-not-found',
+    path: '/projects/NOPE/board',
+    heading: 'Page not found',
+    as: 'lead',
+  },
+  {
+    name: 'create-task',
+    path: '/projects/ZEN/board',
+    heading: 'Create task',
+    as: 'lead',
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Create task', exact: true }).click();
+      await page.getByRole('textbox', { name: 'Description' }).waitFor();
+    },
+  },
+  {
+    name: 'create-project',
+    path: '/projects',
+    heading: 'Create project',
+    as: 'lead',
+    open: (page) => page.getByRole('button', { name: 'Create project' }).click(),
+  },
+  {
+    name: 'filters',
+    path: '/projects/ZEN/list',
+    heading: 'Filters',
+    as: 'lead',
+    open: (page) => page.getByRole('button', { name: 'All filters' }).click(),
+  },
+  {
+    name: 'command-palette',
+    path: '/my-work',
+    as: 'lead',
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Search or jump to' }).click();
+      await page.getByRole('combobox').fill('session');
+      await page.getByRole('option', { name: 'ZEN-' }).first().waitFor();
+    },
+  },
+  {
+    name: 'keyboard-shortcuts',
+    path: '/my-work',
+    heading: 'Keyboard shortcuts',
+    as: 'lead',
+    open: async (page) => {
+      await page.getByRole('heading', { name: 'My Work' }).waitFor();
+      await page.keyboard.press('?');
+    },
+  },
   { name: 'people', path: '/people', heading: 'People' },
   { name: 'people-empty', path: '/people?search=nobody-has-this-name', heading: 'People' },
   { name: 'preferences', path: '/settings/preferences', heading: 'Preferences' },
@@ -48,7 +148,7 @@ const screens: Screen[] = [
   },
   { name: 'audit-log', path: '/settings/audit-log', heading: 'Audit log' },
   { name: 'not-found', path: '/no-such-page', heading: 'Page not found' },
-  { name: 'components', path: '/components', heading: 'ZenSuite components', isPublic: true },
+  { name: 'components', path: '/components', heading: 'ZenSuite components', as: 'nobody' },
 ];
 
 async function expectAccessible(page: Page) {
@@ -81,13 +181,15 @@ for (const { screen, theme, size, name } of variants) {
       colorScheme: theme,
       viewport: sizes[size],
       contextOptions: { reducedMotion: 'reduce' },
-      storageState: screen.isPublic ? undefined : signedInAs.administrator,
+      storageState: signedInFor(screen),
     });
 
     test('is accessible and fits the screen', async ({ page }) => {
       await page.goto(screen.path);
       await screen.open?.(page);
-      await expect(page.getByRole('heading', { name: screen.heading })).toBeVisible();
+      if (screen.heading) {
+        await expect(page.getByRole('heading', { name: screen.heading })).toBeVisible();
+      }
       await page.waitForLoadState('networkidle');
       await page.screenshot({ path: join(screenshotDirectory, `${name}.png`) });
       await expectNoSidewaysScrolling(page);

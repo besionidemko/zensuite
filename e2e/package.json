@@ -13,7 +13,9 @@
     "@testcontainers/redis": "12.2.3",
     "@types/node": "catalog:",
     "@zensuite/config": "workspace:*",
+    "@zensuite/contracts": "workspace:*",
     "@zensuite/db": "workspace:*",
+    "@zensuite/integrations": "workspace:*",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }

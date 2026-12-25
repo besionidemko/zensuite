@@ -1,5 +1,4 @@
 /** Company directory: find a colleague, their job and their manager. */
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Page, Person } from '@zensuite/contracts';
 import { Button, MessageState } from '@zensuite/ui';
@@ -19,8 +18,6 @@ type PeoplePageProps = {
 
 export function PeoplePage({ filters, onFiltersChange }: PeoplePageProps) {
   const { t } = useTranslation();
-  // A new key gives the search box a fresh start when the filters are cleared.
-  const [searchKey, setSearchKey] = useState(0);
   const people = usePagedList({
     queryKey: ['people', filters],
     loadPage: (cursor, signal) =>
@@ -47,18 +44,12 @@ export function PeoplePage({ filters, onFiltersChange }: PeoplePageProps) {
     },
   ];
 
-  function clearFilters() {
-    setSearchKey((key) => key + 1);
-    onFiltersChange({});
-  }
-
   return (
     <>
       <PageHeader title={t('people.title')} />
       <FilterSearch
-        key={searchKey}
         label={t('people.search')}
-        initialValue={filters.search ?? ''}
+        value={filters.search ?? ''}
         onSearch={(search) => onFiltersChange({ search })}
         className="mb-4 max-w-sm"
       />
@@ -70,7 +61,7 @@ export function PeoplePage({ filters, onFiltersChange }: PeoplePageProps) {
           <MessageState
             title={t('people.emptyTitle')}
             description={t('people.emptyDescription')}
-            action={<Button onClick={clearFilters}>{t('common.clearFilters')}</Button>}
+            action={<Button onClick={() => onFiltersChange({})}>{t('common.clearFilters')}</Button>}
           />
         }
       />

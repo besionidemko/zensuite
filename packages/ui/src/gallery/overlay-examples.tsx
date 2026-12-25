@@ -60,14 +60,11 @@ export function OverlayExamples() {
           </DialogActions>
         </Dialog>
       )}
-      <Drawer
-        title="Drawer title"
-        closeLabel="Close"
-        open={isDrawerOpen}
-        onOpenChange={setIsDrawerOpen}
-      >
-        <p className="p-4">Drawer content</p>
-      </Drawer>
+      {isDrawerOpen && (
+        <Drawer title="Drawer title" closeLabel="Close" onClose={() => setIsDrawerOpen(false)}>
+          <p className="p-4">Drawer content</p>
+        </Drawer>
+      )}
     </GallerySection>
   );
 }

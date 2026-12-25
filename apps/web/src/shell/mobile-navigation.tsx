@@ -16,15 +16,12 @@ export function MobileNavigation() {
         icon={<MenuIcon aria-hidden size={iconSize.medium} />}
         onClick={() => setIsOpen(true)}
       />
-      <span className="text-lg font-semibold">ZenSuite</span>
-      <Drawer
-        title="ZenSuite"
-        closeLabel={t('common.close')}
-        open={isOpen}
-        onOpenChange={setIsOpen}
-      >
-        <Navigation onNavigate={() => setIsOpen(false)} />
-      </Drawer>
+      <span className="hidden text-lg font-semibold sm:inline">ZenSuite</span>
+      {isOpen && (
+        <Drawer title="ZenSuite" closeLabel={t('common.close')} onClose={() => setIsOpen(false)}>
+          <Navigation onNavigate={() => setIsOpen(false)} />
+        </Drawer>
+      )}
     </div>
   );
 }

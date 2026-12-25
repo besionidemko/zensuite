@@ -50,6 +50,11 @@ export const errorCodes = [
   'domain_not_allowed',
   'sign_in_failed',
   'rate_limited',
+  'project_key_taken',
+  'lead_required',
+  'not_a_member',
+  'invalid_parent',
+  'upload_incomplete',
   'internal',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];

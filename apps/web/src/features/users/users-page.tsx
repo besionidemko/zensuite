@@ -1,5 +1,4 @@
 /** Account administration: who has access, with which roles. */
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ManagedUser } from '@zensuite/contracts';
 import { Badge, Button, MessageState } from '@zensuite/ui';
@@ -74,20 +73,13 @@ function useUserColumns(): TableColumn<ManagedUser>[] {
 
 export function UsersPage({ filters, onFiltersChange }: UsersPageProps) {
   const { t } = useTranslation();
-  // A new key gives the search box a fresh start when the filters are cleared.
-  const [filterKey, setFilterKey] = useState(0);
   const users = useUsers(filters);
   const columns = useUserColumns();
-
-  function clearFilters() {
-    setFilterKey((key) => key + 1);
-    onFiltersChange({});
-  }
 
   return (
     <>
       <PageHeader title={t('users.title')} description={t('users.description')} />
-      <UserFilterBar key={filterKey} filters={filters} onFiltersChange={onFiltersChange} />
+      <UserFilterBar filters={filters} onFiltersChange={onFiltersChange} />
       <PagedTable
         label={t('users.title')}
         list={users}
@@ -96,7 +88,7 @@ export function UsersPage({ filters, onFiltersChange }: UsersPageProps) {
           <MessageState
             title={t('users.emptyTitle')}
             description={t('users.emptyDescription')}
-            action={<Button onClick={clearFilters}>{t('common.clearFilters')}</Button>}
+            action={<Button onClick={() => onFiltersChange({})}>{t('common.clearFilters')}</Button>}
           />
         }
       />

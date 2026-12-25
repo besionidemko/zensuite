@@ -4,14 +4,18 @@
   "type": "module",
   "exports": {
     "./identity": "./src/identity/index.ts",
-    "./identity/fake": "./src/identity/fake-issuer.ts"
+    "./identity/fake": "./src/identity/fake-issuer.ts",
+    "./storage": "./src/storage/index.ts",
+    "./storage/testing": "./src/storage/testing/start-storage.ts"
   },
   "scripts": {
+    "storage:prepare": "tsx --env-file-if-exists=../../.env src/storage/create-bucket.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@zensuite/contracts": "workspace:*",
+    "aws4fetch": "1.0.20",
     "jose": "6.3.1",
     "openid-client": "6.9.1",
     "zod": "catalog:"
@@ -19,6 +23,8 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@zensuite/config": "workspace:*",
+    "testcontainers": "12.2.3",
+    "tsx": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

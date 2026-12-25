@@ -27,7 +27,7 @@ export function UserFilterBar({ filters, onFiltersChange }: UserFilterBarProps) 
     <div className="flex flex-col gap-2 pb-4 md:flex-row">
       <FilterSearch
         label={t('users.search')}
-        initialValue={filters.search ?? ''}
+        value={filters.search ?? ''}
         onSearch={(search) => onFiltersChange({ ...filters, search })}
         className="md:max-w-sm"
       />

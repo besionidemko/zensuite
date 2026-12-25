@@ -12,3 +12,9 @@ export function textOrNothing(candidate: unknown): string | undefined {
   if (typeof candidate === 'number') return String(candidate);
   return typeof candidate === 'string' && candidate !== '' ? candidate : undefined;
 }
+
+const PLAN_DATE = /^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/;
+
+export function planDateOrNothing(candidate: unknown): string | undefined {
+  return typeof candidate === 'string' && PLAN_DATE.test(candidate) ? candidate : undefined;
+}

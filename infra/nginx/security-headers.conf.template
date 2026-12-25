@@ -1,0 +1,9 @@
+# Security headers for every page and file of the web app.
+# Files are stored at another origin, and browsers send and read them there directly.
+# Styles may be inline because the overlay components add a style element while open.
+add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${STORAGE_ORIGIN}; font-src 'self'; connect-src 'self' ${STORAGE_ORIGIN}; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "same-origin" always;
+add_header Permissions-Policy "camera=(), geolocation=(), microphone=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;

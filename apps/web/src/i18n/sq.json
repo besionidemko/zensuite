@@ -8,7 +8,18 @@
     "showMore": "Shfaq më shumë",
     "loading": "Duke u ngarkuar",
     "clearFilters": "Pastro filtrat",
-    "notifications": "Njoftimet"
+    "notifications": "Njoftimet",
+    "find": "Gjej",
+    "nothingFound": "Nuk u gjet asgjë",
+    "clear": "Pastro",
+    "name": "Emri",
+    "description": "Përshkrimi",
+    "color": "Ngjyra",
+    "delete": "Fshi",
+    "restore": "Rikthe",
+    "edit": "Ndrysho",
+    "add": "Shto",
+    "trash": "Koshi"
   },
   "shell": {
     "skipToContent": "Kalo te përmbajtja",
@@ -25,7 +36,10 @@
     "settings": "Cilësimet",
     "preferences": "Parapëlqimet",
     "users": "Llogaritë dhe rolet",
-    "auditLog": "Regjistri i auditimit"
+    "auditLog": "Regjistri i auditimit",
+    "home": "Kreu",
+    "myWork": "Puna ime",
+    "projects": "Projektet"
   },
   "states": {
     "errorTitle": "Kjo nuk u ngarkua",
@@ -33,7 +47,7 @@
     "notFoundDescription": "Lidhja mund të jetë e vjetër ose faqja mund të jetë zhvendosur.",
     "noAccessTitle": "Nuk keni qasje në këtë faqe",
     "noAccessDescription": "Pyetni një administrator nëse ju nevojitet për punën tuaj.",
-    "goToPeople": "Shko te Njerëzit"
+    "goHome": "Shko te kreu"
   },
   "errors": {
     "invalid_request": "Disa vlera nuk janë të vlefshme. Kontrollojini dhe provoni përsëri.",
@@ -41,7 +55,7 @@
     "forbidden": "Nuk keni leje për ta bërë këtë.",
     "untrusted_origin": "Kjo kërkesë u bllokua për siguri. Ringarkoni faqen dhe provoni përsëri.",
     "not_found": "Kjo nuk ekziston më. Ringarkoni faqen.",
-    "stale_version": "Dikush tjetër e ndryshoi këtë llogari ndërsa e kishit hapur. Mbylleni, kontrolloni vlerat e fundit dhe provoni përsëri.",
+    "stale_version": "Dikush tjetër e ndryshoi këtë ndërkohë që e kishit hapur. Shikoni vlerat e fundit dhe provoni përsëri.",
     "own_account_locked": "Nuk mund ta ndryshoni llogarinë tuaj. Kërkojani një administratori tjetër.",
     "last_admin": "ZenSuite ka nevojë për të paktën një administrator aktiv. Caktoni më parë dikë tjetër si administrator.",
     "has_direct_reports": "Ky person ka ende vartës të drejtpërdrejtë. Caktojuni një menaxher të ri para se ta hiqni rolin Menaxher.",
@@ -50,7 +64,12 @@
     "sign_in_failed": "Hyrja nuk përfundoi. Provoni përsëri dhe kontaktoni një administrator nëse vazhdon të ndodhë.",
     "rate_limited": "Shumë kërkesa. Prisni një minutë dhe provoni përsëri.",
     "internal": "Diçka shkoi keq nga ana jonë. Provoni përsëri pas pak.",
-    "network": "ZenSuite nuk u arrit. Kontrolloni lidhjen dhe provoni përsëri."
+    "network": "ZenSuite nuk u arrit. Kontrolloni lidhjen dhe provoni përsëri.",
+    "project_key_taken": "Një projekt tjetër e përdor këtë kod. Zgjidhni një tjetër.",
+    "lead_required": "Projekti ka nevojë për të paktën një drejtues. Caktoni fillimisht dikë tjetër drejtues.",
+    "not_a_member": "Ky person nuk është anëtar i këtij projekti. Shtojeni fillimisht te cilësimet e projektit.",
+    "invalid_parent": "Prindi duhet të jetë një lloj pune më i madh në të njëjtin projekt.",
+    "upload_incomplete": "Skedari nuk mbërriti i plotë. Ngarkojeni përsëri."
   },
   "signIn": {
     "title": "Hyni në ZenSuite",
@@ -157,5 +176,438 @@
     "sessionEnded": "Dolët nga {{device}}",
     "deviceOn": "{{browser}} në {{system}}",
     "unknownDevice": "Pajisje e panjohur"
+  },
+  "tasks": {
+    "fields": {
+      "key": "Kodi",
+      "title": "Titulli",
+      "status": "Statusi",
+      "category": "Faza",
+      "priority": "Prioriteti",
+      "assignee": "Përgjegjësi",
+      "reporter": "Raportuesi",
+      "type": "Lloji",
+      "labels": "Etiketat",
+      "component": "Komponenti",
+      "milestone": "Objektivi",
+      "parent": "Prindi",
+      "dueDate": "Afati",
+      "startDate": "Data e fillimit",
+      "points": "Pikët",
+      "estimate": "Vlerësimi",
+      "description": "Përshkrimi",
+      "checklist": "Lista e hapave",
+      "project": "Projekti"
+    },
+    "categories": {
+      "backlog": "Në pritje",
+      "to_do": "Për t’u bërë",
+      "in_progress": "Në punë",
+      "in_review": "Në shqyrtim",
+      "done": "E përfunduar",
+      "cancelled": "E anuluar"
+    },
+    "types": {
+      "epic": "Epikë",
+      "feature": "Funksionalitet",
+      "story": "Histori",
+      "task": "Detyrë",
+      "bug": "Defekt"
+    },
+    "priorities": {
+      "urgent": "Urgjent",
+      "high": "I lartë",
+      "medium": "Mesatar",
+      "low": "I ulët"
+    },
+    "priorityOf": {
+      "urgent": "Prioritet urgjent",
+      "high": "Prioritet i lartë",
+      "medium": "Prioritet mesatar",
+      "low": "Prioritet i ulët"
+    },
+    "moveSteps": {
+      "top": "Lëviz në krye",
+      "up": "Lëviz lart",
+      "down": "Lëviz poshtë",
+      "bottom": "Lëviz në fund"
+    },
+    "me": "Unë",
+    "unassigned": "Pa përgjegjës",
+    "noValue": "Asnjë",
+    "fieldValue": "{{field}}: {{value}}",
+    "addLabels": "Shto etiketa",
+    "notSaved": "{{key}} nuk u ruajt. {{reason}}",
+    "notAllChanged": "Nuk u ndryshuan, sepse dikush tjetër i ndryshoi më parë: {{keys}}",
+    "deleted_one": "{{key}} u zhvendos në kosh",
+    "deleted_other": "{{count}} detyra u zhvendosën në kosh",
+    "changed_one": "{{count}} detyrë u ndryshua",
+    "changed_other": "{{count}} detyra u ndryshuan",
+    "overdueSince": "Me vonesë që nga",
+    "dueOn": "Afati",
+    "assignedTo": "Përgjegjës: {{name}}",
+    "comments": "Komentet",
+    "files": "Skedarët",
+    "actionsFor": "Veprimet për {{key}}",
+    "moveTo": "Zhvendos te",
+    "openPage": "Hap si faqe",
+    "copyLink": "Kopjo lidhjen",
+    "linkCopied": "Lidhja për {{key}} u kopjua",
+    "linkNotCopied": "Shfletuesi nuk e lejoi kopjimin. Kopjoni adresën e faqes.",
+    "create": "Krijo detyrë",
+    "created": "{{key}} u krijua",
+    "open": "Hap",
+    "needsProject": "Detyrat i përkasin një projekti. Krijoni një projekt ose kërkoni të shtoheni në një të tillë.",
+    "cannotCreateHere": "Mund ta shihni këtë projekt, por jo të shtoni detyra. Zgjidhni një projekt tjetër.",
+    "insideOf": "Pjesë e {{key}}",
+    "details": "Detajet",
+    "discussion": "Diskutimi",
+    "children": "Detyrat brenda",
+    "findTask": "Gjej një detyrë",
+    "findTaskHelp": "Shkruani kodin ose një pjesë të titullit",
+    "removeParent": "Hiq prindin",
+    "estimateHelp": "Për shembull 2h 30m",
+    "continueDraft": "Vazhdo draftin",
+    "noDescription": "Ende pa përshkrim",
+    "descriptionPlaceholder": "Çfarë duhet bërë dhe si do ta dimë që ka përfunduar?",
+    "descriptionChanged": "Dikush e ndryshoi përshkrimin ndërkohë që po shkruanit. Teksti juaj është i ruajtur; ruajtja zëvendëson tekstin e tyre.",
+    "replaceWithMine": "Zëvendëso me timin",
+    "draftDiscarded": "Drafti u hoq",
+    "moveToProject": "Zhvendos në një projekt tjetër",
+    "moveToProjectTitle": "Zhvendos {{key}} në një projekt tjetër",
+    "moveToProjectHelp": "Detyra merr një kod të ri. Statusi, etiketat, komponenti dhe objektivi përputhen sipas emrit kur projekti tjetër i ka.",
+    "noOtherProject": "Nuk ka projekt tjetër ku mund të shtoni detyra.",
+    "move": "Zhvendos",
+    "movedToProject": "{{before}} tani është {{key}}",
+    "inTrash": "Kjo detyrë është në kosh. Fshihet përfundimisht pas {{days}} ditësh.",
+    "panelTitle": "Detyra {{key}}"
+  },
+  "filters": {
+    "title": "Filtrat",
+    "search": "Kërko detyra",
+    "all": "Të gjithë filtrat",
+    "show": "Shfaq rezultatet",
+    "from": "Nga",
+    "to": "Deri",
+    "due": "Afati",
+    "start": "Data e fillimit",
+    "points": "Pikët",
+    "estimate": "Vlerësimi në orë",
+    "parentHelp": "Kodi i detyrës së cilës i përket, për shembull ZEN-12"
+  },
+  "board": {
+    "lanes": "Korsitë",
+    "lanesBy": {
+      "none": "Pa korsi",
+      "assignee": "Sipas përgjegjësit",
+      "priority": "Sipas prioritetit"
+    },
+    "moveHelp": "Tërhiqeni për ta lëvizur, ose përdorni menunë e veprimeve të detyrës.",
+    "moved": "{{key}} u zhvendos te {{status}}",
+    "overLimit": "{{count}} nga {{limit}}, mbi kufirin",
+    "ofLimit": "{{count}} nga {{limit}}",
+    "createIn": "Krijo detyrë te {{status}}"
+  },
+  "list": {
+    "select": "Zgjidh {{key}}",
+    "selection": "Zgjedhja",
+    "bulkActions": "Ndrysho detyrat e zgjedhura",
+    "selected_one": "{{count}} e zgjedhur",
+    "selected_other": "{{count}} të zgjedhura",
+    "clearSelection": "Hiq zgjedhjen",
+    "group": "Grupimi",
+    "groupBy": {
+      "none": "Pa grupe",
+      "status": "Sipas statusit",
+      "assignee": "Sipas përgjegjësit",
+      "priority": "Sipas prioritetit",
+      "type": "Sipas llojit"
+    },
+    "sort": "Renditja",
+    "sortBy": {
+      "rank": "Sipas radhës",
+      "updated": "Ndryshuar së fundi",
+      "created": "Më të rejat",
+      "due": "Afati më i afërt",
+      "priority": "Më urgjentet",
+      "title": "Sipas titullit"
+    }
+  },
+  "views": {
+    "board": "Tabela",
+    "list": "Lista",
+    "backlog": "Në pritje",
+    "timeline": "Afatet",
+    "calendar": "Kalendari",
+    "navigation": "Pamjet e projektit",
+    "saved": "Pamjet e ruajtura",
+    "noneSaved": "Ende nuk ka pamje të ruajtura. Vendosni filtra dhe ruajini këtu për t’u kthyer te ta.",
+    "mine": "Të miat",
+    "shared": "Të ndara me projektin",
+    "save": "Ruaj këtë pamje",
+    "saveDescription": "Ruan pamjen, filtrat, grupimin dhe renditjen aktuale me një emër.",
+    "share": "Ndaje me projektin",
+    "shareDescription": "Të gjithë në projekt mund ta përdorin.",
+    "savedToast": "Pamja “{{name}}” u ruajt",
+    "remove": "Fshi pamjen “{{name}}”",
+    "removed": "Pamja “{{name}}” u fshi",
+    "emptyTitle": "Ende nuk ka detyra",
+    "emptyDescription": "Krijoni detyrën e parë për ta nisur këtë projekt.",
+    "noMatchTitle": "Asnjë detyrë nuk përputhet",
+    "noMatchDescription": "Ndryshoni ose pastroni filtrat për të parë më shumë detyra.",
+    "truncated": "Ka më shumë detyra se sa mund të shfaqë kjo pamje. Përdorni filtrat për t’i ngushtuar."
+  },
+  "projects": {
+    "title": "Projektet",
+    "create": "Krijo projekt",
+    "search": "Kërko projekte",
+    "key": "Kodi",
+    "keyHelp": "Me të nis emri i çdo detyre, për shembull {{example}}. Nuk mund të ndryshohet më vonë.",
+    "keyRule": "2 deri në 10 shkronja ose shifra, duke filluar me shkronjë",
+    "lead": "Drejtuesi",
+    "client": "Klienti",
+    "status": "Statusi",
+    "endDate": "Data e përfundimit",
+    "statuses": {
+      "planned": "I planifikuar",
+      "active": "Aktiv",
+      "on_hold": "I pezulluar",
+      "completed": "I përfunduar"
+    },
+    "roles": {
+      "lead": "Drejtues",
+      "contributor": "Kontribues",
+      "viewer": "Shikues"
+    },
+    "progress": "{{done}} nga {{total}} të përfunduara",
+    "emptyTitle": "Ende nuk ka projekte",
+    "emptyCanCreate": "Krijoni një projekt për të nisur planifikimin me ekipin.",
+    "emptyAskLead": "Kërkojini një drejtuesi projekti t’ju shtojë në një projekt.",
+    "noMatchTitle": "Asnjë projekt nuk përputhet",
+    "noMatchDescription": "Kontrolloni drejtshkrimin ose provoni një fjalë më të shkurtër.",
+    "trashDescription": "Projektet e fshira mund të rikthehen për {{days}} ditë.",
+    "delete": "Fshi projektin",
+    "deleteDescription": "Projekti dhe detyrat e tij zhvendosen në kosh dhe mund të rikthehen për {{days}} ditë.",
+    "deleted": "{{name}} u zhvendos në kosh"
+  },
+  "projectSettings": {
+    "saved": "Cilësimet u ruajtën",
+    "details": "Detajet",
+    "members": "Anëtarët",
+    "membersDescription": "Drejtuesit menaxhojnë projektin, kontribuesit ndryshojnë detyrat, shikuesit lexojnë dhe komentojnë.",
+    "roleOf": "Roli i {{name}}",
+    "addMember": "Shto anëtar",
+    "choosePerson": "Zgjidhni një person",
+    "workflow": "Rrjedha e punës",
+    "workflowDescription": "Kolonat e tabelës, sipas radhës. Raportet përdorin fazën, ndaj emrat i zgjidhni ju.",
+    "addStatus": "Shto status",
+    "wipLimit": "Kufiri",
+    "noLimit": "Pa kufi",
+    "needsBasicStatuses": "Mbani të paktën një status në secilën nga fazat Për t’u bërë dhe E përfunduar.",
+    "moveTasksFrom": "Zhvendos detyrat nga {{name}} te",
+    "labelsDescription": "Fjalë të shkurtra për të gjetur detyrat, në të gjitha fazat.",
+    "addLabel": "Shto etiketë",
+    "components": "Komponentët",
+    "componentsDescription": "Pjesët e produktit të cilave u përkasin detyrat.",
+    "addComponent": "Shto komponent",
+    "milestones": "Objektivat",
+    "milestonesDescription": "Datat drejt të cilave punon ekipi.",
+    "addMilestone": "Shto objektiv",
+    "moveUp": "Lëviz lart {{name}}",
+    "moveDown": "Lëviz poshtë {{name}}",
+    "remove": "Hiq {{name}}",
+    "none": "Ende nuk ka asgjë këtu",
+    "readOnly": "Vetëm drejtuesit e projektit mund t’i ndryshojnë këto cilësime."
+  },
+  "trash": {
+    "empty": "Koshi është bosh",
+    "description": "Detyrat e fshira mund të rikthehen për {{days}} ditë."
+  },
+  "colors": {
+    "gray": "Gri",
+    "red": "E kuqe",
+    "orange": "Portokalli",
+    "yellow": "E verdhë",
+    "green": "E gjelbër",
+    "teal": "Bruz",
+    "blue": "Blu",
+    "purple": "Vjollcë"
+  },
+  "checklist": {
+    "textOf": "Hapi: {{text}}",
+    "remove": "Hiq hapin: {{text}}",
+    "add": "Shto hap"
+  },
+  "relations": {
+    "title": "Detyra të lidhura",
+    "add": "Shto detyrë të lidhur",
+    "kind": "Lidhja",
+    "kinds": {
+      "blocks": "Bllokon",
+      "blocked_by": "Bllokohet nga",
+      "relates_to": "Lidhet me",
+      "duplicates": "Dublikon",
+      "duplicated_by": "Dublikohet nga"
+    },
+    "remove": "Hiq lidhjen me {{key}}"
+  },
+  "files": {
+    "add": "Shto skedarë",
+    "none": "Ende nuk ka skedarë. Lëshojini këtu ose zgjidhini.",
+    "delete": "Fshi {{name}}",
+    "deleteTitle": "Të fshihet {{name}}?",
+    "deleteDescription": "Skedari fshihet përfundimisht dhe nuk mund të rikthehet.",
+    "wrongType": "{{name}} nuk u shtua. Lejohen imazhe, PDF, Office, tekst, ZIP dhe MP4.",
+    "tooLarge": "{{name}} nuk u shtua. Skedarët mund të jenë deri në 50 MB.",
+    "empty": "{{name}} nuk u shtua sepse është bosh.",
+    "failed": "{{name}} nuk u shtua. {{reason}}"
+  },
+  "comments": {
+    "write": "Shkruaj një koment",
+    "placeholder": "Shkruani një koment. Përdorni @ për të përmendur dikë.",
+    "send": "Dërgo",
+    "edit": "Ndrysho komentin",
+    "edited": "i ndryshuar",
+    "actions": "Veprimet e komentit",
+    "deleted": "Komenti u fshi",
+    "react": "Shto reagim",
+    "reactedBy": "{{reaction}}: {{names}}",
+    "reactions": {
+      "thumbs_up": "Dakord",
+      "heart": "Më pëlqen shumë",
+      "celebrate": "Urime",
+      "eyes": "Po e shoh",
+      "check": "U krye"
+    }
+  },
+  "activity": {
+    "title": "Aktiviteti",
+    "created": "krijoi detyrën",
+    "deleted": "e zhvendosi detyrën në kosh",
+    "restored": "e riktheu detyrën",
+    "changed": "ndryshoi {{field}} nga {{before}} në {{after}}",
+    "set": "vendosi {{field}}: {{after}}",
+    "removed": "hoqi {{before}} nga {{field}}",
+    "edited": "ndryshoi {{field}}",
+    "fields": {
+      "title": "titullin",
+      "description": "përshkrimin",
+      "type": "llojin",
+      "status": "statusin",
+      "priority": "prioritetin",
+      "assignee": "përgjegjësin",
+      "reporter": "raportuesin",
+      "parent": "prindin",
+      "component": "komponentin",
+      "milestone": "objektivin",
+      "labels": "etiketat",
+      "points": "pikët",
+      "estimate": "vlerësimin",
+      "start_date": "datën e fillimit",
+      "due_date": "afatin",
+      "project": "projektin",
+      "checklist": "listën e hapave",
+      "attachment": "skedarët",
+      "relation": "detyrat e lidhura"
+    }
+  },
+  "watching": {
+    "by": "Ndiqet nga {{names}}",
+    "nobody": "Nuk e ndjek askush",
+    "start": "Ndiq",
+    "stop": "Mos e ndiq më"
+  },
+  "editor": {
+    "formatting": "Formatimi i tekstit",
+    "mention": "Përmend dikë",
+    "formats": {
+      "bold": "I trashë",
+      "italic": "I pjerrët",
+      "code": "Kod",
+      "heading": "Titull",
+      "bulletList": "Listë me pika",
+      "orderedList": "Listë me numra",
+      "blockquote": "Citim",
+      "codeBlock": "Bllok kodi"
+    }
+  },
+  "live": {
+    "taskChanged": "{{key}} ndryshoi: {{title}}, {{status}}"
+  },
+  "dates": {
+    "previousMonth": "Muaji i kaluar",
+    "nextMonth": "Muaji tjetër",
+    "today": "Sot"
+  },
+  "calendar": {
+    "more_one": "{{count}} tjetër",
+    "more_other": "{{count}} të tjera",
+    "emptyTitle": "Asgjë nuk ka afat këtë muaj",
+    "emptyDescription": "Detyrat me afat shfaqen në ditën e tyre."
+  },
+  "timeline": {
+    "emptyTitle": "Këtu nuk ka asgjë të planifikuar",
+    "emptyDescription": "Detyrat me datë fillimi ose afat shfaqen si shirita."
+  },
+  "backlog": {
+    "summary_one": "{{count}} detyrë, {{points}} pikë",
+    "summary_other": "{{count}} detyra, {{points}} pikë"
+  },
+  "myWork": {
+    "description": "Detyrat e hapura që ju janë caktuar, nga çdo projekt.",
+    "emptyTitle": "Nuk ju është caktuar asgjë",
+    "emptyDescription": "Detyrat që ju caktohen shfaqen këtu, sipas afatit më të afërt.",
+    "groups": {
+      "overdue": "Me vonesë",
+      "today": "Sot",
+      "thisWeek": "Këtë javë",
+      "later": "Më vonë",
+      "noDate": "Pa afat"
+    }
+  },
+  "home": {
+    "title": "Përshëndetje, {{name}}",
+    "myTasks": "Detyrat e mia të radhës",
+    "allMyTasks": "Të gjitha detyrat e mia",
+    "myProjects": "Projektet e mia",
+    "allProjects": "Të gjitha projektet",
+    "noProjects": "Ende nuk jeni në asnjë projekt.",
+    "openTasks_one": "{{count}} e hapur",
+    "openTasks_other": "{{count}} të hapura",
+    "recent": "Njoftimet e fundit"
+  },
+  "notifications": {
+    "empty": "Ende nuk ka njoftime",
+    "unread": "I ri",
+    "markAllRead": "Shëno të gjitha si të lexuara",
+    "open_one": "Njoftimet, {{count}} i ri",
+    "open_other": "Njoftimet, {{count}} të reja",
+    "kinds": {
+      "assigned": "{{name}} ju caktoi {{key}} {{title}}",
+      "mentioned": "{{name}} ju përmendi te {{key}} {{title}}",
+      "commented": "{{name}} komentoi te {{key}} {{title}}",
+      "status_changed": "{{name}} ndryshoi statusin e {{key}} {{title}}"
+    }
+  },
+  "palette": {
+    "title": "Kërkimi dhe komandat",
+    "open": "Kërko ose shko te",
+    "placeholder": "Kërko detyra, projekte dhe njerëz",
+    "results": "Rezultatet",
+    "nothingFound": "Nuk u gjet asgjë për “{{text}}”",
+    "tasks": "Detyrat",
+    "actions": "Komandat",
+    "places": "Shko te"
+  },
+  "shortcuts": {
+    "title": "Shkurtoret e tastierës",
+    "palette": "Kërkimi dhe komandat",
+    "search": "Kërko",
+    "create": "Krijo detyrë",
+    "move": "Lëviz mes detyrave",
+    "open": "Hap detyrën",
+    "send": "Dërgo ose ruaj atë që po shkruani",
+    "close": "Mbyll atë që është hapur",
+    "help": "Shfaq këto shkurtore"
   }
 }

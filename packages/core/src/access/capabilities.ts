@@ -5,6 +5,7 @@ import { isPermitted } from './is-permitted.ts';
 
 export function capabilitiesOf(actor: Actor): Capabilities {
   return {
+    createProjects: isPermitted(actor, 'create_projects'),
     manageUsers: isPermitted(actor, 'manage_users'),
     viewAuditLog: isPermitted(actor, 'view_audit_log'),
   };

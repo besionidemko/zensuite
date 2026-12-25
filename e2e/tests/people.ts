@@ -6,6 +6,9 @@ import type { Page } from '@playwright/test';
 export const people = {
   administrator: 'Ilir Krasniqi',
   member: 'Fatos Lika',
+  lead: 'Mira Leka',
+  planner: 'Besnik Shehu',
+  colleague: 'Ana Prifti',
   gainsRole: 'Sara Kola',
   losesAccess: 'Luan Meta',
   changesPreferences: 'Nora Zeka',
@@ -16,6 +19,9 @@ export const people = {
 export const signedInAs = {
   administrator: join(import.meta.dirname, '../test-results/administrator.json'),
   member: join(import.meta.dirname, '../test-results/member.json'),
+  lead: join(import.meta.dirname, '../test-results/lead.json'),
+  planner: join(import.meta.dirname, '../test-results/planner.json'),
+  colleague: join(import.meta.dirname, '../test-results/colleague.json'),
 };
 
 export async function signIn(page: Page, fullName: string, path = '/people') {

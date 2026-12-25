@@ -12,7 +12,7 @@ const distDirectory = join(import.meta.dirname, '../dist');
 const firstPageModules = [
   'index.html',
   'src/routes/_app.tsx?tsr-split=component',
-  'src/routes/_app/people.tsx?tsr-split=component',
+  'src/routes/_app/index.tsx?tsr-split=component',
   'src/i18n/en.json',
 ];
 

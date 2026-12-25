@@ -8,7 +8,7 @@ import { DomainError } from '../domain-error.ts';
 
 /** People can end only their own sessions here; others' sessions look as if they do not exist. */
 export async function endOwnSession(
-  { database, actor, requestId }: ActorContext,
+  { database, actor, requestId, publish }: ActorContext,
   sessionId: string,
 ) {
   await database.transaction(async (transaction) => {
@@ -25,10 +25,11 @@ export async function endOwnSession(
       targetUserId: actor.userId,
     });
   });
+  publish({ accessChangedFor: actor.userId });
 }
 
 export async function endAllSessionsOfUser(
-  { database, actor, requestId }: ActorContext,
+  { database, actor, requestId, publish }: ActorContext,
   userId: string,
 ) {
   requirePermission(actor, 'manage_users');
@@ -48,4 +49,5 @@ export async function endAllSessionsOfUser(
       after: { endedSessions: ended.length },
     });
   });
+  publish({ accessChangedFor: userId });
 }

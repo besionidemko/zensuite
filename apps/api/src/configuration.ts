@@ -1,5 +1,6 @@
 /** Reads and validates every environment variable the API uses, failing at startup when one is wrong. */
 import * as z from 'zod';
+import { storageEnvironment, toStorageOptions } from '@zensuite/integrations/storage';
 
 const commaSeparated = z
   .string()
@@ -35,6 +36,7 @@ const environmentSchema = z.object({
   MICROSOFT_CLIENT_ID: optionalText,
   MICROSOFT_CLIENT_SECRET: optionalText,
   DEVELOPMENT_SIGN_IN: z.stringbool().default(false),
+  ...storageEnvironment,
 });
 
 const consistentEnvironmentSchema = environmentSchema.superRefine((environment, context) => {
@@ -92,5 +94,6 @@ export function readConfiguration(environment: NodeJS.ProcessEnv) {
           }
         : undefined,
     developmentSignIn: values.DEVELOPMENT_SIGN_IN,
+    storage: toStorageOptions(values),
   };
 }

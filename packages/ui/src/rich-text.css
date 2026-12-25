@@ -1,0 +1,84 @@
+/* Look of formatted text, the same while writing it and while reading it. */
+@layer components {
+  .rich-text {
+    overflow-wrap: anywhere;
+  }
+
+  .rich-text > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .rich-text :is(h1, h2, h3) {
+    font-weight: 600;
+  }
+
+  .rich-text h1 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
+
+  .rich-text h2 {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+
+  .rich-text ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .rich-text ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+
+  .rich-text blockquote {
+    border-left: 2px solid var(--line-control);
+    color: var(--ink-muted);
+    padding-left: 0.75rem;
+  }
+
+  .rich-text code {
+    background: var(--surface-hover);
+    border-radius: var(--radius-sm);
+    padding: 0.125rem 0.25rem;
+  }
+
+  .rich-text pre {
+    background: var(--surface-hover);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+
+  .rich-text pre code {
+    padding: 0;
+  }
+
+  .rich-text hr {
+    border-color: var(--line);
+  }
+
+  .rich-text a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .rich-text [data-type='mention'] {
+    background: var(--surface-selected);
+    border-radius: var(--radius-sm);
+    color: var(--accent-ink);
+    font-weight: 500;
+    padding: 0.0625rem 0.25rem;
+  }
+
+  /* Shown by the editor while nothing has been written. */
+  .rich-text p.is-editor-empty:first-child::before {
+    color: var(--ink-muted);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+}

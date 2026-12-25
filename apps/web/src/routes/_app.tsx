@@ -2,9 +2,12 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { ApiError } from '../api/api-error.ts';
 import { currentUserQuery } from '../api/current-user.ts';
+import { textOrNothing } from '../one-of.ts';
 import { AppShell } from '../shell/app-shell.tsx';
 
 export const Route = createFileRoute('/_app')({
+  /** An open task is part of the address of every page, so it can be shared and reloaded. */
+  validateSearch: (search): { task?: string | undefined } => ({ task: textOrNothing(search.task) }),
   beforeLoad: async ({ context, location }) => {
     try {
       await context.queryClient.query({ ...currentUserQuery, staleTime: 'static' });

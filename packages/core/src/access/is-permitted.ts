@@ -1,4 +1,5 @@
 /** The single place that decides whether someone may do something. Denies by default. */
+import type { ProjectRole } from '@zensuite/contracts';
 import { DomainError } from '../domain-error.ts';
 import type { Actor } from './actor.ts';
 import {
@@ -7,8 +8,6 @@ import {
   type PermissionAction,
   type Reach,
 } from './role-permissions.ts';
-
-export type ProjectRole = 'lead' | 'contributor' | 'viewer';
 
 /** Facts about the record being acted on. Leave out what does not apply. */
 export type PermissionSubject = {
@@ -19,7 +18,7 @@ export type PermissionSubject = {
   /** Who leads the project the record belongs to. */
   projectLeadId?: string;
   /** The actor's own role in that project. */
-  projectRole?: ProjectRole;
+  projectRole?: ProjectRole | undefined;
 };
 
 function reaches(reach: Reach, actor: Actor, subject: PermissionSubject): boolean {
@@ -32,7 +31,11 @@ function reaches(reach: Reach, actor: Actor, subject: PermissionSubject): boolea
       return subject.approverId === actor.userId;
     case 'direct_reports_and_led_projects':
       return subject.approverId === actor.userId || subject.projectLeadId === actor.userId;
-    case 'project_role':
+    case 'project_member':
+      return subject.projectRole !== undefined;
+    case 'project_lead':
+      return subject.projectRole === 'lead';
+    case 'project_editor':
       return subject.projectRole === 'lead' || subject.projectRole === 'contributor';
     case 'nobody':
       return false;

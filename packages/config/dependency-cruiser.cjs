@@ -14,7 +14,8 @@ const allowedPackages = {
   'apps/web': ['packages/contracts', 'packages/ui'],
   'apps/api': ['packages/contracts', 'packages/db', 'packages/core', 'packages/integrations'],
   'apps/worker': ['packages/contracts', 'packages/db', 'packages/core', 'packages/integrations'],
-  e2e: ['packages/contracts', 'packages/db'],
+  // Of the integrations only the storage that tests start.
+  e2e: ['packages/contracts', 'packages/db', 'packages/integrations/src/storage/testing'],
 };
 
 const frameworks = [

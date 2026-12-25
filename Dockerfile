@@ -8,6 +8,7 @@ USER node
 WORKDIR /app
 ENV npm_config_store_dir=/pnpm-store
 COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --chown=node:node patches ./patches
 # The store stays in a build cache, so the image holds each package only once.
 RUN --mount=type=cache,id=zensuite-pnpm,target=/pnpm-store,uid=1000,gid=1000 pnpm fetch
 COPY --chown=node:node . .
@@ -50,8 +51,10 @@ CMD ["node", "--enable-source-maps", "main.js"]
 FROM alpine:3.24 AS web
 RUN apk upgrade --no-cache && apk add --no-cache nginx gettext-envsubst
 ENV API_ADDRESS=api:4310
-COPY infra/nginx/ /etc/nginx/
+# Set STORAGE_ORIGIN to the origin of STORAGE_PUBLIC_URL, so browsers may use it.
+COPY infra/nginx/start.sh /usr/local/bin/start-web
+COPY infra/nginx/*.template /etc/nginx/
 COPY --from=build /app/apps/web/dist /srv/web
 USER 1000
 EXPOSE 8080
-CMD ["sh", "-c", "envsubst '$API_ADDRESS' < /etc/nginx/nginx.conf.template > /tmp/nginx.conf && exec nginx -e /dev/stderr -c /tmp/nginx.conf"]
+CMD ["sh", "/usr/local/bin/start-web"]

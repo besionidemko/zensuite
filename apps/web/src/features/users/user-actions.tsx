@@ -3,7 +3,7 @@ import { Ellipsis } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ManagedUser } from '@zensuite/contracts';
-import { Button, iconSize, Menu, MenuItem, MenuSeparator, useToast } from '@zensuite/ui';
+import { IconButton, iconSize, Menu, MenuItem, MenuSeparator, useToast } from '@zensuite/ui';
 import { apiErrorCodeOf } from '../../api/api-error.ts';
 import { EndSessionsDialog } from './end-sessions-dialog.tsx';
 import { RolesDialog } from './roles-dialog.tsx';
@@ -43,13 +43,10 @@ export function UserActions({ user }: { user: ManagedUser }) {
     <>
       <Menu
         trigger={
-          <Button
-            variant="quiet"
-            aria-label={t('users.openActions', names)}
-            className="w-control px-0"
-          >
-            <Ellipsis aria-hidden size={iconSize.medium} />
-          </Button>
+          <IconButton
+            label={t('users.openActions', names)}
+            icon={<Ellipsis aria-hidden size={iconSize.medium} />}
+          />
         }
       >
         <MenuItem onSelect={() => setOpenDialog('roles')}>{t('users.changeRoles')}</MenuItem>

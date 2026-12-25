@@ -99,6 +99,25 @@ describe('role table', () => {
   );
 });
 
+describe('project access', () => {
+  const projectRoles = ['lead', 'contributor', 'viewer', undefined] as const;
+  const allowedRoles = (role: GlobalRole, action: PermissionAction) =>
+    projectRoles.filter((projectRole) => isPermitted(actorWith(role), action, { projectRole }));
+
+  it('lets Admins see and manage every project, member or not', () => {
+    expect(allowedRoles('admin', 'view_project')).toEqual([...projectRoles]);
+    expect(allowedRoles('admin', 'manage_project')).toEqual([...projectRoles]);
+  });
+
+  it.each(['hr', 'manager', 'member'] as const)(
+    'lets %s see only their own projects and manage only those they lead',
+    (role) => {
+      expect(allowedRoles(role, 'view_project')).toEqual(['lead', 'contributor', 'viewer']);
+      expect(allowedRoles(role, 'manage_project')).toEqual(['lead']);
+    },
+  );
+});
+
 describe('combined roles', () => {
   it('adds the permissions of every role held', () => {
     const actor = createActor(ACTOR_ID, ['admin', 'manager']);

@@ -3,6 +3,7 @@ import { ControlExamples } from './control-examples.tsx';
 import { FeedbackExamples } from './feedback-examples.tsx';
 import { FoundationExamples } from './foundation-examples.tsx';
 import { OverlayExamples } from './overlay-examples.tsx';
+import { WorkExamples } from './work-examples.tsx';
 
 export function ComponentGallery() {
   return (
@@ -12,6 +13,7 @@ export function ComponentGallery() {
       <ControlExamples />
       <FeedbackExamples />
       <OverlayExamples />
+      <WorkExamples />
     </main>
   );
 }

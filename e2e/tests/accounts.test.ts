@@ -43,7 +43,7 @@ test.describe('administrator', () => {
     await page.getByRole('menuitem', { name: 'Deactivate' }).click();
     await expect(visibleText(row, 'Deactivated')).toBeVisible();
 
-    await theirPage.getByRole('link', { name: 'Preferences' }).click();
+    // Their page is open and hears at once that the session is gone, without a click.
     await expect(theirPage.getByText('Your session has ended. Sign in again.')).toBeVisible();
     await expect(theirPage).toHaveURL(/\/sign-in/);
     await theirBrowser.close();

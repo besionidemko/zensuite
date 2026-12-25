@@ -7,9 +7,15 @@ import Fastify, { type FastifyInstance, type FastifyPluginAsync } from 'fastify'
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { DomainError } from '@zensuite/core';
 import { auditRoutes } from './features/audit/routes.ts';
+import { registerLive } from './features/live/register-live.ts';
+import { liveRoutes } from './features/live/routes.ts';
 import { meRoutes } from './features/me/routes.ts';
+import { notificationRoutes } from './features/notifications/routes.ts';
 import { peopleRoutes } from './features/people/routes.ts';
+import { projectRoutes, trashedProjectRoutes } from './features/projects/routes.ts';
+import { searchRoutes } from './features/search/routes.ts';
 import { signInRoutes } from './features/sign-in/routes.ts';
+import { taskRoutes } from './features/tasks/routes.ts';
 import { usersRoutes } from './features/users/routes.ts';
 import { registerApiDocumentation } from './plugins/api-documentation.ts';
 import { registerAuthentication } from './plugins/authentication.ts';
@@ -63,6 +69,7 @@ export async function buildServer(dependencies: ServerDependencies, options: Ser
   registerHealthChecks(server, dependencies);
   await registerSafety(server, dependencies);
   await registerApiDocumentation(server);
+  const { connections, publish } = await registerLive(server, dependencies);
 
   await server.register(
     async (api) => {
@@ -77,11 +84,17 @@ export async function buildServer(dependencies: ServerDependencies, options: Ser
       }
 
       await api.register(async (signedIn) => {
-        registerAuthentication(signedIn, dependencies);
+        registerAuthentication(signedIn, dependencies, publish);
         await signedIn.register(meRoutes(configuration), { prefix: '/me' });
         await signedIn.register(peopleRoutes, { prefix: '/people' });
         await signedIn.register(usersRoutes, { prefix: '/users' });
         await signedIn.register(auditRoutes, { prefix: '/audit-events' });
+        await signedIn.register(projectRoutes, { prefix: '/projects' });
+        await signedIn.register(trashedProjectRoutes, { prefix: '/trashed-projects' });
+        await signedIn.register(taskRoutes(dependencies.storage), { prefix: '/tasks' });
+        await signedIn.register(searchRoutes, { prefix: '/search' });
+        await signedIn.register(notificationRoutes, { prefix: '/notifications' });
+        await signedIn.register(liveRoutes(configuration, connections), { prefix: '/live' });
         signedIn.get('/openapi.json', { schema: { hide: true } }, () => server.swagger());
       });
     },

@@ -8,6 +8,13 @@ The role table of the specification is data in [`role-permissions.ts`](../packag
 - Admins do not see employee records. HR does not manage accounts.
 - "Direct reports" follows the manager set on each person.
 
+## Projects
+
+- A project has a Lead, Contributors and Viewers. Leads change its settings, Contributors change tasks, Viewers read and comment.
+- Admins see and manage every project. To change tasks they need to be members, like everyone else.
+- People outside a project get "not found", never "not allowed", so they do not learn that it exists.
+- Task keys, search results, live updates, notifications and file addresses all go through the same check.
+
 ## Changing the table
 
 1. Change the cell in `role-permissions.ts` and the expected value in `role-table.test.ts`.

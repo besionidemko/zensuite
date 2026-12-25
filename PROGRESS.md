@@ -2,7 +2,7 @@
 
 Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the phase that delivers it. `[x]` means built and checked. Integration work without live credentials is marked "built, not verified live".
 
-**Current phase:** 1 is complete and waits for review. Phase 2 has not started.
+**Current phase:** 1 and 2 are complete. Phase 3 has not started.
 
 ## Rules for every phase
 
@@ -18,7 +18,7 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 
 - [x] Monorepo: pnpm workspaces, Turborepo, strict TypeScript
 - [x] Lint: file header check, import boundaries, no circular imports, no `any`, unused exports
-- [x] CI: lint, types, tests, build, image scan, dependency scan, secret scan (each step run locally; the workflow itself has not run on GitHub yet)
+- [x] CI: lint, types, tests, build, image scan, dependency scan, secret scan (ran and passed on GitHub for phase 1)
 - [x] Docker: `docker compose up` for local use, small non-root production images, migrations as a separate job
 - [x] PostgreSQL schema and SQL migrations with Drizzle; `pnpm db:seed`
 - [x] Design tokens: color, type, spacing, radius, elevation, motion; light and dark; comfortable and compact
@@ -42,31 +42,33 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 
 ## Phase 2: Projects and tasks
 
-- [ ] Projects: name, unique key, description, color, status, client, lead, members, dates, milestones, linked repos
-- [ ] Project roles: Lead, Contributor, Viewer; API tests for the project rows of the role table
-- [ ] Configurable workflow; statuses belong to a fixed category; automations and reports use the category
-- [ ] Task keys never reused and still resolving after a move
-- [ ] Task types with parent and child hierarchy
-- [ ] Task fields: title, description, status, priority, assignee, reporter, labels, component, sprint, milestone, points, estimate, due date
-- [ ] Checklists, attachments, comments with mentions and reactions, watchers
-- [ ] Relations: blocks, blocked by, relates to, duplicates
-- [ ] Full activity history
-- [ ] Views: board (drag and drop, swimlanes, WIP limits), list (inline editing, grouping, bulk edit), backlog, timeline, calendar
-- [ ] Filters on every field; personal and shared saved views; state in the URL
-- [ ] My Work across projects
-- [ ] Search across tasks, comments, projects and people: permission-aware, typo-tolerant, exact key first
-- [ ] Realtime over WebSocket through Redis, patching the cache
-- [ ] Command palette and shortcuts (`C`, `/`, `?`, arrows, `Enter`), disabled while typing
-- [ ] Task side panel with its own URL and a full-page option
-- [ ] Home: my tasks (later phases add sprint, hours, who is off, approvals)
-- [ ] Creating a task needs only a title; undo instead of confirmation; drafts kept
-- [ ] Inline editing with optimistic updates and rollback; drag alternatives; screen-reader announcements
-- [ ] Optimistic concurrency on edits; 30-day trash for tasks and projects
-- [ ] Files: S3-compatible storage, presigned uploads, type and size limits, short-lived URLs, separate origin
-- [ ] Rich text sanitized on the server; SSRF guard for user-supplied URLs
-- [ ] In-app notifications
-- [ ] Cursor pagination, no N+1 queries, virtualized lists, prefetch on hover
-- [ ] _Acceptance:_ two browsers see changes within a second; 500-task board meets its budget
+- [x] Projects: name, unique key, description, color, status, client, lead, members, dates, milestones
+- [ ] Linked repos of a project: arrive with Azure Repos in phase 4 and GitHub in phase 7
+- [x] Project roles: Lead, Contributor, Viewer; API tests for the project rows of the role table
+- [x] Configurable workflow; statuses belong to a fixed category; automations and reports use the category
+- [x] Task keys never reused and still resolving after a move
+- [x] Task types with parent and child hierarchy
+- [x] Task fields: title, description, status, priority, assignee, reporter, labels, component, milestone, points, estimate, due date (the sprint field arrives with sprints in phase 3)
+- [x] Checklists, attachments, comments with mentions and reactions, watchers
+- [x] Relations: blocks, blocked by, relates to, duplicates
+- [x] Full activity history
+- [x] Views: board (drag and drop, swimlanes, WIP limits), list (inline editing, grouping, bulk edit), backlog, timeline, calendar
+- [x] Filters on every field; personal and shared saved views; state in the URL
+- [x] My Work across projects
+- [x] Search across tasks, comments, projects and people: permission-aware, typo-tolerant, exact key first
+- [x] Realtime over WebSocket through Redis, patching the cache
+- [x] Command palette and shortcuts (`C`, `/`, `?`, arrows, `Enter`), disabled while typing
+- [x] Task side panel with its own URL and a full-page option
+- [x] Home: my tasks (later phases add sprint, hours, who is off, approvals)
+- [x] Creating a task needs only a title; undo instead of confirmation; drafts kept
+- [x] Inline editing with optimistic updates and rollback; drag alternatives; screen-reader announcements
+- [x] Optimistic concurrency on edits; 30-day trash for tasks and projects
+- [x] Files: S3-compatible storage, presigned uploads, type and size limits, short-lived URLs, separate origin (checked against SeaweedFS, not against a cloud provider)
+- [x] Rich text sanitized on the server
+- [ ] SSRF guard for user-supplied URLs: arrives in phase 4, the first to request such addresses
+- [x] In-app notifications
+- [x] Cursor pagination, no N+1 queries, virtualized lists, prefetch on hover
+- [x] _Acceptance:_ two browsers see changes within a second; 500-task board drags at 60 fps and loads within its budget
 
 ## Phase 3: Sprints
 
@@ -171,4 +173,6 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 
 ## Open issues
 
-None recorded yet.
+- Four speed limits are missed, see [docs/PERFORMANCE.md](docs/PERFORMANCE.md): going between views with cached data, timeline data with 1,000 tasks, changing 50 tasks at once, and searching for a single common letter.
+- The Albanian texts need a check by a native speaker.
+- Sign-in with Google and Microsoft has not been tried with real accounts.

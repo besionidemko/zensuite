@@ -9,14 +9,17 @@ import type { GlobalRole } from '@zensuite/contracts';
  * - `direct_reports`: people this person approves for
  * - `direct_reports_and_led_projects`: the above, plus projects they lead
  * - `self`: only their own record
- * - `project_role`: decided by the role held in the project
+ * - `project_member`, `project_editor`, `project_lead`: projects where they hold any role,
+ *   may change tasks, or lead
  */
 export type Reach =
   | 'anyone'
   | 'direct_reports'
   | 'direct_reports_and_led_projects'
   | 'self'
-  | 'project_role'
+  | 'project_member'
+  | 'project_editor'
+  | 'project_lead'
   | 'nobody';
 
 export const rolePermissions = {
@@ -41,11 +44,23 @@ export const rolePermissions = {
     member: 'self',
   },
   create_projects: { admin: 'anyone', hr: 'nobody', manager: 'anyone', member: 'nobody' },
+  view_project: {
+    admin: 'anyone',
+    hr: 'project_member',
+    manager: 'project_member',
+    member: 'project_member',
+  },
+  manage_project: {
+    admin: 'anyone',
+    hr: 'project_lead',
+    manager: 'project_lead',
+    member: 'project_lead',
+  },
   edit_tasks: {
-    admin: 'project_role',
-    hr: 'project_role',
-    manager: 'project_role',
-    member: 'project_role',
+    admin: 'project_editor',
+    hr: 'project_editor',
+    manager: 'project_editor',
+    member: 'project_editor',
   },
 } as const satisfies Record<string, Record<GlobalRole, Reach>>;
 

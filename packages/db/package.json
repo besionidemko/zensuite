@@ -5,7 +5,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./migrate": "./src/migrate.ts",
-    "./seed": "./src/seed.ts",
+    "./seed": "./src/seed/index.ts",
     "./testing": "./src/testing/index.ts",
     "./testing/global-setup": "./src/testing/global-setup.ts"
   },
@@ -20,6 +20,7 @@
   "dependencies": {
     "@zensuite/contracts": "workspace:*",
     "drizzle-orm": "catalog:",
+    "fractional-indexing": "catalog:",
     "pg": "8.23.1"
   },
   "devDependencies": {

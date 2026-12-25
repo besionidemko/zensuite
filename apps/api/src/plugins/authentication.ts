@@ -20,6 +20,7 @@ declare module 'fastify' {
 export function registerAuthentication(
   server: FastifyInstance,
   { configuration, database }: ServerDependencies,
+  publish: ActorContext['publish'],
 ) {
   server.decorateRequest('signedIn', null);
   server.addHook('onRequest', async (request) => {
@@ -31,7 +32,7 @@ export function registerAuthentication(
 
     request.signedIn = {
       sessionId: session.sessionId,
-      context: { database, actor: session.actor, requestId: request.id },
+      context: { database, actor: session.actor, requestId: request.id, publish },
     };
   });
 }

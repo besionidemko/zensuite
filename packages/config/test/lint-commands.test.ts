@@ -13,7 +13,8 @@ const cruiserDirectory = join(configDirectory, '../../node_modules/dependency-cr
 
 async function createRepository(files: Record<string, string>) {
   const repository = await mkdtemp(join(tmpdir(), 'zensuite-lint-'));
-  onTestFinished(() => rm(repository, { recursive: true, force: true }));
+  // Windows can hold on to files for a moment after the lint process ends.
+  onTestFinished(() => rm(repository, { recursive: true, force: true, maxRetries: 10 }));
   for (const [path, content] of Object.entries(files)) {
     await mkdir(dirname(join(repository, path)), { recursive: true });
     await writeFile(join(repository, path), content);

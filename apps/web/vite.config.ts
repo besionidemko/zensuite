@@ -13,6 +13,6 @@ export default defineConfig({
     host: process.env.WEB_HOST ?? '127.0.0.1',
     port: Number(process.env.WEB_PORT ?? WEB_PORT),
     strictPort: true,
-    proxy: { '/api': process.env.API_URL ?? 'http://127.0.0.1:4310' },
+    proxy: { '/api': { target: process.env.API_URL ?? 'http://127.0.0.1:4310', ws: true } },
   },
 });

@@ -32,6 +32,12 @@ export function contextOf(
   database: Database,
   userId: string,
   roles: ElevatedRole[] = [],
+  publish: ActorContext['publish'] = () => undefined,
 ): ActorContext {
-  return { database, requestId: 'test-request', actor: createActor(userId, roles) };
+  return {
+    database,
+    requestId: 'test-request',
+    actor: createActor(userId, roles),
+    publish,
+  };
 }

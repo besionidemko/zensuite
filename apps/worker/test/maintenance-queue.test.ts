@@ -3,9 +3,12 @@ import { RedisContainer, type StartedRedisContainer } from '@testcontainers/redi
 import { Queue } from 'bullmq';
 import { Redis } from 'ioredis';
 import { afterAll, beforeAll, expect, inject, it } from 'vitest';
+import type { FileStorage } from '@zensuite/contracts';
 import { sessions, users, type DatabaseConnection } from '@zensuite/db';
 import { createTestDatabase } from '@zensuite/db/testing';
 import { scheduleMaintenance, startMaintenanceWorker } from '../src/jobs/maintenance-queue.ts';
+
+const JOB_COUNT = 3;
 
 let container: StartedRedisContainer;
 let redis: Redis;
@@ -23,7 +26,14 @@ afterAll(async () => {
   await Promise.all([connection.close(), container.stop()]);
 });
 
-it('removes expired sessions as soon as the worker starts', async () => {
+const storage: FileStorage = {
+  createUpload: () => Promise.reject(new Error('Not used here.')),
+  createDownload: () => Promise.reject(new Error('Not used here.')),
+  describe: () => Promise.reject(new Error('Not used here.')),
+  remove: () => Promise.resolve(),
+};
+
+it('runs every job as soon as the worker starts', async () => {
   const { database } = connection;
   const [person] = await database
     .insert(users)
@@ -39,20 +49,28 @@ it('removes expired sessions as soon as the worker starts', async () => {
   });
 
   await scheduleMaintenance(redis);
-  const worker = startMaintenanceWorker(redis, database);
-  const result = await new Promise((resolve, reject) => {
-    worker.on('completed', (_job, value) => resolve(value));
+  const results = new Map<string, unknown>();
+  const worker = startMaintenanceWorker(redis, { database, storage });
+  await new Promise<void>((resolve, reject) => {
+    worker.on('completed', (job, value) => {
+      results.set(job.name, value);
+      if (results.size === JOB_COUNT) resolve();
+    });
     worker.on('failed', (_job, error) => reject(error));
   });
   await worker.close();
 
-  expect(result).toBe(1);
+  expect(Object.fromEntries(results)).toEqual({
+    'delete-expired-sessions': 1,
+    'purge-trash': { tasks: 0, projects: 0 },
+    'remove-abandoned-uploads': 0,
+  });
   expect(await database.$count(sessions)).toBe(0);
 });
 
 it('keeps one schedule when several workers start', async () => {
   await Promise.all([scheduleMaintenance(redis), scheduleMaintenance(redis)]);
   const queue = new Queue('maintenance', { connection: redis });
-  expect(await queue.getJobSchedulersCount()).toBe(1);
+  expect(await queue.getJobSchedulersCount()).toBe(JOB_COUNT);
   await queue.close();
 });

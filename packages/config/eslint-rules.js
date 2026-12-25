@@ -38,6 +38,8 @@ export function typescriptRules(rootDirectory) {
         ],
         complexity: ['error', 12],
         'max-depth': ['error', 3],
+        // Naming a property only to leave it out of the rest is how objects are trimmed here.
+        '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
         'max-lines': ['error', { max: 250, skipBlankLines: true, skipComments: true }],
         'max-lines-per-function': ['error', { max: 80, skipBlankLines: true, skipComments: true }],
         'no-console': 'error',
@@ -62,5 +64,10 @@ export const reactRules = [
   {
     files: ['apps/web/**/*.{ts,tsx}', 'packages/ui/**/*.{ts,tsx}'],
     ...reactHooks.configs.flat.recommended,
+  },
+  {
+    files: ['apps/web/**/*.{ts,tsx}'],
+    // Only warns that the React Compiler skips a component, and this app does not use it.
+    rules: { 'react-hooks/incompatible-library': 'off' },
   },
 ];

@@ -13,6 +13,7 @@
     "@fastify/helmet": "13.2.1",
     "@fastify/rate-limit": "11.3.1",
     "@fastify/swagger": "9.10.0",
+    "@fastify/websocket": "11.3.8",
     "@zensuite/contracts": "workspace:*",
     "@zensuite/core": "workspace:*",
     "@zensuite/db": "workspace:*",
@@ -28,11 +29,13 @@
   "devDependencies": {
     "@testcontainers/redis": "12.2.3",
     "@types/node": "catalog:",
+    "@types/ws": "8.18.2",
     "@zensuite/config": "workspace:*",
     "pino-pretty": "13.2.0",
     "tsup": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "ws": "8.23.4"
   }
 }

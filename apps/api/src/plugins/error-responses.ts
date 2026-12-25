@@ -17,6 +17,11 @@ const statusByCode: Record<ErrorCode, number> = {
   own_account_locked: 409,
   last_admin: 409,
   has_direct_reports: 409,
+  project_key_taken: 409,
+  lead_required: 409,
+  not_a_member: 409,
+  invalid_parent: 409,
+  upload_incomplete: 409,
   rate_limited: 429,
   internal: 500,
 };

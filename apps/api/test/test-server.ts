@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { InjectOptions } from 'fastify';
 import { Redis } from 'ioredis';
 import { inject } from 'vitest';
-import type { ElevatedRole } from '@zensuite/contracts';
+import type { ElevatedRole, FileStorage, StoredFile } from '@zensuite/contracts';
 import { startSession } from '@zensuite/core';
 import { userRoles, users } from '@zensuite/db';
 import { createTestDatabase } from '@zensuite/db/testing';
@@ -21,7 +21,29 @@ export const validEnvironment = {
   DATABASE_URL: 'postgres://localhost/unused',
   REDIS_URL: 'redis://localhost',
   ALLOWED_EMAIL_DOMAINS: 'zentech.example',
+  STORAGE_ENDPOINT: 'http://storage.internal',
+  STORAGE_PUBLIC_URL: 'https://files.example',
+  STORAGE_BUCKET: 'zensuite',
+  STORAGE_ACCESS_KEY: 'key',
+  STORAGE_SECRET_KEY: 'secret',
 };
+
+/** Behaves as if every upload arrives. The real storage has its own tests. */
+function createMemoryStorage(): FileStorage {
+  const files = new Map<string, StoredFile>();
+  return {
+    createUpload: (storageKey, file) => {
+      files.set(storageKey, file);
+      return Promise.resolve({ url: `https://files.example/${storageKey}`, headers: {} });
+    },
+    createDownload: (storageKey) => Promise.resolve(`https://files.example/${storageKey}`),
+    describe: (storageKey) => Promise.resolve(files.get(storageKey)),
+    remove: (storageKey) => {
+      files.delete(storageKey);
+      return Promise.resolve();
+    },
+  };
+}
 
 export async function startTestServer(identityProviders: IdentityProvider[] = []) {
   const connection = await createTestDatabase(inject('postgresUrl'));
@@ -32,6 +54,7 @@ export async function startTestServer(identityProviders: IdentityProvider[] = []
     database: connection.database,
     redis,
     identityProviders,
+    storage: createMemoryStorage(),
   });
 
   async function addPerson(roles: ElevatedRole[] = []) {
@@ -61,7 +84,7 @@ export async function startTestServer(identityProviders: IdentityProvider[] = []
         headers: { origin: PUBLIC_ORIGIN, ...options.headers },
         cookies: { [SESSION_COOKIE]: token },
       });
-    return { person, request };
+    return { person, request, token };
   }
 
   return {

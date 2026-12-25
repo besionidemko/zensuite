@@ -1,18 +1,28 @@
 /** The queue for regular housekeeping, and the schedule of each job in it. */
 import { Queue, Worker, type ConnectionOptions } from 'bullmq';
-import { deleteExpiredSessions } from '@zensuite/core';
+import type { FileStorage } from '@zensuite/contracts';
+import { deleteExpiredSessions, purgeTrash, removeAbandonedUploads } from '@zensuite/core';
 import type { Database } from '@zensuite/db';
 
 const QUEUE_NAME = 'maintenance';
 const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
 
 const jobSchedules = {
   'delete-expired-sessions': { every: HOUR },
+  'purge-trash': { every: DAY },
+  'remove-abandoned-uploads': { every: DAY },
 };
 type MaintenanceJobName = keyof typeof jobSchedules;
 
-const jobHandlers: Record<MaintenanceJobName, (database: Database) => Promise<number>> = {
-  'delete-expired-sessions': (database) => deleteExpiredSessions(database),
+export type MaintenanceDependencies = { database: Database; storage: FileStorage };
+type JobHandler = (dependencies: MaintenanceDependencies) => Promise<unknown>;
+
+/** What a handler returns is written to the log when the job is done. */
+const jobHandlers: Record<MaintenanceJobName, JobHandler> = {
+  'delete-expired-sessions': ({ database }) => deleteExpiredSessions(database),
+  'purge-trash': ({ database, storage }) => purgeTrash(database, storage),
+  'remove-abandoned-uploads': ({ database, storage }) => removeAbandonedUploads(database, storage),
 };
 
 function isMaintenanceJob(name: string): name is MaintenanceJobName {
@@ -39,12 +49,15 @@ export async function scheduleMaintenance(connection: ConnectionOptions) {
   }
 }
 
-export function startMaintenanceWorker(connection: ConnectionOptions, database: Database) {
-  return new Worker<unknown, number>(
+export function startMaintenanceWorker(
+  connection: ConnectionOptions,
+  dependencies: MaintenanceDependencies,
+) {
+  return new Worker<unknown, unknown>(
     QUEUE_NAME,
     async (job) => {
       if (!isMaintenanceJob(job.name)) throw new Error(`Unknown maintenance job: ${job.name}`);
-      return jobHandlers[job.name](database);
+      return jobHandlers[job.name](dependencies);
     },
     { connection },
   );

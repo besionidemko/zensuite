@@ -9,8 +9,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@zensuite/contracts": "workspace:*",
     "@zensuite/core": "workspace:*",
     "@zensuite/db": "workspace:*",
+    "@zensuite/integrations": "workspace:*",
     "bullmq": "6.9.1",
     "ioredis": "catalog:",
     "pino": "catalog:",

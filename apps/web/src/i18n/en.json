@@ -8,7 +8,18 @@
     "showMore": "Show more",
     "loading": "Loading",
     "clearFilters": "Clear filters",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "find": "Find",
+    "nothingFound": "Nothing found",
+    "clear": "Clear",
+    "name": "Name",
+    "description": "Description",
+    "color": "Color",
+    "delete": "Delete",
+    "restore": "Restore",
+    "edit": "Edit",
+    "add": "Add",
+    "trash": "Trash"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -25,7 +36,10 @@
     "settings": "Settings",
     "preferences": "Preferences",
     "users": "Accounts and roles",
-    "auditLog": "Audit log"
+    "auditLog": "Audit log",
+    "home": "Home",
+    "myWork": "My Work",
+    "projects": "Projects"
   },
   "states": {
     "errorTitle": "This did not load",
@@ -33,7 +47,7 @@
     "notFoundDescription": "The link may be old, or the page may have moved.",
     "noAccessTitle": "You do not have access to this page",
     "noAccessDescription": "Ask an administrator if you need it for your work.",
-    "goToPeople": "Go to People"
+    "goHome": "Go to Home"
   },
   "errors": {
     "invalid_request": "Some values are not valid. Check them and try again.",
@@ -41,7 +55,7 @@
     "forbidden": "You do not have permission to do this.",
     "untrusted_origin": "This request was blocked for safety. Reload the page and try again.",
     "not_found": "This no longer exists. Reload the page.",
-    "stale_version": "Someone else changed this account while you had it open. Close this, check the latest values and try again.",
+    "stale_version": "Someone else changed this while you had it open. Check the latest values and try again.",
     "own_account_locked": "You cannot change your own account. Ask another administrator.",
     "last_admin": "ZenSuite needs at least one active administrator. Make someone else an administrator first.",
     "has_direct_reports": "This person still has direct reports. Give them a new manager before removing the Manager role.",
@@ -50,7 +64,12 @@
     "sign_in_failed": "The sign-in did not finish. Try again, and contact an administrator if it keeps happening.",
     "rate_limited": "Too many requests. Wait a minute and try again.",
     "internal": "Something went wrong on our side. Try again in a moment.",
-    "network": "ZenSuite could not be reached. Check your connection and try again."
+    "network": "ZenSuite could not be reached. Check your connection and try again.",
+    "project_key_taken": "Another project already uses this key. Choose a different one.",
+    "lead_required": "A project needs at least one lead. Make someone else a lead first.",
+    "not_a_member": "That person is not a member of this project. Add them in the project settings first.",
+    "invalid_parent": "A parent must be a larger kind of work in the same project.",
+    "upload_incomplete": "The file did not arrive completely. Upload it again."
   },
   "signIn": {
     "title": "Sign in to ZenSuite",
@@ -157,5 +176,438 @@
     "sessionEnded": "Signed out of {{device}}",
     "deviceOn": "{{browser}} on {{system}}",
     "unknownDevice": "Unknown device"
+  },
+  "tasks": {
+    "fields": {
+      "key": "Key",
+      "title": "Title",
+      "status": "Status",
+      "category": "Stage",
+      "priority": "Priority",
+      "assignee": "Assignee",
+      "reporter": "Reporter",
+      "type": "Type",
+      "labels": "Labels",
+      "component": "Component",
+      "milestone": "Milestone",
+      "parent": "Parent",
+      "dueDate": "Due date",
+      "startDate": "Start date",
+      "points": "Points",
+      "estimate": "Estimate",
+      "description": "Description",
+      "checklist": "Checklist",
+      "project": "Project"
+    },
+    "categories": {
+      "backlog": "Backlog",
+      "to_do": "To do",
+      "in_progress": "In progress",
+      "in_review": "In review",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "types": {
+      "epic": "Epic",
+      "feature": "Feature",
+      "story": "Story",
+      "task": "Task",
+      "bug": "Bug"
+    },
+    "priorities": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "priorityOf": {
+      "urgent": "Urgent priority",
+      "high": "High priority",
+      "medium": "Medium priority",
+      "low": "Low priority"
+    },
+    "moveSteps": {
+      "top": "Move to top",
+      "up": "Move up",
+      "down": "Move down",
+      "bottom": "Move to bottom"
+    },
+    "me": "Me",
+    "unassigned": "Unassigned",
+    "noValue": "None",
+    "fieldValue": "{{field}}: {{value}}",
+    "addLabels": "Add labels",
+    "notSaved": "{{key}} was not saved. {{reason}}",
+    "notAllChanged": "Not changed, because someone else changed them first: {{keys}}",
+    "deleted_one": "{{key}} moved to the trash",
+    "deleted_other": "{{count}} tasks moved to the trash",
+    "changed_one": "{{count}} task changed",
+    "changed_other": "{{count}} tasks changed",
+    "overdueSince": "Overdue since",
+    "dueOn": "Due",
+    "assignedTo": "Assigned to {{name}}",
+    "comments": "Comments",
+    "files": "Files",
+    "actionsFor": "Actions for {{key}}",
+    "moveTo": "Move to",
+    "openPage": "Open as page",
+    "copyLink": "Copy link",
+    "linkCopied": "Link to {{key}} copied",
+    "linkNotCopied": "The browser did not allow copying. Copy the address of the page instead.",
+    "create": "Create task",
+    "created": "{{key}} created",
+    "open": "Open",
+    "needsProject": "Tasks belong to a project. Create a project or ask to be added to one.",
+    "cannotCreateHere": "You can view this project but not add tasks to it. Choose another project.",
+    "insideOf": "Part of {{key}}",
+    "details": "Details",
+    "discussion": "Discussion",
+    "children": "Tasks inside",
+    "findTask": "Find a task",
+    "findTaskHelp": "Type a key or part of a title",
+    "removeParent": "Remove parent",
+    "estimateHelp": "For example 2h 30m",
+    "continueDraft": "Continue draft",
+    "noDescription": "No description yet",
+    "descriptionPlaceholder": "What needs to be done, and how will we know it is finished?",
+    "descriptionChanged": "Someone changed the description while you were writing. Your text is safe; saving replaces theirs.",
+    "replaceWithMine": "Replace with mine",
+    "draftDiscarded": "Draft discarded",
+    "moveToProject": "Move to another project",
+    "moveToProjectTitle": "Move {{key}} to another project",
+    "moveToProjectHelp": "The task gets a new key. Its status, labels, component and milestone are matched by name where the other project has them.",
+    "noOtherProject": "There is no other project you can add tasks to.",
+    "move": "Move",
+    "movedToProject": "{{before}} is now {{key}}",
+    "inTrash": "This task is in the trash. It is deleted for good after {{days}} days.",
+    "panelTitle": "Task {{key}}"
+  },
+  "filters": {
+    "title": "Filters",
+    "search": "Search tasks",
+    "all": "All filters",
+    "show": "Show results",
+    "from": "From",
+    "to": "To",
+    "due": "Due date",
+    "start": "Start date",
+    "points": "Points",
+    "estimate": "Estimate in hours",
+    "parentHelp": "The key of the task it belongs to, for example ZEN-12"
+  },
+  "board": {
+    "lanes": "Lanes",
+    "lanesBy": {
+      "none": "No lanes",
+      "assignee": "By assignee",
+      "priority": "By priority"
+    },
+    "moveHelp": "Drag to move, or use the actions menu of the task.",
+    "moved": "{{key}} moved to {{status}}",
+    "overLimit": "{{count}} of {{limit}}, over the limit",
+    "ofLimit": "{{count}} of {{limit}}",
+    "createIn": "Create task in {{status}}"
+  },
+  "list": {
+    "select": "Select {{key}}",
+    "selection": "Selection",
+    "bulkActions": "Change selected tasks",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "clearSelection": "Clear selection",
+    "group": "Group",
+    "groupBy": {
+      "none": "No groups",
+      "status": "By status",
+      "assignee": "By assignee",
+      "priority": "By priority",
+      "type": "By type"
+    },
+    "sort": "Sort",
+    "sortBy": {
+      "rank": "By order",
+      "updated": "Last updated",
+      "created": "Newest first",
+      "due": "Due soonest",
+      "priority": "Most urgent",
+      "title": "By title"
+    }
+  },
+  "views": {
+    "board": "Board",
+    "list": "List",
+    "backlog": "Backlog",
+    "timeline": "Timeline",
+    "calendar": "Calendar",
+    "navigation": "Views of the project",
+    "saved": "Saved views",
+    "noneSaved": "No saved views yet. Set filters and save them here to come back to them.",
+    "mine": "Mine",
+    "shared": "Shared with the project",
+    "save": "Save this view",
+    "saveDescription": "Keeps the current view, filters, grouping and sorting under a name.",
+    "share": "Share with the project",
+    "shareDescription": "Everyone in the project can use it.",
+    "savedToast": "View “{{name}}” saved",
+    "remove": "Delete view “{{name}}”",
+    "removed": "View “{{name}}” deleted",
+    "emptyTitle": "No tasks yet",
+    "emptyDescription": "Create the first task to get this project going.",
+    "noMatchTitle": "No tasks match",
+    "noMatchDescription": "Change or clear the filters to see more tasks.",
+    "truncated": "There are more tasks than this view can show. Use filters to narrow them down."
+  },
+  "projects": {
+    "title": "Projects",
+    "create": "Create project",
+    "search": "Search projects",
+    "key": "Key",
+    "keyHelp": "Starts every task’s name, for example {{example}}. It cannot be changed later.",
+    "keyRule": "2 to 10 letters or digits, starting with a letter",
+    "lead": "Lead",
+    "client": "Client",
+    "status": "Status",
+    "endDate": "End date",
+    "statuses": {
+      "planned": "Planned",
+      "active": "Active",
+      "on_hold": "On hold",
+      "completed": "Completed"
+    },
+    "roles": {
+      "lead": "Lead",
+      "contributor": "Contributor",
+      "viewer": "Viewer"
+    },
+    "progress": "{{done}} of {{total}} done",
+    "emptyTitle": "No projects yet",
+    "emptyCanCreate": "Create a project to start planning work with your team.",
+    "emptyAskLead": "Ask a project lead to add you to a project.",
+    "noMatchTitle": "No projects match",
+    "noMatchDescription": "Check the spelling or try a shorter word.",
+    "trashDescription": "Deleted projects can be restored for {{days}} days.",
+    "delete": "Delete project",
+    "deleteDescription": "The project and its tasks move to the trash and can be restored for {{days}} days.",
+    "deleted": "{{name}} moved to the trash"
+  },
+  "projectSettings": {
+    "saved": "Settings saved",
+    "details": "Details",
+    "members": "Members",
+    "membersDescription": "Leads manage the project, contributors change tasks, and viewers read and comment.",
+    "roleOf": "Role of {{name}}",
+    "addMember": "Add member",
+    "choosePerson": "Choose a person",
+    "workflow": "Workflow",
+    "workflowDescription": "The columns of the board, in order. Reports use the stage, so names are up to you.",
+    "addStatus": "Add status",
+    "wipLimit": "Limit",
+    "noLimit": "No limit",
+    "needsBasicStatuses": "Keep at least one status in each of the stages To do and Done.",
+    "moveTasksFrom": "Move tasks from {{name}} to",
+    "labelsDescription": "Short words to find tasks by, across all stages.",
+    "addLabel": "Add label",
+    "components": "Components",
+    "componentsDescription": "The parts of the product that tasks belong to.",
+    "addComponent": "Add component",
+    "milestones": "Milestones",
+    "milestonesDescription": "Dates the team works towards.",
+    "addMilestone": "Add milestone",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "remove": "Remove {{name}}",
+    "none": "Nothing here yet",
+    "readOnly": "Only project leads can change these settings."
+  },
+  "trash": {
+    "empty": "The trash is empty",
+    "description": "Deleted tasks can be restored for {{days}} days."
+  },
+  "colors": {
+    "gray": "Gray",
+    "red": "Red",
+    "orange": "Orange",
+    "yellow": "Yellow",
+    "green": "Green",
+    "teal": "Teal",
+    "blue": "Blue",
+    "purple": "Purple"
+  },
+  "checklist": {
+    "textOf": "Step: {{text}}",
+    "remove": "Remove step: {{text}}",
+    "add": "Add step"
+  },
+  "relations": {
+    "title": "Related tasks",
+    "add": "Add related task",
+    "kind": "Relation",
+    "kinds": {
+      "blocks": "Blocks",
+      "blocked_by": "Blocked by",
+      "relates_to": "Relates to",
+      "duplicates": "Duplicates",
+      "duplicated_by": "Duplicated by"
+    },
+    "remove": "Remove relation to {{key}}"
+  },
+  "files": {
+    "add": "Add files",
+    "none": "No files yet. Drop them here or choose them.",
+    "delete": "Delete {{name}}",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteDescription": "The file is deleted for good and cannot be restored.",
+    "wrongType": "{{name}} was not added. Images, PDF, Office, text, ZIP and MP4 files are allowed.",
+    "tooLarge": "{{name}} was not added. Files can be up to 50 MB.",
+    "empty": "{{name}} was not added because it is empty.",
+    "failed": "{{name}} was not added. {{reason}}"
+  },
+  "comments": {
+    "write": "Write a comment",
+    "placeholder": "Write a comment. Use @ to mention someone.",
+    "send": "Send",
+    "edit": "Edit comment",
+    "edited": "edited",
+    "actions": "Comment actions",
+    "deleted": "Comment deleted",
+    "react": "Add reaction",
+    "reactedBy": "{{reaction}}: {{names}}",
+    "reactions": {
+      "thumbs_up": "Agree",
+      "heart": "Love it",
+      "celebrate": "Celebrate",
+      "eyes": "Looking at it",
+      "check": "Done"
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "created": "created the task",
+    "deleted": "moved the task to the trash",
+    "restored": "restored the task",
+    "changed": "changed {{field}} from {{before}} to {{after}}",
+    "set": "set {{field}} to {{after}}",
+    "removed": "removed {{before}} from {{field}}",
+    "edited": "edited {{field}}",
+    "fields": {
+      "title": "title",
+      "description": "description",
+      "type": "type",
+      "status": "status",
+      "priority": "priority",
+      "assignee": "assignee",
+      "reporter": "reporter",
+      "parent": "parent",
+      "component": "component",
+      "milestone": "milestone",
+      "labels": "labels",
+      "points": "points",
+      "estimate": "estimate",
+      "start_date": "start date",
+      "due_date": "due date",
+      "project": "project",
+      "checklist": "checklist",
+      "attachment": "files",
+      "relation": "related tasks"
+    }
+  },
+  "watching": {
+    "by": "Watched by {{names}}",
+    "nobody": "Nobody is watching",
+    "start": "Watch",
+    "stop": "Stop watching"
+  },
+  "editor": {
+    "formatting": "Text formatting",
+    "mention": "Mention someone",
+    "formats": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "code": "Code",
+      "heading": "Heading",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "codeBlock": "Code block"
+    }
+  },
+  "live": {
+    "taskChanged": "{{key}} changed: {{title}}, {{status}}"
+  },
+  "dates": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today"
+  },
+  "calendar": {
+    "more_one": "{{count}} more",
+    "more_other": "{{count}} more",
+    "emptyTitle": "Nothing is due this month",
+    "emptyDescription": "Tasks with a due date appear on their day."
+  },
+  "timeline": {
+    "emptyTitle": "Nothing is planned here",
+    "emptyDescription": "Tasks with a start or due date appear as bars."
+  },
+  "backlog": {
+    "summary_one": "{{count}} task, {{points}} points",
+    "summary_other": "{{count}} tasks, {{points}} points"
+  },
+  "myWork": {
+    "description": "Open tasks assigned to you, from every project.",
+    "emptyTitle": "Nothing is assigned to you",
+    "emptyDescription": "Tasks assigned to you appear here, soonest due first.",
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "thisWeek": "This week",
+      "later": "Later",
+      "noDate": "No due date"
+    }
+  },
+  "home": {
+    "title": "Hello, {{name}}",
+    "myTasks": "My next tasks",
+    "allMyTasks": "All my tasks",
+    "myProjects": "My projects",
+    "allProjects": "All projects",
+    "noProjects": "You are not in a project yet.",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "recent": "Recent notifications"
+  },
+  "notifications": {
+    "empty": "No notifications yet",
+    "unread": "New",
+    "markAllRead": "Mark all as read",
+    "open_one": "Notifications, {{count}} new",
+    "open_other": "Notifications, {{count}} new",
+    "kinds": {
+      "assigned": "{{name}} assigned {{key}} {{title}} to you",
+      "mentioned": "{{name}} mentioned you in {{key}} {{title}}",
+      "commented": "{{name}} commented on {{key}} {{title}}",
+      "status_changed": "{{name}} changed the status of {{key}} {{title}}"
+    }
+  },
+  "palette": {
+    "title": "Search and commands",
+    "open": "Search or jump to",
+    "placeholder": "Search tasks, projects and people",
+    "results": "Results",
+    "nothingFound": "Nothing found for “{{text}}”",
+    "tasks": "Tasks",
+    "actions": "Commands",
+    "places": "Go to"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "palette": "Search and commands",
+    "search": "Search",
+    "create": "Create task",
+    "move": "Move between tasks",
+    "open": "Open the task",
+    "send": "Send or save what you are writing",
+    "close": "Close what is open",
+    "help": "Show these shortcuts"
   }
 }
