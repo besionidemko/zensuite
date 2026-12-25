@@ -1,7 +1,7 @@
 /** Small steps inside a task, ticked off as they are done. */
 import clsx from 'clsx';
 import { X } from 'lucide-react';
-import { useState } from 'react';
+import { startTransition, useOptimistic, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ChecklistItem, TaskDetail } from '@zensuite/contracts';
 import { Button, IconButton, iconSize, TextInput } from '@zensuite/ui';
@@ -14,21 +14,31 @@ const MAXIMUM_LENGTH = 500;
 type ItemProps = {
   item: ChecklistItem;
   canEdit: boolean;
-  onChange: (changes: { text?: string; isDone?: boolean }) => void;
+  onRename: (text: string) => void;
+  /** Finishes once the change is saved or refused. */
+  onTick: (isDone: boolean) => Promise<void>;
   onRemove: () => void;
 };
 
-function ChecklistRow({ item, canEdit, onChange, onRemove }: ItemProps) {
+function ChecklistRow({ item, canEdit, onRename, onTick, onRemove }: ItemProps) {
   const { t } = useTranslation();
+  const [isDone, showDone] = useOptimistic(item.isDone);
+
+  function tick(isTicked: boolean) {
+    startTransition(async () => {
+      showDone(isTicked);
+      await onTick(isTicked);
+    });
+  }
 
   return (
     <li className="group flex min-h-9 items-center gap-2">
       <input
         type="checkbox"
         aria-label={item.text}
-        checked={item.isDone}
+        checked={isDone}
         disabled={!canEdit}
-        onChange={(event) => onChange({ isDone: event.target.checked })}
+        onChange={(event) => tick(event.target.checked)}
         className="size-4 shrink-0 accent-accent"
       />
       {canEdit ? (
@@ -37,10 +47,10 @@ function ChecklistRow({ item, canEdit, onChange, onRemove }: ItemProps) {
             label={t('checklist.textOf', { text: item.text })}
             text={item.text}
             maxLength={MAXIMUM_LENGTH}
-            onSave={(text) => onChange({ text })}
+            onSave={onRename}
             className={clsx(
               'min-w-0 flex-1 py-1.5 pointer-coarse:text-lg',
-              item.isDone && 'text-ink-muted line-through',
+              isDone && 'text-ink-muted line-through',
             )}
           />
           <IconButton
@@ -51,9 +61,7 @@ function ChecklistRow({ item, canEdit, onChange, onRemove }: ItemProps) {
           />
         </>
       ) : (
-        <span className={item.isDone ? 'px-2 text-ink-muted line-through' : 'px-2'}>
-          {item.text}
-        </span>
+        <span className={isDone ? 'px-2 text-ink-muted line-through' : 'px-2'}>{item.text}</span>
       )}
     </li>
   );
@@ -84,7 +92,11 @@ export function TaskChecklist({ task, canEdit }: { task: TaskDetail; canEdit: bo
             key={item.id}
             item={item}
             canEdit={canEdit}
-            onChange={(changes) => change.mutate({ id: item.id, ...changes })}
+            onRename={(text) => change.mutate({ id: item.id, text })}
+            onTick={async (isDone) => {
+              // A failure is already shown as a message.
+              await change.mutateAsync({ id: item.id, isDone }).catch(() => undefined);
+            }}
             onRemove={() => remove.mutate(item.id)}
           />
         ))}

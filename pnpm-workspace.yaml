@@ -38,5 +38,8 @@ minimumReleaseAgeExclude:
 
 # cmdk loses track of the chosen entry when several entries leave the list at once,
 # and then points screen readers to an entry that is gone.
+# dnd-kit mixes up the sizes of a column and the board while a task passes between columns,
+# and then scrolls the board although the task is nowhere near its edge.
 patchedDependencies:
+  '@dnd-kit/core': patches/@dnd-kit__core.patch
   cmdk: patches/cmdk.patch

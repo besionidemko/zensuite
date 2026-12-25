@@ -4,6 +4,7 @@ import { signedInAs } from './people.ts';
 import { column, createTestProject, messages, titlesIn } from './test-project.ts';
 
 const DRAG_STEPS = 12;
+const PASSES = 6;
 
 const cardOf = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title });
 
@@ -37,6 +38,28 @@ test.describe('planner', () => {
     await page.waitForLoadState('networkidle');
     await page.reload();
     await expect(titlesIn(page, 'In progress')).toHaveText(['Second']);
+  });
+
+  test('scrolls the board only for a task held at its edge', async ({ page }) => {
+    const { key } = await createTestProject(page, ['First']);
+    await page.goto(`/projects/${key}/board`);
+    const start = await centerOf(cardOf(page, 'First'));
+    const next = await centerOf(column(page, 'In progress'));
+
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    for (let pass = 0; pass < PASSES; pass += 1) {
+      await page.mouse.move(next.x, start.y, { steps: DRAG_STEPS * 2 });
+      await page.mouse.move(start.x, start.y, { steps: DRAG_STEPS });
+    }
+    expect(await centerOf(column(page, 'In progress'))).toEqual(next);
+
+    const rightEdge = (page.viewportSize()?.width ?? 0) - 5;
+    await page.mouse.move(rightEdge, start.y, { steps: DRAG_STEPS });
+    await expect
+      .poll(async () => (await centerOf(column(page, 'In progress'))).x)
+      .toBeLessThan(next.x);
+    await page.mouse.up();
   });
 
   test('drags a task to another place in its column', async ({ page }) => {

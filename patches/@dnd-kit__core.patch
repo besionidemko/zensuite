@@ -1,0 +1,36 @@
+diff --git a/dist/core.esm.js b/dist/core.esm.js
+index 3cc765e96338bfac3d3d8ee540925833513af367..93b8db4a244144dcf4024a3a6220b2d62e85629e 100644
+--- a/dist/core.esm.js
++++ b/dist/core.esm.js
+@@ -2387,16 +2387,13 @@ function useRects(elements, measure) {
+ 
+   const [firstElement] = elements;
+   const windowRect = useWindowRect(firstElement ? getWindow(firstElement) : null);
+-  const [rects, setRects] = useState(defaultValue$2);
++  const [{ rects, measured }, setRects] = useState({ rects: defaultValue$2, measured: elements });
+ 
+   function measureRects() {
+-    setRects(() => {
+-      if (!elements.length) {
+-        return defaultValue$2;
+-      }
+-
+-      return elements.map(element => isDocumentScrollingElement(element) ? windowRect : new Rect(measure(element), element));
+-    });
++    setRects(() => ({
++      measured: elements,
++      rects: elements.length ? elements.map(element => isDocumentScrollingElement(element) ? windowRect : new Rect(measure(element), element)) : defaultValue$2
++    }));
+   }
+ 
+   const resizeObserver = useResizeObserver({
+@@ -2407,7 +2404,8 @@ function useRects(elements, measure) {
+     measureRects();
+     elements.forEach(element => resizeObserver == null ? void 0 : resizeObserver.observe(element));
+   }, [elements]);
+-  return rects;
++  // Sizes of other elements would make the auto-scroller scroll by the wrong amount.
++  return measured === elements ? rects : defaultValue$2;
+ }
+ 
+ function getMeasurableNode(node) {

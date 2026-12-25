@@ -1,11 +1,12 @@
 /** Changes tasks: shown at once, saved in order, and undone when the server refuses. */
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import type { MoveTask, TaskPlace, TaskSummary } from '@zensuite/contracts';
+import type { MoveTask, TaskDetail, TaskPlace, TaskSummary } from '@zensuite/contracts';
 import { useToast } from '@zensuite/ui';
 import { fetchData } from '../../../api/api-client.ts';
 import { apiErrorCodeOf } from '../../../api/api-error.ts';
 import { projectQuery } from '../../../api/projects.ts';
+import { overlapsWithOthers } from './overlaps-with-others.ts';
 import { previewChanges, type TaskChanges } from './preview-changes.ts';
 import {
   applySavedTask,
@@ -18,7 +19,8 @@ import { TASK_LISTS_KEY, taskKeyOf, taskQuery } from './task-queries.ts';
 const TASK_CHANGE_KEY = ['change-task'];
 
 type TaskChange = {
-  task: Pick<TaskSummary, 'key' | 'projectKey' | 'version'>;
+  /** As it was on screen when the person changed it. */
+  task: TaskSummary;
   changes?: TaskChanges;
   /** The new place in the project's order, and the rank that shows it meanwhile. */
   position?: { place: TaskPlace; rank: string };
@@ -35,20 +37,39 @@ export function countPendingChanges(queryClient: QueryClient, taskKey: string) {
   }).length;
 }
 
-async function saveChange(queryClient: QueryClient, { task, changes, position }: TaskChange) {
+/** Tries once more when a colleague was faster, unless both changed the same fields. */
+async function saveBesideOthers(
+  { task, changes = {} }: TaskChange,
+  version: number,
+  save: (version: number) => Promise<TaskSummary>,
+) {
+  try {
+    return await save(version);
+  } catch (error) {
+    if (apiErrorCodeOf(error) !== 'stale_version') throw error;
+    const latest = await fetchData<TaskDetail>(`/tasks/${task.key}`);
+    if (overlapsWithOthers(changes, task, latest)) throw error;
+    return save(latest.version);
+  }
+}
+
+async function saveChange(queryClient: QueryClient, change: TaskChange) {
+  const { task, changes, position } = change;
   // An earlier change to the same task may have been saved while this one waited.
   const versionNow = () => findCachedTask(queryClient, task.key)?.version ?? task.version;
   const path = `/tasks/${task.key}`;
   let saved: TaskSummary | undefined;
   if (changes) {
-    saved = await fetchData<TaskSummary>(path, {
-      method: 'PATCH',
-      body: { ...changes, version: versionNow() },
-    });
+    saved = await saveBesideOthers(change, versionNow(), (version) =>
+      fetchData<TaskSummary>(path, { method: 'PATCH', body: { ...changes, version } }),
+    );
   }
   if (position) {
-    const body: MoveTask = { version: saved?.version ?? versionNow(), place: position.place };
-    saved = await fetchData<TaskSummary>(`${path}/move`, { method: 'POST', body });
+    // A new place overwrites nothing, so no colleague's change stands in its way.
+    saved = await saveBesideOthers({ task }, saved?.version ?? versionNow(), (version) => {
+      const body: MoveTask = { version, place: position.place };
+      return fetchData<TaskSummary>(`${path}/move`, { method: 'POST', body });
+    });
   }
   if (!saved) throw new Error('A task change must change something.');
   return saved;

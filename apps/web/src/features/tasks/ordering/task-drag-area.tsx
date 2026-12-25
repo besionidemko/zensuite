@@ -7,9 +7,7 @@ import {
   TouchSensor,
   useSensor,
   useSensors,
-  type DragMoveEvent,
 } from '@dnd-kit/core';
-import { getEventCoordinates } from '@dnd-kit/utilities';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TaskSummary } from '@zensuite/contracts';
@@ -23,6 +21,7 @@ import {
   type TaskLists,
   type TaskMove,
 } from './task-places.ts';
+import { usePointerPlace, type ScreenPoint } from './use-pointer-place.ts';
 
 /** A click may tremble a little; a finger resting on a card means it wants to move it. */
 const mouseOptions = { activationConstraint: { distance: 5 } };
@@ -62,6 +61,18 @@ function focusNextList(
   }
 }
 
+function findPosition(
+  handles: ReadonlyMap<string, DropListHandle>,
+  point: ScreenPoint | null,
+): DropPosition | undefined {
+  if (!point) return undefined;
+  for (const [listId, handle] of handles) {
+    const index = handle.indexAt(point);
+    if (index !== undefined) return { listId, index };
+  }
+  return undefined;
+}
+
 export function TaskDragArea({
   lists,
   canMove,
@@ -72,6 +83,7 @@ export function TaskDragArea({
 }: TaskDragAreaProps) {
   const { t } = useTranslation();
   const handles = useRef(new Map<string, DropListHandle>());
+  const pointer = usePointerPlace();
   const [activeKey, setActiveKey] = useState<string>();
   const [dropPosition, setDropPosition] = useState<DropPosition>();
   const sensors = useSensors(
@@ -84,11 +96,8 @@ export function TaskDragArea({
     if (move) onMove(move);
   }
 
-  function trackPointer({ over, activatorEvent, delta }: DragMoveEvent) {
-    const start = getEventCoordinates(activatorEvent);
-    const listId = over && String(over.id);
-    const index = listId && start && handles.current.get(listId)?.indexAt(start.y + delta.y);
-    const next = listId && typeof index === 'number' ? { listId, index } : undefined;
+  function showDropPosition() {
+    const next = findPosition(handles.current, pointer.current);
     // Most movements stay between the same two tasks and change nothing on screen.
     setDropPosition((current) =>
       current?.listId === next?.listId && current?.index === next?.index ? current : next,
@@ -131,10 +140,11 @@ export function TaskDragArea({
           screenReaderInstructions: { draggable: t('board.moveHelp') },
         }}
         onDragStart={({ active }) => setActiveKey(String(active.id))}
-        onDragMove={trackPointer}
+        onDragMove={showDropPosition}
         onDragCancel={stopDragging}
         onDragEnd={({ active }) => {
-          moveTo(String(active.id), dropPosition);
+          // What is on screen can be a moment behind someone who drops quickly.
+          moveTo(String(active.id), findPosition(handles.current, pointer.current));
           stopDragging();
         }}
       >

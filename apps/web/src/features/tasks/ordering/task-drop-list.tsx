@@ -7,6 +7,7 @@ import type { TaskSummary } from '@zensuite/contracts';
 import { useDragArea } from './drag-area-context.ts';
 import { focusItem, type ListVirtualizer } from './focus-item.ts';
 import { useArrowKeys } from './use-arrow-keys.ts';
+import type { ScreenPoint } from './use-pointer-place.ts';
 
 const GAP = 8;
 const EXTRA_ITEMS = 4;
@@ -21,10 +22,14 @@ type TaskDropListProps = {
   className?: string;
 };
 
-function indexAtPoint(virtualizer: ListVirtualizer, clientY: number) {
+function indexAtPoint(virtualizer: ListVirtualizer, point: ScreenPoint) {
   const element = virtualizer.scrollElement;
-  if (!element) return 0;
-  const y = clientY - element.getBoundingClientRect().top + element.scrollTop;
+  const box = element?.getBoundingClientRect();
+  if (!element || !box) return undefined;
+  const isInside =
+    point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom;
+  if (!isInside) return undefined;
+  const y = point.y - box.top + element.scrollTop;
   const below = virtualizer.measurementsCache.findIndex(({ start, size }) => start + size / 2 > y);
   return below === -1 ? virtualizer.options.count : below;
 }
@@ -85,7 +90,7 @@ export function TaskDropList({
   useEffect(
     () =>
       registerList(id, {
-        indexAt: (clientY) => indexAtPoint(virtualizer, clientY),
+        indexAt: (point) => indexAtPoint(virtualizer, point),
         focusAt: (index) => focusItem(virtualizer, index),
       }),
     [registerList, id, virtualizer],

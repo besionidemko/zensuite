@@ -239,6 +239,7 @@ catalogs:
       version: 4.6.7
 
 patchedDependencies:
+  '@dnd-kit/core': 0b3ce2ecbe286016e7b1ecf66e62f53abad77f3d05714a66ea9cf2e5d258e41a
   cmdk: 0aed4c8156293de486e297d18e00bfe79cd39dd0179c68f1ed788f7c76012bac
 
 importers:
@@ -353,7 +354,7 @@ importers:
     dependencies:
       '@dnd-kit/core':
         specifier: 6.3.1
-        version: 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.3.1(patch_hash=0b3ce2ecbe286016e7b1ecf66e62f53abad77f3d05714a66ea9cf2e5d258e41a)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/utilities':
         specifier: 3.2.2
         version: 3.2.2(react@19.3.1)
@@ -5384,7 +5385,7 @@ snapshots:
       react: 19.3.1
       tslib: 2.9.1
 
-  '@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@dnd-kit/core@6.3.1(patch_hash=0b3ce2ecbe286016e7b1ecf66e62f53abad77f3d05714a66ea9cf2e5d258e41a)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@dnd-kit/accessibility': 3.1.1(react@19.3.1)
       '@dnd-kit/utilities': 3.2.2(react@19.3.1)
