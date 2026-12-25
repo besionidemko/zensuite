@@ -1,0 +1,35 @@
+# Workspace packages and the single list of shared dependency versions.
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+catalog:
+  '@types/node': 24.x
+  '@types/react': 19.3.4
+  '@types/react-dom': 19.3.0
+  clsx: 2.1.1
+  drizzle-orm: 0.45.4
+  ioredis: 6.2.0
+  lucide-react: 1.96.0
+  pino: 10.4.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwindcss: 4.3.5
+  tsup: 9.0.0
+  tsx: 4.23.16
+  typescript: 6.0.3
+  vitest: 5.1.2
+  zod: 4.6.7
+
+# Install scripts stay off: these packages work from prebuilt or pure JavaScript code.
+allowBuilds:
+  cpu-features: false
+  esbuild: false
+  msgpackr-extract: false
+  protobufjs: false
+  ssh2: false
+
+minimumReleaseAgeExclude:
+  - i18next@27.2.17
+  - react-i18next@18.0.5

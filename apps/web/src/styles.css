@@ -1,0 +1,4 @@
+/* Loads the design system and tells Tailwind to scan the web app for classes. */
+@import '@zensuite/ui/styles.css';
+
+@source './**/*.tsx';

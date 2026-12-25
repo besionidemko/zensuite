@@ -1,0 +1,4 @@
+# Keep line endings identical on Windows, macOS, Linux and in containers.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary

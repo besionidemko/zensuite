@@ -1,0 +1,84 @@
+# Runs ZenSuite on this computer: `docker compose up --build`, then open http://localhost:4300.
+# To run only the databases and use `pnpm dev`: `docker compose up -d postgres redis`.
+name: zensuite
+
+x-application: &application
+  image: zensuite-development
+  build: { context: ., target: development }
+  init: true
+  environment: &environment
+    NODE_ENV: development
+    PUBLIC_URL: http://localhost:4300
+    DATABASE_URL: postgres://zensuite:zensuite@postgres:5432/zensuite
+    REDIS_URL: redis://redis:6379
+    ALLOWED_EMAIL_DOMAINS: ${ALLOWED_EMAIL_DOMAINS:-zentech.example}
+    BOOTSTRAP_ADMIN_EMAILS: ${BOOTSTRAP_ADMIN_EMAILS:-}
+    DEVELOPMENT_SIGN_IN: 'true'
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    MICROSOFT_TENANT_ID: ${MICROSOFT_TENANT_ID:-}
+    MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+    MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+  # `docker compose watch` copies changes into the running containers.
+  develop:
+    watch:
+      - { action: sync, path: ./apps, target: /app/apps, ignore: [node_modules/, dist/] }
+      - { action: sync, path: ./packages, target: /app/packages, ignore: [node_modules/, dist/] }
+      - { action: rebuild, path: ./pnpm-lock.yaml }
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment: { POSTGRES_USER: zensuite, POSTGRES_PASSWORD: zensuite, POSTGRES_DB: zensuite }
+    ports: ['127.0.0.1:55432:5432']
+    volumes: ['postgres-data:/var/lib/postgresql']
+    healthcheck:
+      test: pg_isready --username zensuite --dbname zensuite --host 127.0.0.1
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    # Background jobs live in Redis, so changes are written to disk and never evicted.
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    ports: ['127.0.0.1:56379:6379']
+    volumes: ['redis-data:/data']
+    healthcheck: { test: redis-cli ping, interval: 2s, retries: 30 }
+
+  prepare-database:
+    <<: *application
+    command: sh -c "pnpm db:migrate && pnpm db:seed"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *application
+    command: pnpm --filter @zensuite/api dev
+    environment: { <<: *environment, HOST: 0.0.0.0 }
+    ports: ['127.0.0.1:4310:4310']
+    healthcheck:
+      test: wget --quiet --output-document=/dev/null http://127.0.0.1:4310/health/ready
+      interval: 3s
+      retries: 40
+    depends_on:
+      prepare-database: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *application
+    command: pnpm --filter @zensuite/worker dev
+    depends_on:
+      prepare-database: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  web:
+    <<: *application
+    command: pnpm --filter @zensuite/web dev
+    environment: { WEB_HOST: 0.0.0.0, API_URL: 'http://api:4310' }
+    ports: ['127.0.0.1:4300:4300']
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  redis-data:

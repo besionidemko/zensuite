@@ -1,0 +1,41 @@
+/* Defaults for plain elements: page colors, focus ring and reduced motion. */
+@layer base {
+  body {
+    background: var(--surface-page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Headings and pages receive focus after navigation, which needs no visible ring. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

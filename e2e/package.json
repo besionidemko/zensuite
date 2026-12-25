@@ -1,0 +1,20 @@
+{
+  "name": "@zensuite/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "tsx scripts/run.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@testcontainers/postgresql": "12.2.3",
+    "@testcontainers/redis": "12.2.3",
+    "@types/node": "catalog:",
+    "@zensuite/config": "workspace:*",
+    "@zensuite/db": "workspace:*",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

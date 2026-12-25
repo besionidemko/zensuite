@@ -1,0 +1,55 @@
+/**
+ * Every fixed set of values and its type. Kept free of Zod, so the web app
+ * can use them without downloading a validation library.
+ */
+export const globalRoles = ['admin', 'hr', 'manager', 'member'] as const;
+export type GlobalRole = (typeof globalRoles)[number];
+
+/** Roles that are granted explicitly. Everyone is a member without being granted it. */
+export const elevatedRoles = ['admin', 'hr', 'manager'] as const;
+export type ElevatedRole = (typeof elevatedRoles)[number];
+
+export const userStatuses = ['active', 'deactivated'] as const;
+export type UserStatus = (typeof userStatuses)[number];
+
+export const locales = ['en', 'sq'] as const;
+export type Locale = (typeof locales)[number];
+
+export const themes = ['system', 'light', 'dark'] as const;
+export type Theme = (typeof themes)[number];
+
+export const densities = ['comfortable', 'compact'] as const;
+export type Density = (typeof densities)[number];
+
+export const identityProviderIds = ['google', 'microsoft'] as const;
+export type IdentityProviderId = (typeof identityProviderIds)[number];
+
+export const auditActions = [
+  'sign_in.succeeded',
+  'sign_in.refused',
+  'sign_out',
+  'user.created',
+  'user.roles_changed',
+  'user.deactivated',
+  'user.reactivated',
+  'user.sessions_ended',
+] as const;
+export type AuditAction = (typeof auditActions)[number];
+
+export const errorCodes = [
+  'invalid_request',
+  'unauthenticated',
+  'forbidden',
+  'untrusted_origin',
+  'not_found',
+  'stale_version',
+  'own_account_locked',
+  'last_admin',
+  'has_direct_reports',
+  'account_deactivated',
+  'domain_not_allowed',
+  'sign_in_failed',
+  'rate_limited',
+  'internal',
+] as const;
+export type ErrorCode = (typeof errorCodes)[number];

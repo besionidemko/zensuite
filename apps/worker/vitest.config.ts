@@ -1,0 +1,6 @@
+/** Runs worker tests against real PostgreSQL and Redis containers. */
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: { globalSetup: '@zensuite/db/testing/global-setup', hookTimeout: 60_000 },
+});

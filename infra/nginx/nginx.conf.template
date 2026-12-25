@@ -1,0 +1,67 @@
+# Serves the web app and passes /api to the API. Nothing else of the API is reachable.
+# Runs without privileges and writes only to /tmp.
+daemon off;
+worker_processes auto;
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+
+events {}
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  server_tokens off;
+  sendfile on;
+
+  client_body_temp_path /tmp/client-body;
+  proxy_temp_path /tmp/proxy;
+  fastcgi_temp_path /tmp/fastcgi;
+  uwsgi_temp_path /tmp/uwsgi;
+  scgi_temp_path /tmp/scgi;
+
+  # Query strings are left out, because they can hold sign-in codes.
+  map $request_uri $requested_path {
+    ~^(?<path_only>[^?]*) $path_only;
+  }
+  log_format json escape=json
+    '{"time":"$time_iso8601","method":"$request_method","path":"$requested_path","status":$status,'
+    '"durationSeconds":$request_time,"address":"$remote_addr"}';
+  access_log /dev/stdout json;
+
+  gzip on;
+  gzip_vary on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+
+  server {
+    listen 8080;
+    root /srv/web;
+
+    # The API sets its own security headers.
+    location /api/ {
+      proxy_pass http://${API_ADDRESS};
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # File names contain a hash of their content, so they never change.
+    location /assets/ {
+      include /etc/nginx/security-headers.conf;
+      add_header Cache-Control "public, max-age=31536000, immutable";
+      try_files $uri =404;
+    }
+
+    location = /health/live {
+      access_log off;
+      default_type text/plain;
+      return 200 "ok";
+    }
+
+    location / {
+      include /etc/nginx/security-headers.conf;
+      add_header Cache-Control "no-cache";
+      try_files $uri /index.html;
+    }
+  }
+}

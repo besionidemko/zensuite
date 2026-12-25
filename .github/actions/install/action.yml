@@ -1,0 +1,13 @@
+# Installs Node.js, pnpm and all packages exactly as the lockfile names them.
+name: Install
+description: Install Node.js, pnpm and all packages
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash

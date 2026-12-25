@@ -1,0 +1,8 @@
+/* Entry stylesheet: font, Tailwind, design tokens and base element styles. */
+@import '@fontsource-variable/inter/wght.css';
+@import 'tailwindcss';
+@import './tokens/colors.css';
+@import './tokens/scale.css';
+@import './base.css';
+
+@source './**/*.tsx';

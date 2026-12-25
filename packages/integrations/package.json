@@ -1,0 +1,25 @@
+{
+  "name": "@zensuite/integrations",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./identity": "./src/identity/index.ts",
+    "./identity/fake": "./src/identity/fake-issuer.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zensuite/contracts": "workspace:*",
+    "jose": "6.3.1",
+    "openid-client": "6.9.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@zensuite/config": "workspace:*",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

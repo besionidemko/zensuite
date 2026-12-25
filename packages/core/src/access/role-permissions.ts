@@ -1,0 +1,58 @@
+/**
+ * The company's role table as data: for each action, whose records
+ * each global role reaches. Anything not listed is denied.
+ */
+import type { GlobalRole } from '@zensuite/contracts';
+
+/**
+ * - `anyone`: every record
+ * - `direct_reports`: people this person approves for
+ * - `direct_reports_and_led_projects`: the above, plus projects they lead
+ * - `self`: only their own record
+ * - `project_role`: decided by the role held in the project
+ */
+export type Reach =
+  | 'anyone'
+  | 'direct_reports'
+  | 'direct_reports_and_led_projects'
+  | 'self'
+  | 'project_role'
+  | 'nobody';
+
+export const rolePermissions = {
+  manage_users: { admin: 'anyone', hr: 'nobody', manager: 'nobody', member: 'nobody' },
+  manage_integrations: { admin: 'anyone', hr: 'nobody', manager: 'nobody', member: 'nobody' },
+  view_audit_log: { admin: 'anyone', hr: 'nobody', manager: 'nobody', member: 'nobody' },
+  manage_employee_records: { admin: 'nobody', hr: 'anyone', manager: 'nobody', member: 'nobody' },
+  view_own_employee_record: { admin: 'self', hr: 'self', manager: 'self', member: 'self' },
+  view_absence_dates: { admin: 'anyone', hr: 'anyone', manager: 'anyone', member: 'anyone' },
+  view_leave_details: { admin: 'nobody', hr: 'anyone', manager: 'direct_reports', member: 'self' },
+  approve_leave: { admin: 'nobody', hr: 'anyone', manager: 'direct_reports', member: 'nobody' },
+  approve_timesheets: {
+    admin: 'nobody',
+    hr: 'nobody',
+    manager: 'direct_reports',
+    member: 'nobody',
+  },
+  view_time_reports: {
+    admin: 'anyone',
+    hr: 'anyone',
+    manager: 'direct_reports_and_led_projects',
+    member: 'self',
+  },
+  create_projects: { admin: 'anyone', hr: 'nobody', manager: 'anyone', member: 'nobody' },
+  edit_tasks: {
+    admin: 'project_role',
+    hr: 'project_role',
+    manager: 'project_role',
+    member: 'project_role',
+  },
+} as const satisfies Record<string, Record<GlobalRole, Reach>>;
+
+export type PermissionAction = keyof typeof rolePermissions;
+
+/** Actions nobody may perform on their own record, whatever their role. */
+export const actionsForbiddenOnSelf: ReadonlySet<PermissionAction> = new Set([
+  'approve_leave',
+  'approve_timesheets',
+]);

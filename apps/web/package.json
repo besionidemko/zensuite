@@ -1,0 +1,36 @@
+{
+  "name": "@zensuite/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-initial-size.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.9",
+    "@tanstack/react-router": "1.172.1",
+    "@zensuite/contracts": "workspace:*",
+    "@zensuite/ui": "workspace:*",
+    "clsx": "catalog:",
+    "i18next": "27.2.17",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "18.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-plugin": "1.170.3",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "6.4.0",
+    "@zensuite/config": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "8.4.6",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}

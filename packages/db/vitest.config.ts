@@ -1,0 +1,6 @@
+/** Runs database tests against a real PostgreSQL container. */
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: { globalSetup: './src/testing/global-setup.ts', hookTimeout: 60_000 },
+});

@@ -1,0 +1,51 @@
+/** Browser tests against the real API and web app, on ports nothing else uses. */
+import { defineConfig, devices } from '@playwright/test';
+
+const WEB_PORT = 4400;
+const API_PORT = 4410;
+const WEB_URL = `http://localhost:${String(WEB_PORT)}`;
+const API_URL = `http://127.0.0.1:${String(API_PORT)}`;
+const isContinuousIntegration = Boolean(process.env.CI);
+
+export default defineConfig({
+  testDir: './tests',
+  outputDir: './test-results',
+  fullyParallel: true,
+  forbidOnly: isContinuousIntegration,
+  // A test that passes only on a second try is a bug to fix, so nothing is retried.
+  retries: 0,
+  workers: isContinuousIntegration ? 2 : 4,
+  reporter: isContinuousIntegration ? [['github'], ['html', { open: 'never' }]] : 'list',
+  use: {
+    ...devices['Desktop Chrome'],
+    baseURL: WEB_URL,
+    locale: 'en-GB',
+    timezoneId: 'Europe/Tirane',
+    trace: 'retain-on-failure',
+  },
+  projects: [
+    { name: 'sign in', testMatch: 'sign-in.setup.ts' },
+    { name: 'browser', testMatch: '*.test.ts', dependencies: ['sign in'] },
+  ],
+  webServer: [
+    {
+      command: 'node --import tsx src/main.ts',
+      cwd: '../apps/api',
+      url: `${API_URL}/health/ready`,
+      env: {
+        NODE_ENV: 'development',
+        LOG_LEVEL: 'warn',
+        PORT: String(API_PORT),
+        PUBLIC_URL: WEB_URL,
+        ALLOWED_EMAIL_DOMAINS: 'zentech.example',
+        DEVELOPMENT_SIGN_IN: 'true',
+      },
+    },
+    {
+      command: 'node node_modules/vite/bin/vite.js',
+      cwd: '../apps/web',
+      url: WEB_URL,
+      env: { WEB_PORT: String(WEB_PORT), WEB_HOST: 'localhost', API_URL },
+    },
+  ],
+});

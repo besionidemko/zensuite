@@ -1,0 +1,14 @@
+# Files that are generated, local to one machine, or secret.
+node_modules/
+dist/
+.turbo/
+.vitest/
+coverage/
+playwright-report/
+test-results/
+screenshots/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

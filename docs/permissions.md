@@ -1,0 +1,18 @@
+# Permissions
+
+The role table of the specification is data in [`role-permissions.ts`](../packages/core/src/access/role-permissions.ts). That file is the only source: the API asks it for every request, and the web app receives the result as capabilities. `role-table.test.ts` has a test for each cell.
+
+- Everyone is a Member. Admin, HR and Manager are added to that, and a person may hold several. Their permissions add up.
+- Anything the table does not allow is denied.
+- Nobody may approve their own leave or time, or change their own roles.
+- Admins do not see employee records. HR does not manage accounts.
+- "Direct reports" follows the manager set on each person.
+
+## Changing the table
+
+1. Change the cell in `role-permissions.ts` and the expected value in `role-table.test.ts`.
+2. Describe the reason in [DECISIONS.md](DECISIONS.md).
+
+## First administrator
+
+People listed in `BOOTSTRAP_ADMIN_EMAILS` become administrators when their account is created, at their first sign-in. The setting does nothing for accounts that already exist.

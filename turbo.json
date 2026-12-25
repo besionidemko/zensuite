@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalPassThroughEnv": ["DOCKER_HOST", "TESTCONTAINERS_*"],
+  "tasks": {
+    "build": { "outputs": ["dist/**"] },
+    "typecheck": {},
+    "test": {},
+    "@zensuite/api#test": { "dependsOn": ["build"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

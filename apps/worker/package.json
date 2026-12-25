@@ -1,0 +1,28 @@
+{
+  "name": "@zensuite/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@zensuite/core": "workspace:*",
+    "@zensuite/db": "workspace:*",
+    "bullmq": "6.9.1",
+    "ioredis": "catalog:",
+    "pino": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@testcontainers/redis": "12.2.3",
+    "@types/node": "catalog:",
+    "@zensuite/config": "workspace:*",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

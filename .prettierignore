@@ -1,0 +1,6 @@
+# Generated files and the specification, which is kept exactly as given.
+pnpm-lock.yaml
+ZENSUITE_PROMPT.md
+**/dist/
+**/routeTree.gen.ts
+packages/db/migrations/meta/
