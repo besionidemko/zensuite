@@ -36,6 +36,13 @@
       "when": 1798223293108,
       "tag": "0004_search_words_and_task_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798312658236,
+      "tag": "0005_sprints",
+      "breakpoints": true
     }
   ]
 }

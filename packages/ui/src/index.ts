@@ -12,6 +12,7 @@ export * from './components/field.tsx';
 export * from './components/icon-button.tsx';
 export * from './components/menu.tsx';
 export * from './components/message-state.tsx';
+export * from './components/meter.tsx';
 export * from './components/modal-panel.tsx';
 export * from './components/notice.tsx';
 export * from './components/picker.tsx';

@@ -25,6 +25,8 @@ export function sampleTask(key: string, values: Partial<TaskSummary> = {}): Task
     labels: [],
     componentId: null,
     milestoneId: null,
+    sprintId: null,
+    wasAddedToSprint: false,
     parent: null,
     points: null,
     estimateMinutes: null,

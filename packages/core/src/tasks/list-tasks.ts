@@ -63,7 +63,10 @@ async function loadCollection(
   };
 }
 
-/** Finished work leaves the board after a while, so the board stays about current work. */
+/**
+ * Finished work leaves the board after a while, so the board stays about current
+ * work. The board of a sprint shows all of its tasks, however long the sprint lasts.
+ */
 export async function listBoardTasks(
   context: ActorContext,
   projectKey: string,
@@ -76,7 +79,11 @@ export async function listBoardTasks(
     and(
       eq(projects.id, project.id),
       matchesFilters(context, filters),
-      or(isNull(tasks.finishedAt), gt(tasks.finishedAt, oldest)),
+      or(
+        isNull(tasks.finishedAt),
+        gt(tasks.finishedAt, oldest),
+        filters.sprint ? isNotNull(tasks.sprintId) : undefined,
+      ),
     ),
   );
 }

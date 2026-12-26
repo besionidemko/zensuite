@@ -7,8 +7,8 @@ type ProjectLists = Pick<ProjectDetail, 'statuses' | 'labels' | 'members'>;
 
 /** Fields that look the same in a request and in a task. */
 const plainFields = [
-  ...(['title', 'type', 'priority', 'componentId', 'milestoneId', 'points'] as const),
-  ...(['estimateMinutes', 'startDate', 'dueDate'] as const),
+  ...(['title', 'type', 'priority', 'componentId', 'sprintId', 'milestoneId'] as const),
+  ...(['points', 'estimateMinutes', 'startDate', 'dueDate'] as const),
 ];
 
 export function previewChanges(changes: TaskChanges, project: ProjectLists): Partial<TaskSummary> {
@@ -29,6 +29,8 @@ export function previewChanges(changes: TaskChanges, project: ProjectLists): Par
     ...(assignee && { assignee }),
     ...(reporter && { reporter }),
     ...(labelIds && { labels: project.labels.filter(({ id }) => labelIds.includes(id)) }),
+    // Only the server knows whether the task was in the sprint when it started.
+    ...(changes.sprintId !== undefined && { wasAddedToSprint: false }),
     // The title of a new parent is not known here, so it appears with the server's answer.
     ...(changes.parentKey === null && { parent: null }),
   };

@@ -7,7 +7,7 @@ import {
   planDateSchema,
   shortNameSchema,
 } from './shared-fields.ts';
-import { projectRoles, projectStatuses, statusCategories } from './work-values.ts';
+import { projectRoles, projectStatuses, sprintStatuses, statusCategories } from './work-values.ts';
 
 const MAXIMUM_LIST_LENGTH = 200;
 const MAXIMUM_STATUSES = 20;
@@ -64,6 +64,16 @@ export const milestoneSchema = z.object({
 });
 export type Milestone = z.infer<typeof milestoneSchema>;
 
+/** Enough to choose a sprint or name it. Completed ones are included, newest first. */
+export const sprintReferenceSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  status: z.enum(sprintStatuses),
+  startDate: planDateSchema,
+  endDate: planDateSchema,
+});
+export type SprintReference = z.infer<typeof sprintReferenceSchema>;
+
 export const projectMemberSchema = personReferenceSchema.extend({ role: projectRoleSchema });
 export type ProjectMember = z.infer<typeof projectMemberSchema>;
 
@@ -73,6 +83,7 @@ export const projectDetailSchema = projectSummarySchema.extend({
   labels: z.array(labelSchema),
   components: z.array(componentSchema),
   milestones: z.array(milestoneSchema),
+  sprints: z.array(sprintReferenceSchema),
   permissions: z.object({ editTasks: z.boolean(), manage: z.boolean() }),
 });
 export type ProjectDetail = z.infer<typeof projectDetailSchema>;

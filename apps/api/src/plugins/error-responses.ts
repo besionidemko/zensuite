@@ -14,6 +14,8 @@ const statusByCode: Record<ErrorCode, number> = {
   account_deactivated: 403,
   not_found: 404,
   stale_version: 409,
+  sprint_already_active: 409,
+  sprint_completed: 409,
   own_account_locked: 409,
   last_admin: 409,
   has_direct_reports: 409,

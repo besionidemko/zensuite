@@ -3,7 +3,7 @@ import { MessageSquare, Paperclip, SquareCheckBig, type LucideIcon } from 'lucid
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TaskSummary } from '@zensuite/contracts';
-import { Avatar, iconSize } from '@zensuite/ui';
+import { Avatar, Badge, iconSize } from '@zensuite/ui';
 import { DueDate } from '../components/due-date.tsx';
 import { PriorityIcon, TypeIcon } from '../components/task-icons.tsx';
 import { TaskLabels } from '../components/task-labels.tsx';
@@ -46,6 +46,7 @@ export const TaskCard = memo(function TaskCard({ task, listId }: TaskCardProps) 
       <div className="flex min-h-6 flex-wrap items-center gap-2 text-xs text-ink-muted">
         <TaskLabels labels={task.labels} maximum={MAXIMUM_LABELS} />
         <DueDate task={task} />
+        {task.wasAddedToSprint && <Badge tone="warning">{t('sprints.addedLater')}</Badge>}
         {checklist.total > 0 && (
           <Count
             icon={SquareCheckBig}

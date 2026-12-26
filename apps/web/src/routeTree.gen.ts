@@ -28,6 +28,9 @@ import { Route as AppProjectsProjectKeyCalendarRouteImport } from './routes/_app
 import { Route as AppProjectsProjectKeyListRouteImport } from './routes/_app/projects/$projectKey/list'
 import { Route as AppProjectsProjectKeySettingsRouteImport } from './routes/_app/projects/$projectKey/settings'
 import { Route as AppProjectsProjectKeyTimelineRouteImport } from './routes/_app/projects/$projectKey/timeline'
+import { Route as AppProjectsProjectKeySprintsIndexRouteImport } from './routes/_app/projects/$projectKey/sprints/index'
+import { Route as AppProjectsProjectKeySprintsSprintIdRouteImport } from './routes/_app/projects/$projectKey/sprints/$sprintId'
+import { Route as AppProjectsProjectKeySprintsCompletedRouteImport } from './routes/_app/projects/$projectKey/sprints/completed'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -130,6 +133,24 @@ const AppProjectsProjectKeyTimelineRoute =
     path: '/timeline',
     getParentRoute: () => AppProjectsProjectKeyRoute,
   } as any)
+const AppProjectsProjectKeySprintsIndexRoute =
+  AppProjectsProjectKeySprintsIndexRouteImport.update({
+    id: '/sprints/',
+    path: '/sprints/',
+    getParentRoute: () => AppProjectsProjectKeyRoute,
+  } as any)
+const AppProjectsProjectKeySprintsSprintIdRoute =
+  AppProjectsProjectKeySprintsSprintIdRouteImport.update({
+    id: '/sprints/$sprintId',
+    path: '/sprints/$sprintId',
+    getParentRoute: () => AppProjectsProjectKeyRoute,
+  } as any)
+const AppProjectsProjectKeySprintsCompletedRoute =
+  AppProjectsProjectKeySprintsCompletedRouteImport.update({
+    id: '/sprints/completed',
+    path: '/sprints/completed',
+    getParentRoute: () => AppProjectsProjectKeyRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -150,6 +171,9 @@ export interface FileRoutesByFullPath {
   '/projects/$projectKey/settings': typeof AppProjectsProjectKeySettingsRoute
   '/projects/$projectKey/timeline': typeof AppProjectsProjectKeyTimelineRoute
   '/projects/$projectKey/': typeof AppProjectsProjectKeyIndexRoute
+  '/projects/$projectKey/sprints/$sprintId': typeof AppProjectsProjectKeySprintsSprintIdRoute
+  '/projects/$projectKey/sprints/completed': typeof AppProjectsProjectKeySprintsCompletedRoute
+  '/projects/$projectKey/sprints/': typeof AppProjectsProjectKeySprintsIndexRoute
 }
 export interface FileRoutesByTo {
   '/components': typeof ComponentsRoute
@@ -169,6 +193,9 @@ export interface FileRoutesByTo {
   '/projects/$projectKey/settings': typeof AppProjectsProjectKeySettingsRoute
   '/projects/$projectKey/timeline': typeof AppProjectsProjectKeyTimelineRoute
   '/projects/$projectKey': typeof AppProjectsProjectKeyIndexRoute
+  '/projects/$projectKey/sprints/$sprintId': typeof AppProjectsProjectKeySprintsSprintIdRoute
+  '/projects/$projectKey/sprints/completed': typeof AppProjectsProjectKeySprintsCompletedRoute
+  '/projects/$projectKey/sprints': typeof AppProjectsProjectKeySprintsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -191,6 +218,9 @@ export interface FileRoutesById {
   '/_app/projects/$projectKey/settings': typeof AppProjectsProjectKeySettingsRoute
   '/_app/projects/$projectKey/timeline': typeof AppProjectsProjectKeyTimelineRoute
   '/_app/projects/$projectKey/': typeof AppProjectsProjectKeyIndexRoute
+  '/_app/projects/$projectKey/sprints/$sprintId': typeof AppProjectsProjectKeySprintsSprintIdRoute
+  '/_app/projects/$projectKey/sprints/completed': typeof AppProjectsProjectKeySprintsCompletedRoute
+  '/_app/projects/$projectKey/sprints/': typeof AppProjectsProjectKeySprintsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -213,6 +243,9 @@ export interface FileRouteTypes {
     | '/projects/$projectKey/settings'
     | '/projects/$projectKey/timeline'
     | '/projects/$projectKey/'
+    | '/projects/$projectKey/sprints/$sprintId'
+    | '/projects/$projectKey/sprints/completed'
+    | '/projects/$projectKey/sprints/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/components'
@@ -232,6 +265,9 @@ export interface FileRouteTypes {
     | '/projects/$projectKey/settings'
     | '/projects/$projectKey/timeline'
     | '/projects/$projectKey'
+    | '/projects/$projectKey/sprints/$sprintId'
+    | '/projects/$projectKey/sprints/completed'
+    | '/projects/$projectKey/sprints'
   id:
     | '__root__'
     | '/_app'
@@ -253,6 +289,9 @@ export interface FileRouteTypes {
     | '/_app/projects/$projectKey/settings'
     | '/_app/projects/$projectKey/timeline'
     | '/_app/projects/$projectKey/'
+    | '/_app/projects/$projectKey/sprints/$sprintId'
+    | '/_app/projects/$projectKey/sprints/completed'
+    | '/_app/projects/$projectKey/sprints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -396,6 +435,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectKeyTimelineRouteImport
       parentRoute: typeof AppProjectsProjectKeyRoute
     }
+    '/_app/projects/$projectKey/sprints/': {
+      id: '/_app/projects/$projectKey/sprints/'
+      path: '/sprints'
+      fullPath: '/projects/$projectKey/sprints/'
+      preLoaderRoute: typeof AppProjectsProjectKeySprintsIndexRouteImport
+      parentRoute: typeof AppProjectsProjectKeyRoute
+    }
+    '/_app/projects/$projectKey/sprints/$sprintId': {
+      id: '/_app/projects/$projectKey/sprints/$sprintId'
+      path: '/sprints/$sprintId'
+      fullPath: '/projects/$projectKey/sprints/$sprintId'
+      preLoaderRoute: typeof AppProjectsProjectKeySprintsSprintIdRouteImport
+      parentRoute: typeof AppProjectsProjectKeyRoute
+    }
+    '/_app/projects/$projectKey/sprints/completed': {
+      id: '/_app/projects/$projectKey/sprints/completed'
+      path: '/sprints/completed'
+      fullPath: '/projects/$projectKey/sprints/completed'
+      preLoaderRoute: typeof AppProjectsProjectKeySprintsCompletedRouteImport
+      parentRoute: typeof AppProjectsProjectKeyRoute
+    }
   }
 }
 
@@ -407,6 +467,9 @@ interface AppProjectsProjectKeyRouteChildren {
   AppProjectsProjectKeySettingsRoute: typeof AppProjectsProjectKeySettingsRoute
   AppProjectsProjectKeyTimelineRoute: typeof AppProjectsProjectKeyTimelineRoute
   AppProjectsProjectKeyIndexRoute: typeof AppProjectsProjectKeyIndexRoute
+  AppProjectsProjectKeySprintsSprintIdRoute: typeof AppProjectsProjectKeySprintsSprintIdRoute
+  AppProjectsProjectKeySprintsCompletedRoute: typeof AppProjectsProjectKeySprintsCompletedRoute
+  AppProjectsProjectKeySprintsIndexRoute: typeof AppProjectsProjectKeySprintsIndexRoute
 }
 
 const AppProjectsProjectKeyRouteChildren: AppProjectsProjectKeyRouteChildren = {
@@ -417,6 +480,12 @@ const AppProjectsProjectKeyRouteChildren: AppProjectsProjectKeyRouteChildren = {
   AppProjectsProjectKeySettingsRoute: AppProjectsProjectKeySettingsRoute,
   AppProjectsProjectKeyTimelineRoute: AppProjectsProjectKeyTimelineRoute,
   AppProjectsProjectKeyIndexRoute: AppProjectsProjectKeyIndexRoute,
+  AppProjectsProjectKeySprintsSprintIdRoute:
+    AppProjectsProjectKeySprintsSprintIdRoute,
+  AppProjectsProjectKeySprintsCompletedRoute:
+    AppProjectsProjectKeySprintsCompletedRoute,
+  AppProjectsProjectKeySprintsIndexRoute:
+    AppProjectsProjectKeySprintsIndexRoute,
 }
 
 const AppProjectsProjectKeyRouteWithChildren =

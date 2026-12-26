@@ -69,7 +69,9 @@
     "lead_required": "A project needs at least one lead. Make someone else a lead first.",
     "not_a_member": "That person is not a member of this project. Add them in the project settings first.",
     "invalid_parent": "A parent must be a larger kind of work in the same project.",
-    "upload_incomplete": "The file did not arrive completely. Upload it again."
+    "upload_incomplete": "The file did not arrive completely. Upload it again.",
+    "sprint_already_active": "Another sprint is still running. Close it before you start the next one.",
+    "sprint_completed": "This sprint is completed and can no longer be changed."
   },
   "signIn": {
     "title": "Sign in to ZenSuite",
@@ -197,7 +199,8 @@
       "estimate": "Estimate",
       "description": "Description",
       "checklist": "Checklist",
-      "project": "Project"
+      "project": "Project",
+      "sprint": "Sprint"
     },
     "categories": {
       "backlog": "Backlog",
@@ -355,7 +358,8 @@
     "emptyDescription": "Create the first task to get this project going.",
     "noMatchTitle": "No tasks match",
     "noMatchDescription": "Change or clear the filters to see more tasks.",
-    "truncated": "There are more tasks than this view can show. Use filters to narrow them down."
+    "truncated": "There are more tasks than this view can show. Use filters to narrow them down.",
+    "sprints": "Sprints"
   },
   "projects": {
     "title": "Projects",
@@ -508,7 +512,8 @@
       "project": "project",
       "checklist": "checklist",
       "attachment": "files",
-      "relation": "related tasks"
+      "relation": "related tasks",
+      "sprint": "sprint"
     }
   },
   "watching": {
@@ -553,6 +558,123 @@
     "summary_one": "{{count}} task, {{points}} points",
     "summary_other": "{{count}} tasks, {{points}} points"
   },
+  "sprints": {
+    "navigation": "Sprint pages",
+    "planning": "Planning",
+    "completed": "Completed",
+    "backlog": "Backlog",
+    "create": "Create sprint",
+    "edit": "Edit sprint",
+    "goal": "Goal",
+    "goalHelp": "What should be true when the sprint ends?",
+    "start": "Start",
+    "end": "End",
+    "dates": "{{start}} to {{end}}",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "endsToday": "ends today",
+    "daysOver_one": "{{count}} day over",
+    "daysOver_other": "{{count}} days over",
+    "statuses": {
+      "planned": "Planned",
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "amount": {
+      "points_one": "{{count}} point",
+      "points_other": "{{count}} points",
+      "tasks_one": "{{count}} task",
+      "tasks_other": "{{count}} tasks"
+    },
+    "measure": "Measure",
+    "measures": {
+      "points": "Points",
+      "minutes": "Hours",
+      "tasks": "Tasks"
+    },
+    "addedLater": "Added later",
+    "addedCount_one": "{{count}} added later",
+    "addedCount_other": "{{count}} added later",
+    "committedWork": "Committed: {{work}}",
+    "capacity": "Capacity",
+    "capacityOf": "Capacity of {{name}}",
+    "plannedOf": "{{planned}} of {{available}}",
+    "tooMuch": "{{time}} too much",
+    "unestimated_one": "{{count}} task without an estimate",
+    "unestimated_other": "{{count}} tasks without an estimate",
+    "withoutAssignee": "Without assignee: {{tasks}}, {{time}}",
+    "emptySprint": "Drag tasks here, or use “Move to” in the actions menu of a task.",
+    "noTasks": "No tasks yet",
+    "emptyTitle": "No sprint is planned",
+    "emptyDescription": "Create a sprint, then fill it with tasks from the backlog.",
+    "emptyForMembers": "A project lead creates the next sprint.",
+    "charts": "Charts",
+    "board": "Active sprint",
+    "actionsFor": "Actions for {{name}}",
+    "startAction": "Start sprint",
+    "startTitle": "Start {{name}}?",
+    "startDescription": "The team commits to these tasks. Anything added later is marked.",
+    "startEmpty": "This sprint has no tasks yet.",
+    "startsToday": "The sprint starts today, not on its planned date.",
+    "closeAction": "Close sprint",
+    "closeTitle": "Close {{name}}?",
+    "closeDescription": "The report is written now and never changes. This cannot be undone.",
+    "finishedOf_one": "{{done}} of {{count}} task is finished.",
+    "finishedOf_other": "{{done}} of {{count}} tasks are finished.",
+    "allFinished": "Nothing is left to move.",
+    "moveUnfinished_one": "Move {{count}} unfinished task to",
+    "moveUnfinished_other": "Move {{count}} unfinished tasks to",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteDescription": "Its tasks return to the backlog. This cannot be undone.",
+    "notStartedTitle": "This sprint has not started",
+    "notStartedDescription": "Charts appear once it is running.",
+    "goToPlanning": "Go to planning",
+    "burndown": "Burndown",
+    "burndownHelp": "Work that remains at the end of each day",
+    "burnup": "Burnup",
+    "burnupHelp": "Finished work against everything in the sprint",
+    "series": {
+      "remaining": "Remaining",
+      "ideal": "Ideal",
+      "done": "Done",
+      "scope": "In the sprint",
+      "committed": "Committed",
+      "completed": "Completed"
+    },
+    "sprintStart": "Start",
+    "day": "Day",
+    "showTable": "Show as table",
+    "velocity": "Velocity",
+    "velocityHelp": "Committed and completed work of each sprint",
+    "averageOf_one": "Average of the last sprint",
+    "averageOf_other": "Average of the last {{count}} sprints",
+    "noCompletedTitle": "No completed sprints yet",
+    "noCompletedDescription": "Each closed sprint leaves its report here.",
+    "report": {
+      "completedOn": "Completed on {{date}}",
+      "removed": "Removed",
+      "added": "Added",
+      "unfinished": "Unfinished",
+      "ofCommitted": "{{percent}}% of the commitment",
+      "movedTo": "Unfinished tasks moved to {{name}}.",
+      "tasks": "Tasks",
+      "task": "Task",
+      "outcome": "Result",
+      "noTasks": "This sprint had no tasks."
+    },
+    "outcomes": {
+      "completed": "Completed",
+      "unfinished": "Unfinished",
+      "cancelled": "Cancelled",
+      "removed": "Removed"
+    },
+    "share": {
+      "points_one": "{{done}} of {{count}} point",
+      "points_other": "{{done}} of {{count}} points",
+      "tasks_one": "{{done}} of {{count}} task",
+      "tasks_other": "{{done}} of {{count}} tasks"
+    }
+  },
   "myWork": {
     "description": "Open tasks assigned to you, from every project.",
     "emptyTitle": "Nothing is assigned to you",
@@ -574,7 +696,9 @@
     "noProjects": "You are not in a project yet.",
     "openTasks_one": "{{count}} open",
     "openTasks_other": "{{count}} open",
-    "recent": "Recent notifications"
+    "recent": "Recent notifications",
+    "sprints": "Running sprints",
+    "noSprints": "No sprint is running in your projects."
   },
   "notifications": {
     "empty": "No notifications yet",

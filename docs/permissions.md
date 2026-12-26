@@ -12,6 +12,7 @@ The role table of the specification is data in [`role-permissions.ts`](../packag
 
 - A project has a Lead, Contributors and Viewers. Leads change its settings, Contributors change tasks, Viewers read and comment.
 - Admins see and manage every project. To change tasks they need to be members, like everyone else.
+- Leads and Admins create, change, start, close and delete sprints. Contributors move tasks in and out of them.
 - People outside a project get "not found", never "not allowed", so they do not learn that it exists.
 - Task keys, search results, live updates, notifications and file addresses all go through the same check.
 

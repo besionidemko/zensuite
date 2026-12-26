@@ -15,7 +15,7 @@ export const NONE = 'none';
 
 export type ProjectChoices = Pick<
   ProjectDetail,
-  'statuses' | 'members' | 'labels' | 'components' | 'milestones'
+  'statuses' | 'members' | 'labels' | 'components' | 'milestones' | 'sprints'
 >;
 
 export function useTaskOptions({
@@ -24,6 +24,7 @@ export function useTaskOptions({
   labels,
   components,
   milestones,
+  sprints,
 }: ProjectChoices) {
   const { t } = useTranslation();
 
@@ -62,10 +63,15 @@ export function useTaskOptions({
       })),
       component: components.map(({ id, name }) => ({ value: id, label: name })),
       milestone: milestones.map(({ id, name }) => ({ value: id, label: name })),
+      sprint: sprints.map(({ id, name }) => ({ value: id, label: name })),
+      /** Tasks can no longer join a completed sprint. */
+      openSprint: sprints
+        .filter(({ status }) => status !== 'completed')
+        .map(({ id, name }) => ({ value: id, label: name })),
       nobody: none(t('tasks.unassigned')),
       nothing: none(t('tasks.noValue')),
     };
-  }, [statuses, members, labels, components, milestones, t]);
+  }, [statuses, members, labels, components, milestones, sprints, t]);
 }
 
 export type TaskOptions = ReturnType<typeof useTaskOptions>;

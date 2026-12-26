@@ -100,6 +100,7 @@ async function moveFamily(
         assigneeId: canKeepAssignee ? task.assigneeId : null,
         componentId: null,
         milestoneId: null,
+        sprintId: null,
         ...(task.id === rootId && { parentId: null }),
         ...(ranks[index] !== undefined && { rank: ranks[index] }),
         version: sql`${tasks.version} + 1`,

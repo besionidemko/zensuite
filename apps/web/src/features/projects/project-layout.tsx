@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChartGantt,
   Columns3,
+  IterationCcw,
   Layers2,
   List,
   Settings2,
@@ -73,6 +74,15 @@ function ProjectHeader({ project }: { project: ProjectDetail }) {
             {t(`views.${view}`)}
           </Link>
         ))}
+        <Link
+          to="/projects/$projectKey/sprints"
+          params={params}
+          search={{ ...noFilters }}
+          className={tabClasses}
+        >
+          <IterationCcw aria-hidden size={iconSize.small} />
+          {t('views.sprints')}
+        </Link>
         <Link
           to="/projects/$projectKey/settings"
           params={params}

@@ -28,6 +28,10 @@
   --success-ink: oklch(0.44 0.095 155);
   --success-soft: oklch(0.955 0.032 155);
 
+  /* A chart shows one thing in the accent color, next to a quiet line to compare it with. */
+  --chart-main: var(--accent);
+  --chart-context: var(--line-control);
+
   /* Chosen by people for projects and labels. Always shown next to a name. */
   --name-gray: oklch(0.6 0.015 235);
   --name-red: oklch(0.6 0.19 25);
@@ -106,6 +110,8 @@
   --color-warning-soft: var(--warning-soft);
   --color-success-ink: var(--success-ink);
   --color-success-soft: var(--success-soft);
+  --color-chart-main: var(--chart-main);
+  --color-chart-context: var(--chart-context);
   --color-name-gray: var(--name-gray);
   --color-name-red: var(--name-red);
   --color-name-orange: var(--name-orange);

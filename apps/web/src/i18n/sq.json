@@ -69,7 +69,9 @@
     "lead_required": "Projekti ka nevojë për të paktën një drejtues. Caktoni fillimisht dikë tjetër drejtues.",
     "not_a_member": "Ky person nuk është anëtar i këtij projekti. Shtojeni fillimisht te cilësimet e projektit.",
     "invalid_parent": "Prindi duhet të jetë një lloj pune më i madh në të njëjtin projekt.",
-    "upload_incomplete": "Skedari nuk mbërriti i plotë. Ngarkojeni përsëri."
+    "upload_incomplete": "Skedari nuk mbërriti i plotë. Ngarkojeni përsëri.",
+    "sprint_already_active": "Një sprint tjetër është ende në zhvillim. Mbylleni para se të nisni tjetrin.",
+    "sprint_completed": "Ky sprint ka përfunduar dhe nuk mund të ndryshohet më."
   },
   "signIn": {
     "title": "Hyni në ZenSuite",
@@ -197,7 +199,8 @@
       "estimate": "Vlerësimi",
       "description": "Përshkrimi",
       "checklist": "Lista e hapave",
-      "project": "Projekti"
+      "project": "Projekti",
+      "sprint": "Sprinti"
     },
     "categories": {
       "backlog": "Në pritje",
@@ -355,7 +358,8 @@
     "emptyDescription": "Krijoni detyrën e parë për ta nisur këtë projekt.",
     "noMatchTitle": "Asnjë detyrë nuk përputhet",
     "noMatchDescription": "Ndryshoni ose pastroni filtrat për të parë më shumë detyra.",
-    "truncated": "Ka më shumë detyra se sa mund të shfaqë kjo pamje. Përdorni filtrat për t’i ngushtuar."
+    "truncated": "Ka më shumë detyra se sa mund të shfaqë kjo pamje. Përdorni filtrat për t’i ngushtuar.",
+    "sprints": "Sprintet"
   },
   "projects": {
     "title": "Projektet",
@@ -508,7 +512,8 @@
       "project": "projektin",
       "checklist": "listën e hapave",
       "attachment": "skedarët",
-      "relation": "detyrat e lidhura"
+      "relation": "detyrat e lidhura",
+      "sprint": "sprintin"
     }
   },
   "watching": {
@@ -553,6 +558,123 @@
     "summary_one": "{{count}} detyrë, {{points}} pikë",
     "summary_other": "{{count}} detyra, {{points}} pikë"
   },
+  "sprints": {
+    "navigation": "Faqet e sprinteve",
+    "planning": "Planifikimi",
+    "completed": "Të përfunduara",
+    "backlog": "Në pritje",
+    "create": "Krijo sprint",
+    "edit": "Ndrysho sprintin",
+    "goal": "Qëllimi",
+    "goalHelp": "Çfarë duhet të jetë arritur kur të mbarojë sprinti?",
+    "start": "Fillimi",
+    "end": "Mbarimi",
+    "dates": "{{start}} deri më {{end}}",
+    "daysLeft_one": "edhe {{count}} ditë",
+    "daysLeft_other": "edhe {{count}} ditë",
+    "endsToday": "mbaron sot",
+    "daysOver_one": "{{count}} ditë vonesë",
+    "daysOver_other": "{{count}} ditë vonesë",
+    "statuses": {
+      "planned": "I planifikuar",
+      "active": "Aktiv",
+      "completed": "I përfunduar"
+    },
+    "amount": {
+      "points_one": "{{count}} pikë",
+      "points_other": "{{count}} pikë",
+      "tasks_one": "{{count}} detyrë",
+      "tasks_other": "{{count}} detyra"
+    },
+    "measure": "Matja",
+    "measures": {
+      "points": "Pikë",
+      "minutes": "Orë",
+      "tasks": "Detyra"
+    },
+    "addedLater": "Shtuar më vonë",
+    "addedCount_one": "{{count}} e shtuar më vonë",
+    "addedCount_other": "{{count}} të shtuara më vonë",
+    "committedWork": "Angazhimi: {{work}}",
+    "capacity": "Kapaciteti",
+    "capacityOf": "Kapaciteti i {{name}}",
+    "plannedOf": "{{planned}} nga {{available}}",
+    "tooMuch": "{{time}} më tepër",
+    "unestimated_one": "{{count}} detyrë pa vlerësim",
+    "unestimated_other": "{{count}} detyra pa vlerësim",
+    "withoutAssignee": "Pa përgjegjës: {{tasks}}, {{time}}",
+    "emptySprint": "Tërhiqni detyra këtu, ose përdorni “Zhvendos te” në menunë e veprimeve të detyrës.",
+    "noTasks": "Ende nuk ka detyra",
+    "emptyTitle": "Asnjë sprint i planifikuar",
+    "emptyDescription": "Krijoni një sprint, pastaj mbusheni me detyra në pritje.",
+    "emptyForMembers": "Sprintin e radhës e krijon një drejtues projekti.",
+    "charts": "Grafikët",
+    "board": "Sprinti aktiv",
+    "actionsFor": "Veprimet për {{name}}",
+    "startAction": "Nis sprintin",
+    "startTitle": "Të niset {{name}}?",
+    "startDescription": "Ekipi angazhohet për këto detyra. Çdo gjë e shtuar më vonë shënohet.",
+    "startEmpty": "Ky sprint ende nuk ka detyra.",
+    "startsToday": "Sprinti nis sot, jo në datën e planifikuar.",
+    "closeAction": "Mbyll sprintin",
+    "closeTitle": "Të mbyllet {{name}}?",
+    "closeDescription": "Raporti shkruhet tani dhe nuk ndryshon më. Ky veprim nuk mund të zhbëhet.",
+    "finishedOf_one": "{{done}} nga {{count}} detyrë ka përfunduar.",
+    "finishedOf_other": "{{done}} nga {{count}} detyra kanë përfunduar.",
+    "allFinished": "Nuk ka mbetur asgjë për t’u zhvendosur.",
+    "moveUnfinished_one": "Zhvendos {{count}} detyrë të papërfunduar te",
+    "moveUnfinished_other": "Zhvendos {{count}} detyra të papërfunduara te",
+    "deleteTitle": "Të fshihet {{name}}?",
+    "deleteDescription": "Detyrat e tij kthehen në pritje. Ky veprim nuk mund të zhbëhet.",
+    "notStartedTitle": "Ky sprint nuk ka nisur",
+    "notStartedDescription": "Grafikët shfaqen pasi të niset.",
+    "goToPlanning": "Shko te planifikimi",
+    "burndown": "Puna e mbetur",
+    "burndownHelp": "Puna që mbetet në fund të çdo dite",
+    "burnup": "Puna e përfunduar",
+    "burnupHelp": "Puna e përfunduar përballë gjithçkaje në sprint",
+    "series": {
+      "remaining": "E mbetur",
+      "ideal": "Ideale",
+      "done": "E përfunduar",
+      "scope": "Në sprint",
+      "committed": "E angazhuar",
+      "completed": "E përfunduar"
+    },
+    "sprintStart": "Fillimi",
+    "day": "Dita",
+    "showTable": "Shfaq si tabelë",
+    "velocity": "Shpejtësia",
+    "velocityHelp": "Puna e angazhuar dhe e përfunduar në çdo sprint",
+    "averageOf_one": "Mesatarja e sprintit të fundit",
+    "averageOf_other": "Mesatarja e {{count}} sprinteve të fundit",
+    "noCompletedTitle": "Ende nuk ka sprinte të përfunduara",
+    "noCompletedDescription": "Çdo sprint i mbyllur e lë raportin e tij këtu.",
+    "report": {
+      "completedOn": "Përfunduar më {{date}}",
+      "removed": "Hequr",
+      "added": "Shtuar",
+      "unfinished": "E papërfunduar",
+      "ofCommitted": "{{percent}}% e angazhimit",
+      "movedTo": "Detyrat e papërfunduara u zhvendosën te {{name}}.",
+      "tasks": "Detyrat",
+      "task": "Detyra",
+      "outcome": "Rezultati",
+      "noTasks": "Ky sprint nuk kishte detyra."
+    },
+    "outcomes": {
+      "completed": "E përfunduar",
+      "unfinished": "E papërfunduar",
+      "cancelled": "E anuluar",
+      "removed": "E hequr"
+    },
+    "share": {
+      "points_one": "{{done}} nga {{count}} pikë",
+      "points_other": "{{done}} nga {{count}} pikë",
+      "tasks_one": "{{done}} nga {{count}} detyrë",
+      "tasks_other": "{{done}} nga {{count}} detyra"
+    }
+  },
   "myWork": {
     "description": "Detyrat e hapura që ju janë caktuar, nga çdo projekt.",
     "emptyTitle": "Nuk ju është caktuar asgjë",
@@ -574,7 +696,9 @@
     "noProjects": "Ende nuk jeni në asnjë projekt.",
     "openTasks_one": "{{count}} e hapur",
     "openTasks_other": "{{count}} të hapura",
-    "recent": "Njoftimet e fundit"
+    "recent": "Njoftimet e fundit",
+    "sprints": "Sprintet në zhvillim",
+    "noSprints": "Asnjë sprint nuk është në zhvillim në projektet tuaja."
   },
   "notifications": {
     "empty": "Ende nuk ka njoftime",

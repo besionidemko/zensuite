@@ -20,13 +20,12 @@ import {
   taskWatchers,
   workflowStatuses,
 } from '../schema/index.ts';
+import { addSprintHistory, addSprints } from './add-sample-sprints.ts';
+import { dayInDays, momentInDays } from './sample-days.ts';
 import { findIdByEmail, sampleEmail } from './sample-people.ts';
 import type { SampleProject, SampleTask } from './sample-projects/sample-types.ts';
 
-const DAY = 24 * 60 * 60 * 1000;
-const inDays = (days: number) => new Date(Date.now() + days * DAY);
-const dateInDays = (days: number | undefined) =>
-  days === undefined ? null : inDays(days).toISOString().slice(0, 10);
+const dateInDays = (days: number | undefined) => (days === undefined ? null : dayInDays(days));
 
 const paragraph = (text: string) => `<p>${text}</p>`;
 const withoutTags = (html: string) => html.replaceAll(/<[^>]+>/g, ' ').trim();
@@ -117,7 +116,9 @@ async function addLists(database: Database, projectId: string, sample: SamplePro
             })),
           )
           .returning();
-  return { statuses, labelRows, componentRows, milestoneRows };
+  const added = await addSprints(database, projectId, sample);
+  const sprintRows = added.map(({ id, sample: { name } }) => ({ id, name }));
+  return { statuses, labelRows, componentRows, milestoneRows, sprintRows, added };
 }
 type Lists = Awaited<ReturnType<typeof addLists>>;
 
@@ -184,11 +185,14 @@ async function addTask(database: Database, sample: SampleTask, context: NewTask)
       priority: sample.priority ?? 'medium',
       componentId: optionalId(lists.componentRows, sample.component),
       milestoneId: optionalId(lists.milestoneRows, sample.milestone),
+      sprintId: optionalId(lists.sprintRows, sample.sprint),
       points: sample.points ?? null,
       estimateMinutes: estimateHours === undefined ? null : estimateHours * 60,
       startDate: dateInDays(startsIn),
       dueDate: dateInDays(dueIn),
-      finishedAt: finishedCategories.includes(status) ? inDays(Math.min(dueIn ?? -1, -1)) : null,
+      finishedAt: finishedCategories.includes(status)
+        ? momentInDays(Math.min(dueIn ?? -1, -1))
+        : null,
     })
     .returning();
   if (!task) throw new Error(`The sample task “${title}” was not added.`);
@@ -226,6 +230,8 @@ export async function addSampleProject(database: Database, sample: SampleProject
       }
     };
     await addAll(sample.tasks, null);
+    const place = { projectId: project.id, projectKey: project.key };
+    await addSprintHistory(transaction, place, sample, lists.added);
     await transaction
       .update(projects)
       .set({ nextTaskNumber: sql`${total} + 1` })

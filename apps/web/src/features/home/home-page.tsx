@@ -1,4 +1,4 @@
-/** First page of the day: my next tasks, my projects and what happened. */
+/** First page of the day: my next tasks, running sprints, my projects and what happened. */
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,7 @@ import { Button, buttonClasses, ColorDot } from '@zensuite/ui';
 import type { ProjectSummary } from '@zensuite/contracts';
 import { useCurrentUser } from '../../api/current-user.ts';
 import { projectsQuery } from '../../api/projects.ts';
+import { activeSprintsQuery } from '../../api/sprints.ts';
 import { PageHeader } from '../../components/page-header.tsx';
 import { useMyTasks } from '../my-work/use-my-tasks.ts';
 import { NotificationList } from '../notifications/notification-list.tsx';
@@ -13,6 +14,7 @@ import { latestNotificationsQuery } from '../notifications/notifications-api.ts'
 import { TaskLine } from '../tasks/components/task-line.tsx';
 import { useCreateTask } from '../tasks/create/create-task-context.ts';
 import { HomeSection } from './home-section.tsx';
+import { SprintLinks } from './sprint-links.tsx';
 
 const SHOWN_TASKS = 8;
 const SHOWN_PROJECTS = 6;
@@ -47,6 +49,7 @@ export function HomePage() {
   const openCreateTask = useCreateTask();
   const myTasks = useMyTasks();
   const projects = useQuery(projectsQuery);
+  const sprints = useQuery(activeSprintsQuery);
   const notifications = useQuery(latestNotificationsQuery);
   const activeProjects = projects.data?.filter(({ status }) => status !== 'completed');
 
@@ -80,6 +83,15 @@ export function HomePage() {
           )}
         </HomeSection>
         <div className="flex flex-col gap-8">
+          <HomeSection
+            title={t('home.sprints')}
+            items={sprints.data}
+            error={sprints.error}
+            onRetry={() => void sprints.refetch()}
+            empty={<p>{t('home.noSprints')}</p>}
+          >
+            {(items) => <SprintLinks sprints={items} />}
+          </HomeSection>
           <HomeSection
             title={t('home.myProjects')}
             link={

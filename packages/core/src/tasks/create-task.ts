@@ -37,6 +37,7 @@ async function insertTask(
     startDate: null,
     dueDate: null,
     finishedAt: null,
+    sprintId: null,
   };
   const { columns, mentionedIds } = await toTaskColumns(transaction, start, values);
   const [rank] = await ranksAtTop(transaction, project.id, 1);

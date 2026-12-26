@@ -8,6 +8,8 @@ import {
   comments,
   labels,
   projects,
+  sprintCommitments,
+  sprints,
   taskLabels,
   tasks,
   users,
@@ -50,6 +52,18 @@ const attachmentCount = sql<number>`(
   WHERE ${attachments.taskId} = ${tasks.id} AND ${attachments.uploadedAt} IS NOT NULL
 )`;
 
+const wasAddedToSprint = sql<boolean>`(
+  EXISTS (
+    SELECT FROM ${sprints}
+    WHERE ${sprints.id} = ${tasks.sprintId} AND ${sprints.status} = 'active'
+  )
+  AND NOT EXISTS (
+    SELECT FROM ${sprintCommitments}
+    WHERE ${sprintCommitments.sprintId} = ${tasks.sprintId}
+      AND ${sprintCommitments.taskId} = ${tasks.id}
+  )
+)`;
+
 const summaryColumns = {
   id: tasks.id,
   key: taskKeyColumn,
@@ -67,6 +81,8 @@ const summaryColumns = {
   labels: labelsOfTask,
   componentId: tasks.componentId,
   milestoneId: tasks.milestoneId,
+  sprintId: tasks.sprintId,
+  wasAddedToSprint,
   parent: {
     // A parent always belongs to the same project, so it shares the project's key.
     key: sql<string>`${projects.key} || '-' || ${parents.number}`,

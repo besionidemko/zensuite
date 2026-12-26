@@ -1,26 +1,12 @@
 /** Moves tasks on the board by dragging, with the menu and with the keyboard. */
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { centerOf, drag, DRAG_STEPS } from './drag.ts';
 import { signedInAs } from './people.ts';
 import { column, createTestProject, messages, titlesIn } from './test-project.ts';
 
-const DRAG_STEPS = 12;
 const PASSES = 6;
 
 const cardOf = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title });
-
-async function centerOf(target: Locator) {
-  const box = await target.boundingBox();
-  if (!box) throw new Error('The target of a drag is not on screen');
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
-
-async function drag(page: Page, from: Locator, to: { x: number; y: number }) {
-  const start = await centerOf(from);
-  await page.mouse.move(start.x, start.y);
-  await page.mouse.down();
-  await page.mouse.move(to.x, to.y, { steps: DRAG_STEPS });
-  await page.mouse.up();
-}
 
 test.describe('planner', () => {
   test.use({ storageState: signedInAs.planner });

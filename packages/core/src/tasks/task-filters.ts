@@ -96,6 +96,7 @@ export function matchesFilters(context: ActorContext, filters: TaskFilters): SQL
     isOneOfOrEmpty(tasks.reporterId, meAsId(filters.reporter)),
     hasLabel(context, filters.label),
     isOneOfOrEmpty(tasks.componentId, filters.component),
+    isOneOfOrEmpty(tasks.sprintId, filters.sprint),
     isOneOfOrEmpty(tasks.milestoneId, filters.milestone),
     hasParent(context, filters.parent),
     isWithin(tasks.startDate, filters.startFrom, filters.startTo),

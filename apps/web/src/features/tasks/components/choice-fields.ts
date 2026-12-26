@@ -6,13 +6,13 @@ import type { TaskChanges } from '../data/preview-changes.ts';
 import { NONE, type TaskOptions } from './use-task-options.tsx';
 
 export type ChoiceFieldName =
-  'type' | 'status' | 'priority' | 'assignee' | 'reporter' | 'component' | 'milestone';
+  'type' | 'status' | 'priority' | 'assignee' | 'reporter' | 'component' | 'milestone' | 'sprint';
 
 type ChoiceFieldState = {
   options: PickerOption<string>[];
   value: string;
   toChanges: (value: string) => TaskChanges;
-  /** Someone who left the project stays on their tasks without being a choice anymore. */
+  /** Someone who left, or a completed sprint, stays on a task without being a choice anymore. */
   fallbackLabel?: string;
 };
 
@@ -20,7 +20,14 @@ const orNull = (value: string) => (value === NONE ? null : value);
 
 type ChoosableTask = Pick<
   TaskSummary,
-  'type' | 'status' | 'priority' | 'assignee' | 'reporter' | 'componentId' | 'milestoneId'
+  | 'type'
+  | 'status'
+  | 'priority'
+  | 'assignee'
+  | 'reporter'
+  | 'componentId'
+  | 'milestoneId'
+  | 'sprintId'
 >;
 
 export function choiceFieldOf(
@@ -67,6 +74,15 @@ export function choiceFieldOf(
       value: task.milestoneId ?? NONE,
       toChanges: (value) => ({ milestoneId: orNull(value) }),
     }),
+    sprint: () => {
+      const current = options.sprint.find((sprint) => sprint.value === task.sprintId);
+      return {
+        options: [options.nothing, ...options.openSprint],
+        value: task.sprintId ?? NONE,
+        toChanges: (value) => ({ sprintId: orNull(value) }),
+        ...(current && { fallbackLabel: current.label }),
+      };
+    },
   };
   return fields[name]();
 }

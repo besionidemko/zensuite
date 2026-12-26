@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Button } from '../components/button.tsx';
 import { ColorDot, type DotColor } from '../components/color-dot.tsx';
+import { Meter } from '../components/meter.tsx';
 import { Picker } from '../components/picker.tsx';
 import { SidePanel } from '../components/side-panel.tsx';
 import { TextArea, TextInput } from '../components/text-input.tsx';
@@ -28,6 +29,12 @@ export function WorkExamples() {
             {color}
           </span>
         ))}
+      </GallerySection>
+      <GallerySection title="Meters">
+        <div className="flex w-60 flex-col gap-3">
+          <Meter label="Half used" value={4} maximum={8} valueText="4h of 8h" />
+          <Meter label="Over the limit" value={9} maximum={8} valueText="9h of 8h" />
+        </div>
       </GallerySection>
       <GallerySection title="Pickers, text fields and side panel">
         <Picker

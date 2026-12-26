@@ -1,6 +1,7 @@
 /** Keeps every cached list and open task in step with a change, whoever made it. */
 import type { InfiniteData, QueryClient } from '@tanstack/react-query';
 import type { Page, TaskCollection, TaskDetail, TaskSummary } from '@zensuite/contracts';
+import { SPRINTS_KEY } from '../../../api/sprints.ts';
 import { compareRanks } from './compare-ranks.ts';
 import { TASK_LISTS_KEY, taskKeyOf, taskQuery, type TaskListScope } from './task-queries.ts';
 
@@ -69,7 +70,14 @@ function addToWholeBoards(queryClient: QueryClient, task: TaskSummary) {
 /** The parts of a task that decide which lists it is in, and where. */
 const placingFields = [
   ...(['title', 'type', 'status', 'priority', 'assignee', 'reporter', 'labels', 'parent'] as const),
-  ...(['componentId', 'milestoneId', 'points', 'estimateMinutes', 'startDate'] as const),
+  ...([
+    'componentId',
+    'sprintId',
+    'milestoneId',
+    'points',
+    'estimateMinutes',
+    'startDate',
+  ] as const),
   ...(['dueDate', 'rank'] as const),
 ];
 
@@ -82,6 +90,7 @@ function isPlacedDifferently(before: TaskSummary | undefined, after: TaskSummary
 
 /** Lists that cannot tell by themselves whether the task still belongs ask the server again. */
 export function refreshFilteredLists(queryClient: QueryClient, projectKey?: string) {
+  void queryClient.invalidateQueries({ queryKey: SPRINTS_KEY });
   return queryClient.invalidateQueries({
     queryKey: TASK_LISTS_KEY,
     predicate: ({ queryKey }) => {
@@ -111,6 +120,7 @@ export function removeCachedTasks(queryClient: QueryClient, taskKeys: readonly s
   for (const [queryKey, list] of cachedLists(queryClient)) {
     if (list) queryClient.setQueryData(queryKey, mapTasks(list, remove));
   }
+  void queryClient.invalidateQueries({ queryKey: SPRINTS_KEY });
   // Someone may still have the task open: it then shows that it is in the trash.
   for (const key of taskKeys) void queryClient.invalidateQueries({ queryKey: taskKeyOf(key) });
 }

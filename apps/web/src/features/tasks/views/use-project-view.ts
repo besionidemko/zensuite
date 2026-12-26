@@ -8,7 +8,7 @@ const projectRoute = getRouteApi('/_app/projects/$projectKey');
 export function useProjectView() {
   const { projectKey } = projectRoute.useParams();
   const navigate = useNavigate();
-  const { sort, group, lanes, month, task: _task, ...filters } = projectRoute.useSearch();
+  const { sort, group, lanes, measure, month, task: _task, ...filters } = projectRoute.useSearch();
 
   return {
     projectKey,
@@ -16,6 +16,7 @@ export function useProjectView() {
     sort: sort ?? 'rank',
     group: group ?? 'none',
     lanes: lanes ?? 'none',
+    measure: measure ?? 'points',
     month,
     change: (changes: ViewSearch) => {
       void navigate({

@@ -48,7 +48,7 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 - [x] Configurable workflow; statuses belong to a fixed category; automations and reports use the category
 - [x] Task keys never reused and still resolving after a move
 - [x] Task types with parent and child hierarchy
-- [x] Task fields: title, description, status, priority, assignee, reporter, labels, component, milestone, points, estimate, due date (the sprint field arrives with sprints in phase 3)
+- [x] Task fields: title, description, status, priority, assignee, reporter, labels, component, milestone, points, estimate, due date, sprint
 - [x] Checklists, attachments, comments with mentions and reactions, watchers
 - [x] Relations: blocks, blocked by, relates to, duplicates
 - [x] Full activity history
@@ -59,7 +59,7 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 - [x] Realtime over WebSocket through Redis, patching the cache
 - [x] Command palette and shortcuts (`C`, `/`, `?`, arrows, `Enter`), disabled while typing
 - [x] Task side panel with its own URL and a full-page option
-- [x] Home: my tasks (later phases add sprint, hours, who is off, approvals)
+- [x] Home: my tasks and running sprints (later phases add hours, who is off, approvals)
 - [x] Creating a task needs only a title; undo instead of confirmation; drafts kept
 - [x] Inline editing with optimistic updates and rollback; drag alternatives; screen-reader announcements
 - [x] Optimistic concurrency on edits; 30-day trash for tasks and projects
@@ -72,13 +72,14 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 
 ## Phase 3: Sprints
 
-- [ ] Plan by dragging from the backlog, with capacity per person
-- [ ] Goal, start, end, points and hours committed
-- [ ] Active sprint board; scope added after the start is flagged
-- [ ] Closing asks where unfinished tasks go
-- [ ] Burndown, burnup, velocity; completed report that never changes
-- [ ] Daily snapshots
-- [ ] _Acceptance:_ a sprint is planned, run, closed and reported with correct charts
+- [x] Plan by dragging from the backlog, with capacity per person
+- [x] Goal, start, end, points and hours committed
+- [x] Active sprint board; scope added after the start is flagged
+- [x] Closing asks where unfinished tasks go
+- [x] Burndown, burnup, velocity; completed report that never changes
+- [x] Daily snapshots
+- [x] Sprint field on tasks, in filters, bulk edit and history; running sprints on Home
+- [x] _Acceptance:_ a sprint is planned, run, closed and reported with correct charts
 
 ## Phase 4: Azure DevOps
 

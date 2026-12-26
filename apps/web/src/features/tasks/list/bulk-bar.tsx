@@ -12,12 +12,17 @@ import type { BulkChanges } from '../data/undo-bulk-change.ts';
 type BulkBarProps = { tasks: TaskSummary[]; options: TaskOptions; onClear: () => void };
 
 type BulkField = {
-  key: 'status' | 'priority' | 'assignee' | 'labels' | 'milestone' | 'component';
+  key: 'status' | 'priority' | 'assignee' | 'labels' | 'sprint' | 'milestone' | 'component';
   options: PickerOption<string>[];
   toChanges: (value: string) => BulkChanges;
 };
 
 const orNull = (value: string) => (value === NONE ? null : value);
+
+function toPriority(value: string): BulkChanges {
+  const priority = oneOf(taskPriorities, value);
+  return priority ? { priority } : {};
+}
 
 export function BulkBar({ tasks, options, onClear }: BulkBarProps) {
   const { t } = useTranslation();
@@ -32,20 +37,18 @@ export function BulkBar({ tasks, options, onClear }: BulkBarProps) {
 
   const fields: BulkField[] = [
     { key: 'status', options: options.status, toChanges: (statusId) => ({ statusId }) },
-    {
-      key: 'priority',
-      options: options.priority,
-      toChanges: (value) => {
-        const priority = oneOf(taskPriorities, value);
-        return priority ? { priority } : {};
-      },
-    },
+    { key: 'priority', options: options.priority, toChanges: toPriority },
     {
       key: 'assignee',
       options: [options.nobody, ...options.person],
       toChanges: (value) => ({ assigneeId: orNull(value) }),
     },
     { key: 'labels', options: options.label, toChanges: toggleLabel },
+    {
+      key: 'sprint',
+      options: [options.nothing, ...options.openSprint],
+      toChanges: (value) => ({ sprintId: orNull(value) }),
+    },
     {
       key: 'milestone',
       options: [options.nothing, ...options.milestone],

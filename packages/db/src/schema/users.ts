@@ -13,6 +13,7 @@ import {
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { MINUTES_PER_WORKDAY } from '@zensuite/contracts';
 
 export const userStatus = pgEnum('user_status', ['active', 'deactivated']);
 export const elevatedRole = pgEnum('elevated_role', ['admin', 'hr', 'manager']);
@@ -36,6 +37,8 @@ export const users = pgTable(
     theme: themePreference().notNull().default('system'),
     density: densityPreference().notNull().default('comfortable'),
     timeZone: text('time_zone').notNull().default('Europe/Tirane'),
+    /** From Monday to Friday. Decides how much fits into a sprint. */
+    minutesPerWorkday: integer('minutes_per_workday').notNull().default(MINUTES_PER_WORKDAY),
     version: integer().notNull().default(1),
     lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -45,6 +48,7 @@ export const users = pgTable(
     foreignKey({ columns: [table.managerId], foreignColumns: [table.id] }).onDelete('restrict'),
     index('users_manager_id_index').on(table.managerId),
     check('users_email_is_lowercase', sql`${table.email} = lower(${table.email})`),
+    check('users_workday_length', sql`${table.minutesPerWorkday} BETWEEN 0 AND 1440`),
     check('users_do_not_manage_themselves', sql`${table.managerId} <> ${table.id}`),
   ],
 );
