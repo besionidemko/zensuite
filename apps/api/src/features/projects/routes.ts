@@ -20,6 +20,7 @@ import {
 } from '@zensuite/core';
 import { actorContextOf } from '../../plugins/authentication.ts';
 import { projectSettingsRoutes } from './settings-routes.ts';
+import { projectSprintRoutes } from './sprint-routes.ts';
 import { projectTaskRoutes } from './task-routes.ts';
 
 const params = projectKeyParamsSchema;
@@ -27,6 +28,7 @@ const response = { 200: projectDetailSchema };
 
 export const projectRoutes: FastifyPluginAsyncZod = async (routes) => {
   await routes.register(projectSettingsRoutes, { prefix: '/:projectKey' });
+  await routes.register(projectSprintRoutes, { prefix: '/:projectKey/sprints' });
   await routes.register(projectTaskRoutes, { prefix: '/:projectKey' });
 
   routes.get(

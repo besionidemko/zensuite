@@ -31,6 +31,14 @@ export type StatusCategory = (typeof statusCategories)[number];
 
 export const finishedCategories: readonly StatusCategory[] = ['done', 'cancelled'];
 
+/** A sprint only ever moves forward through these. */
+export const sprintStatuses = ['planned', 'active', 'completed'] as const;
+export type SprintStatus = (typeof sprintStatuses)[number];
+
+/** What became of a task by the time its sprint closed. */
+export const sprintOutcomes = ['completed', 'unfinished', 'cancelled', 'removed'] as const;
+export type SprintOutcome = (typeof sprintOutcomes)[number];
+
 /** Ordered from the largest to the smallest kind of work. */
 export const taskTypes = ['epic', 'feature', 'story', 'task', 'bug'] as const;
 export type TaskType = (typeof taskTypes)[number];
@@ -92,6 +100,7 @@ export const activityFields = [
   'reporter',
   'parent',
   'component',
+  'sprint',
   'milestone',
   'labels',
   'points',

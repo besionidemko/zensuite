@@ -7,6 +7,7 @@ import {
   labels,
   milestones,
   projects,
+  sprints,
   tasks,
   users,
   workflowStatuses,
@@ -18,7 +19,8 @@ import type { TaskColumns } from './task-columns.ts';
 import { taskKeyColumn } from './task-key.ts';
 
 type Describe = (database: Database, value: string) => Promise<string | null>;
-type NamedTable = typeof users | typeof components | typeof milestones | typeof workflowStatuses;
+type NamedTable =
+  typeof users | typeof components | typeof milestones | typeof sprints | typeof workflowStatuses;
 
 const nameFrom =
   (table: NamedTable, name: PgColumn): Describe =>
@@ -56,6 +58,7 @@ const trackedColumns: {
   { column: 'reporterId', field: 'reporter', describe: nameFrom(users, users.fullName) },
   { column: 'parentId', field: 'parent', describe: keyOfTask },
   { column: 'componentId', field: 'component', describe: nameFrom(components, components.name) },
+  { column: 'sprintId', field: 'sprint', describe: nameFrom(sprints, sprints.name) },
   { column: 'milestoneId', field: 'milestone', describe: nameFrom(milestones, milestones.name) },
   { column: 'points', field: 'points' },
   { column: 'estimateMinutes', field: 'estimate' },

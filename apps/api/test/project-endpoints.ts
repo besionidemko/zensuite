@@ -1,6 +1,14 @@
 /** Every endpoint of projects and tasks with a request that is valid, grouped by who may call it. */
 import type { InjectOptions } from 'fastify';
-import type { Comment, ProjectDetail, TaskDetail, TaskSummary } from '@zensuite/contracts';
+import {
+  companyDayOf,
+  type Comment,
+  type ProjectDetail,
+  type SprintReference,
+  type SprintStatus,
+  type TaskDetail,
+  type TaskSummary,
+} from '@zensuite/contracts';
 
 /** A project with one of everything, ready to be called. */
 export type Prepared = {
@@ -13,6 +21,7 @@ export type Prepared = {
   attachmentUrl: string;
   file: { fileName: string; contentType: string; size: number };
   otherPersonId: string;
+  sprints: Record<SprintStatus, SprintReference>;
 };
 type Endpoint = [name: string, build: (prepared: Prepared) => InjectOptions];
 export type EndpointList = readonly Endpoint[];
@@ -22,12 +31,26 @@ const versionOf = ({ project }: Prepared) => ({ version: project.version });
 const taskVersion = ({ task }: Prepared) => ({ version: task.version });
 const inBulk = ({ task }: Prepared) => ({ tasks: [{ key: task.key, version: task.version }] });
 
+export const sprintPlan = {
+  startDate: '2026-01-05',
+  endDate: '2026-01-16',
+  name: 'Sprint',
+  goal: 'Ship it',
+};
+
+/** A sprint that starts now may end on the same day. */
+export const currentDay = () => companyDayOf(new Date());
+
 /** Everyone in the project, and Admins. */
 export const reading: Endpoint[] = [
   ['read a project', ({ url }) => get(url)],
   ['list tasks', ({ url }) => get(`${url}/tasks`)],
   ['read the board', ({ url }) => get(`${url}/board`)],
   ['read the schedule', ({ url }) => get(`${url}/schedule?from=2026-01-01&to=2026-02-01`)],
+  ['list open sprints', ({ url }) => get(`${url}/sprints`)],
+  ['list completed sprints', ({ url }) => get(`${url}/sprints/completed`)],
+  ['follow a sprint', ({ url, sprints }) => get(`${url}/sprints/${sprints.active.id}/progress`)],
+  ['read a report', ({ url, sprints }) => get(`${url}/sprints/${sprints.completed.id}/report`)],
   ['list saved views', ({ url }) => get(`${url}/views`)],
   [
     'save a personal view',
@@ -112,6 +135,14 @@ export const editing: Endpoint[] = [
       payload: { taskKeys: [task.key] },
     }),
   ],
+  [
+    'plan a task into a sprint',
+    (prepared) => ({
+      method: 'PATCH',
+      url: prepared.taskUrl,
+      payload: { ...taskVersion(prepared), sprintId: prepared.sprints.planned.id },
+    }),
+  ],
   ['read the trash', ({ url }) => get(`${url}/trash`)],
   [
     'share a view',
@@ -192,6 +223,30 @@ export const managing: Endpoint[] = [
       method: 'PUT',
       url: `${prepared.url}/workflow`,
       payload: { ...versionOf(prepared), statuses: prepared.project.statuses },
+    }),
+  ],
+  [
+    'create a sprint',
+    ({ url }) => ({ method: 'POST', url: `${url}/sprints`, payload: sprintPlan }),
+  ],
+  [
+    'change a sprint',
+    ({ url, sprints }) => ({
+      method: 'PATCH',
+      url: `${url}/sprints/${sprints.planned.id}`,
+      payload: { version: 1, sprint: sprintPlan },
+    }),
+  ],
+  [
+    'delete a sprint',
+    ({ url, sprints }) => ({ method: 'DELETE', url: `${url}/sprints/${sprints.planned.id}` }),
+  ],
+  [
+    'close a sprint',
+    ({ url, sprints }) => ({
+      method: 'POST',
+      url: `${url}/sprints/${sprints.active.id}/close`,
+      payload: { version: 2, moveUnfinishedTo: sprints.planned.id },
     }),
   ],
   ...['labels', 'components', 'milestones'].map((list): Endpoint => [

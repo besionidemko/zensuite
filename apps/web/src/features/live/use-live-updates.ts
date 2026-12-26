@@ -6,6 +6,7 @@ import type { LiveEvent, TaskSummary } from '@zensuite/contracts';
 import { useAnnounce } from '@zensuite/ui';
 import { currentUserQuery } from '../../api/current-user.ts';
 import { projectQuery, projectsQuery } from '../../api/projects.ts';
+import { SPRINTS_KEY } from '../../api/sprints.ts';
 import {
   applySavedTask,
   findCachedTask,
@@ -72,6 +73,7 @@ function applyLiveEvent(queryClient: QueryClient, event: LiveEvent, effects: Eve
         queryClient,
         projectQuery(event.projectKey).queryKey,
         projectsQuery.queryKey,
+        SPRINTS_KEY,
         TASK_LISTS_KEY,
       );
       break;

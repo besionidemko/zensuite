@@ -30,7 +30,8 @@
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-i18next": "18.0.5"
+    "react-i18next": "18.0.5",
+    "recharts": "3.11.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

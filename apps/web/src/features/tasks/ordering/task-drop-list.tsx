@@ -26,9 +26,8 @@ function indexAtPoint(virtualizer: ListVirtualizer, point: ScreenPoint) {
   const element = virtualizer.scrollElement;
   const box = element?.getBoundingClientRect();
   if (!element || !box) return undefined;
-  const isInside =
-    point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom;
-  if (!isInside) return undefined;
+  // Only what can be seen counts: a list may be partly scrolled out of its page.
+  if (!document.elementsFromPoint(point.x, point.y).includes(element)) return undefined;
   const y = point.y - box.top + element.scrollTop;
   const below = virtualizer.measurementsCache.findIndex(({ start, size }) => start + size / 2 > y);
   return below === -1 ? virtualizer.options.count : below;

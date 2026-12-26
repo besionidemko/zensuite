@@ -8,7 +8,7 @@ import { sessions, users, type DatabaseConnection } from '@zensuite/db';
 import { createTestDatabase } from '@zensuite/db/testing';
 import { scheduleMaintenance, startMaintenanceWorker } from '../src/jobs/maintenance-queue.ts';
 
-const JOB_COUNT = 3;
+const JOB_COUNT = 4;
 
 let container: StartedRedisContainer;
 let redis: Redis;
@@ -64,6 +64,7 @@ it('runs every job as soon as the worker starts', async () => {
     'delete-expired-sessions': 1,
     'purge-trash': { tasks: 0, projects: 0 },
     'remove-abandoned-uploads': 0,
+    'take-sprint-snapshots': 0,
   });
   expect(await database.$count(sessions)).toBe(0);
 });

@@ -18,6 +18,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { relationTypes, taskPriorities, taskTypes } from '@zensuite/contracts';
 import { components, labels, milestones, projects, workflowStatuses } from './projects.ts';
+import { sprints } from './sprints.ts';
 import { users } from './users.ts';
 
 export const taskType = pgEnum('task_type', taskTypes);
@@ -52,6 +53,7 @@ export const tasks = pgTable(
       .references(() => users.id, { onDelete: 'restrict' }),
     componentId: uuid('component_id').references(() => components.id, { onDelete: 'set null' }),
     milestoneId: uuid('milestone_id').references(() => milestones.id, { onDelete: 'set null' }),
+    sprintId: uuid('sprint_id').references(() => sprints.id, { onDelete: 'set null' }),
     points: smallint(),
     estimateMinutes: integer('estimate_minutes'),
     startDate: date('start_date'),
@@ -86,6 +88,7 @@ export const tasks = pgTable(
     ),
     index('tasks_assignee_index').on(table.assigneeId),
     index('tasks_parent_index').on(table.parentId),
+    index('tasks_sprint_index').on(table.sprintId),
     index('tasks_status_index').on(table.statusId),
     index('tasks_deleted_index')
       .on(table.deletedAt)

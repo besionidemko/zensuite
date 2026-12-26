@@ -32,6 +32,28 @@ function FieldRow({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+type EstimateRowProps = Pick<TaskFieldsProps, 'task' | 'onChange'> & { canEdit: boolean };
+
+function EstimateRow({ task, canEdit, onChange }: EstimateRowProps) {
+  const { t } = useTranslation();
+  const label = t('tasks.fields.estimate');
+  return (
+    <FieldRow label={label}>
+      {canEdit ? (
+        <DurationField
+          label={label}
+          minutes={task.estimateMinutes}
+          onSave={(estimateMinutes) => onChange({ estimateMinutes })}
+        />
+      ) : (
+        <span className="px-2">
+          {task.estimateMinutes ? formatDuration(task.estimateMinutes) : t('tasks.noValue')}
+        </span>
+      )}
+    </FieldRow>
+  );
+}
+
 export function TaskFields({ task, project, onChange }: TaskFieldsProps) {
   const { t } = useTranslation();
   const format = useFormatters();
@@ -96,20 +118,9 @@ export function TaskFields({ task, project, onChange }: TaskFieldsProps) {
           className="max-w-24"
         />
       </FieldRow>
-      <FieldRow label={t('tasks.fields.estimate')}>
-        {canEdit ? (
-          <DurationField
-            label={t('tasks.fields.estimate')}
-            minutes={task.estimateMinutes}
-            onSave={(estimateMinutes) => onChange({ estimateMinutes })}
-          />
-        ) : (
-          <span className="px-2">
-            {task.estimateMinutes ? formatDuration(task.estimateMinutes) : t('tasks.noValue')}
-          </span>
-        )}
-      </FieldRow>
+      <EstimateRow task={task} canEdit={canEdit} onChange={onChange} />
       {project.components.length > 0 && renderChoice('component')}
+      {project.sprints.length > 0 && renderChoice('sprint')}
       {project.milestones.length > 0 && renderChoice('milestone')}
       {renderChoice('reporter')}
     </section>

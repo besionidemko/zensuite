@@ -1,5 +1,5 @@
 /** One project with its members, workflow and lists, and what the reader may do in it. */
-import { asc, eq, sql } from 'drizzle-orm';
+import { asc, desc, eq, sql } from 'drizzle-orm';
 import type { ProjectDetail } from '@zensuite/contracts';
 import {
   components,
@@ -7,6 +7,7 @@ import {
   milestones,
   projectMembers,
   projects,
+  sprints,
   users,
   workflowStatuses,
   type Database,
@@ -55,6 +56,17 @@ function loadLists(database: Database, projectId: string) {
       .from(milestones)
       .where(eq(milestones.projectId, projectId))
       .orderBy(asc(milestones.dueDate), asc(milestones.name)),
+    database
+      .select({
+        id: sprints.id,
+        name: sprints.name,
+        status: sprints.status,
+        startDate: sprints.startDate,
+        endDate: sprints.endDate,
+      })
+      .from(sprints)
+      .where(eq(sprints.projectId, projectId))
+      .orderBy(desc(sprints.startDate), desc(sprints.id)),
   ]);
 }
 
@@ -65,7 +77,7 @@ export async function getProject(
   const { database, actor } = context;
   const { project, projectRole } = await openProject(context, projectKey);
 
-  const [[summary], members, statuses, [labelList, componentList, milestoneList]] =
+  const [[summary], members, statuses, [labelList, componentList, milestoneList, sprintList]] =
     await Promise.all([
       loadProjectSummaries(database, eq(projects.id, project.id)),
       loadMembers(database, project.id),
@@ -81,6 +93,7 @@ export async function getProject(
     labels: labelList,
     components: componentList,
     milestones: milestoneList,
+    sprints: sprintList,
     permissions: {
       editTasks: isPermitted(actor, 'edit_tasks', { projectRole }),
       manage: isPermitted(actor, 'manage_project', { projectRole }),

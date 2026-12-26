@@ -55,6 +55,8 @@ export const errorCodes = [
   'not_a_member',
   'invalid_parent',
   'upload_incomplete',
+  'sprint_already_active',
+  'sprint_completed',
   'internal',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];

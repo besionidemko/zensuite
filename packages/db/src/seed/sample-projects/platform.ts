@@ -1,4 +1,5 @@
 /** Sample project: building ZenSuite itself. Everything in it is invented. */
+import { finishedPlatformTasks, platformSprints } from './platform-history.ts';
 import type { SampleProject } from './sample-types.ts';
 
 export const platform: SampleProject = {
@@ -23,6 +24,7 @@ export const platform: SampleProject = {
     { name: 'First team on board', dueIn: 12 },
     { name: 'Whole company', dueIn: 45 },
   ],
+  sprints: platformSprints,
   tasks: [
     {
       title: 'Move daily planning out of Azure DevOps',
@@ -38,6 +40,8 @@ export const platform: SampleProject = {
       children: [
         {
           title: 'See the state of a project on one board',
+          sprint: 'Sprint 4',
+          estimateHours: 24,
           type: 'story',
           status: 'in_review',
           priority: 'high',
@@ -61,6 +65,7 @@ export const platform: SampleProject = {
           children: [
             {
               title: 'Announce card moves to screen readers',
+              sprint: 'Sprint 4',
               status: 'in_progress',
               assignee: 'Sara Kola',
               points: 2,
@@ -71,6 +76,9 @@ export const platform: SampleProject = {
             },
             {
               title: 'Columns jump when a filter hides every card',
+              sprint: 'Sprint 4',
+              joinedIn: -3,
+              estimateHours: 3,
               type: 'bug',
               status: 'to_do',
               priority: 'high',
@@ -83,6 +91,8 @@ export const platform: SampleProject = {
         },
         {
           title: 'Find any task by typing a few letters',
+          sprint: 'Sprint 4',
+          estimateHours: 18,
           type: 'story',
           status: 'in_progress',
           assignee: 'Dritan Basha',
@@ -104,6 +114,8 @@ export const platform: SampleProject = {
     },
     {
       title: 'Sign in with the company account',
+      sprint: 'Sprint 3',
+      estimateHours: 16,
       type: 'feature',
       status: 'done',
       priority: 'urgent',
@@ -115,6 +127,8 @@ export const platform: SampleProject = {
     },
     {
       title: 'Back up the database every night',
+      sprint: 'Sprint 5',
+      estimateHours: 10,
       status: 'to_do',
       priority: 'urgent',
       assignee: 'Gent Bajrami',
@@ -126,6 +140,8 @@ export const platform: SampleProject = {
     },
     {
       title: 'Session expires while someone is typing a comment',
+      sprint: 'Sprint 4',
+      estimateHours: 8,
       type: 'bug',
       status: 'in_progress',
       priority: 'urgent',
@@ -140,6 +156,8 @@ export const platform: SampleProject = {
     },
     {
       title: 'Draw the empty state for a new project',
+      sprint: 'Sprint 4',
+      joinedIn: -2,
       status: 'in_review',
       assignee: 'Nora Zeka',
       points: 1,
@@ -149,6 +167,7 @@ export const platform: SampleProject = {
     },
     {
       title: 'Alert the team when background jobs fail',
+      sprint: 'Sprint 5',
       status: 'to_do',
       assignee: 'Gent Bajrami',
       points: 3,
@@ -158,6 +177,8 @@ export const platform: SampleProject = {
     },
     {
       title: 'Check the color contrast of the dark theme',
+      sprint: 'Sprint 4',
+      estimateHours: 5,
       status: 'done',
       assignee: 'Sara Kola',
       points: 2,
@@ -196,5 +217,6 @@ export const platform: SampleProject = {
       priority: 'low',
       component: 'Web app',
     },
+    ...finishedPlatformTasks,
   ],
 };

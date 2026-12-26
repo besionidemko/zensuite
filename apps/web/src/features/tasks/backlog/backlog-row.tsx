@@ -3,14 +3,25 @@ import { GripVertical } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TaskSummary } from '@zensuite/contracts';
-import { Avatar, iconSize } from '@zensuite/ui';
-import { PriorityIcon, TypeIcon } from '../components/task-icons.tsx';
+import { Avatar, Badge, iconSize } from '@zensuite/ui';
+import { PriorityIcon, StatusIcon, TypeIcon } from '../components/task-icons.tsx';
 import { TaskLink } from '../components/task-link.tsx';
 import { TaskMenu } from '../ordering/task-menu.tsx';
 
-type BacklogRowProps = { task: TaskSummary; listId: string; canMove: boolean };
+type BacklogRowProps = {
+  task: TaskSummary;
+  listId: string;
+  canMove: boolean;
+  /** For lists that mix tasks of every status. */
+  showsStatus?: boolean;
+};
 
-export const BacklogRow = memo(function BacklogRow({ task, listId, canMove }: BacklogRowProps) {
+export const BacklogRow = memo(function BacklogRow({
+  task,
+  listId,
+  canMove,
+  showsStatus = false,
+}: BacklogRowProps) {
   const { t } = useTranslation();
   return (
     <div className="flex h-10 items-center gap-2 rounded-md border border-line bg-surface-raised pr-1 pl-2 transition-colors hover:border-line-control pointer-coarse:h-12">
@@ -21,6 +32,7 @@ export const BacklogRow = memo(function BacklogRow({ task, listId, canMove }: Ba
           className="shrink-0 cursor-grab text-ink-muted"
         />
       )}
+      {showsStatus && <StatusIcon category={task.status.category} label={task.status.name} />}
       <TypeIcon type={task.type} label={t(`tasks.types.${task.type}`)} />
       <span className="hidden shrink-0 text-sm text-ink-muted tabular-nums sm:inline">
         {task.key}
@@ -33,6 +45,7 @@ export const BacklogRow = memo(function BacklogRow({ task, listId, canMove }: Ba
       >
         {task.title}
       </TaskLink>
+      {task.wasAddedToSprint && <Badge tone="warning">{t('sprints.addedLater')}</Badge>}
       <PriorityIcon priority={task.priority} label={t(`tasks.priorityOf.${task.priority}`)} />
       {task.points !== null && (
         <span className="text-sm text-ink-muted tabular-nums" title={t('tasks.fields.points')}>

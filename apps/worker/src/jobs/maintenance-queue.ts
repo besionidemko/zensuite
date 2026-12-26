@@ -1,17 +1,25 @@
 /** The queue for regular housekeeping, and the schedule of each job in it. */
 import { Queue, Worker, type ConnectionOptions } from 'bullmq';
 import type { FileStorage } from '@zensuite/contracts';
-import { deleteExpiredSessions, purgeTrash, removeAbandonedUploads } from '@zensuite/core';
+import {
+  deleteExpiredSessions,
+  purgeTrash,
+  removeAbandonedUploads,
+  takeSprintSnapshots,
+} from '@zensuite/core';
 import type { Database } from '@zensuite/db';
 
 const QUEUE_NAME = 'maintenance';
-const HOUR = 60 * 60 * 1000;
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const jobSchedules = {
   'delete-expired-sessions': { every: HOUR },
   'purge-trash': { every: DAY },
   'remove-abandoned-uploads': { every: DAY },
+  // Often, so the last snapshot of a day is close to how the day ended.
+  'take-sprint-snapshots': { every: 10 * MINUTE },
 };
 type MaintenanceJobName = keyof typeof jobSchedules;
 
@@ -23,6 +31,7 @@ const jobHandlers: Record<MaintenanceJobName, JobHandler> = {
   'delete-expired-sessions': ({ database }) => deleteExpiredSessions(database),
   'purge-trash': ({ database, storage }) => purgeTrash(database, storage),
   'remove-abandoned-uploads': ({ database, storage }) => removeAbandonedUploads(database, storage),
+  'take-sprint-snapshots': ({ database }) => takeSprintSnapshots(database),
 };
 
 function isMaintenanceJob(name: string): name is MaintenanceJobName {

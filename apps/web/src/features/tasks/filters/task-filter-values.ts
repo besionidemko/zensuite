@@ -11,6 +11,7 @@ const choiceFilters = [
   'reporter',
   'label',
   'component',
+  'sprint',
   'milestone',
 ] as const;
 export type ChoiceFilter = (typeof choiceFilters)[number];

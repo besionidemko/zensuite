@@ -20,6 +20,7 @@ export const taskFiltersSchema = z.object({
   reporter: personFilter.optional(),
   label: commaSeparated(idOrNone).optional(),
   component: commaSeparated(idOrNone).optional(),
+  sprint: commaSeparated(idOrNone).optional(),
   milestone: commaSeparated(idOrNone).optional(),
   parent: taskKeySchema.optional(),
   startFrom: planDateSchema.optional(),

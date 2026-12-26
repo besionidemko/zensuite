@@ -15,10 +15,22 @@ export type SampleTask = Schedule & {
   label?: string;
   component?: string;
   milestone?: string;
+  sprint?: string;
+  /** The day it joined a sprint that was already running. */
+  joinedIn?: number;
   description?: string;
   checklist?: string[];
   comments?: { author: string; text: string }[];
   children?: SampleTask[];
+};
+
+export type SampleSprint = {
+  name: string;
+  goal: string;
+  startsIn: number;
+  endsIn: number;
+  /** Titles of tasks that were unfinished at the end and are in a later sprint now. */
+  carriedOver: string[];
 };
 
 export type SampleProject = {
@@ -33,5 +45,6 @@ export type SampleProject = {
   labels: { name: string; color: ColorName }[];
   components: string[];
   milestones: { name: string; dueIn: number }[];
+  sprints?: SampleSprint[];
   tasks: SampleTask[];
 };

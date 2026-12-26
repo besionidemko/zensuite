@@ -17,6 +17,7 @@ function asChanges(task: AnyTask): { [Field in keyof Required<TaskChanges>]: unk
     parentKey: task.parent?.key ?? null,
     labelIds: task.labels.map(({ id }) => id).toSorted(),
     componentId: task.componentId,
+    sprintId: task.sprintId,
     milestoneId: task.milestoneId,
     points: task.points,
     estimateMinutes: task.estimateMinutes,

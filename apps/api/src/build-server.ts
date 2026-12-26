@@ -13,6 +13,7 @@ import { meRoutes } from './features/me/routes.ts';
 import { notificationRoutes } from './features/notifications/routes.ts';
 import { peopleRoutes } from './features/people/routes.ts';
 import { projectRoutes, trashedProjectRoutes } from './features/projects/routes.ts';
+import { activeSprintRoutes } from './features/projects/sprint-routes.ts';
 import { searchRoutes } from './features/search/routes.ts';
 import { signInRoutes } from './features/sign-in/routes.ts';
 import { taskRoutes } from './features/tasks/routes.ts';
@@ -90,6 +91,7 @@ export async function buildServer(dependencies: ServerDependencies, options: Ser
         await signedIn.register(usersRoutes, { prefix: '/users' });
         await signedIn.register(auditRoutes, { prefix: '/audit-events' });
         await signedIn.register(projectRoutes, { prefix: '/projects' });
+        await signedIn.register(activeSprintRoutes, { prefix: '/active-sprints' });
         await signedIn.register(trashedProjectRoutes, { prefix: '/trashed-projects' });
         await signedIn.register(taskRoutes(dependencies.storage), { prefix: '/tasks' });
         await signedIn.register(searchRoutes, { prefix: '/search' });

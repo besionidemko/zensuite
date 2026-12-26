@@ -1,9 +1,10 @@
 /** Board view of a project. */
 import { useQuery } from '@tanstack/react-query';
-import { Rows3 } from 'lucide-react';
+import { IterationCcw, Rows3 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Skeleton } from '@zensuite/ui';
+import { Button, iconSize, Skeleton } from '@zensuite/ui';
 import { useProject } from '../../../api/projects.ts';
+import { SprintStrip } from '../../sprints/sprint-strip.tsx';
 import { boardQuery } from '../data/task-queries.ts';
 import { useProjectView } from '../views/use-project-view.ts';
 import { ViewFrame } from '../views/view-frame.tsx';
@@ -33,6 +34,8 @@ export function BoardPage() {
   const { t } = useTranslation();
   const { projectKey, filters, lanes, change } = useProjectView();
   const project = useProject(projectKey);
+  const activeSprint = project.sprints.find(({ status }) => status === 'active');
+  const showsActiveSprint = activeSprint !== undefined && filters.sprint === activeSprint.id;
   const board = useQuery(boardQuery(projectKey, filters));
 
   return (
@@ -47,16 +50,33 @@ export function BoardPage() {
       }}
       skeleton={<BoardSkeleton />}
       controls={
-        <ViewSelect
-          label={t('board.lanes')}
-          icon={Rows3}
-          value={lanes}
-          options={laneGroupings.map((value) => ({ value, label: t(`board.lanesBy.${value}`) }))}
-          onChange={(value) => change({ lanes: value })}
-        />
+        <>
+          {activeSprint && (
+            <Button
+              aria-pressed={showsActiveSprint}
+              className="aria-pressed:bg-surface-selected aria-pressed:text-accent-ink"
+              icon={<IterationCcw aria-hidden size={iconSize.small} />}
+              onClick={() => change({ sprint: showsActiveSprint ? undefined : activeSprint.id })}
+            >
+              {t('sprints.board')}
+            </Button>
+          )}
+          <ViewSelect
+            label={t('board.lanes')}
+            icon={Rows3}
+            value={lanes}
+            options={laneGroupings.map((value) => ({ value, label: t(`board.lanesBy.${value}`) }))}
+            onChange={(value) => change({ lanes: value })}
+          />
+        </>
       }
     >
-      {({ tasks }) => <TaskBoard project={project} tasks={tasks} laneGrouping={lanes} />}
+      {({ tasks }) => (
+        <>
+          {filters.sprint && <SprintStrip projectKey={projectKey} sprintId={filters.sprint} />}
+          <TaskBoard project={project} tasks={tasks} laneGrouping={lanes} />
+        </>
+      )}
     </ViewFrame>
   );
 }

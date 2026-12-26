@@ -9,6 +9,7 @@ import { components, milestones, tasks, type Database } from '@zensuite/db';
 import { requireDatesInOrder } from '../projects/update-project.ts';
 import { providedValues } from '../provided-values.ts';
 import { readRichText } from '../rich-text.ts';
+import { hasSprintClosed, requireOpenSprint } from '../sprints/sprint-access.ts';
 import {
   requireListEntries,
   requireMember,
@@ -26,6 +27,7 @@ type Current = {
   startDate: string | null;
   dueDate: string | null;
   finishedAt: Date | null;
+  sprintId: string | null;
 };
 
 /** Moving between two finished statuses keeps the original finishing time. */
@@ -44,6 +46,21 @@ async function requirePeopleAndLists(
   if (milestoneId) await requireListEntries(transaction, projectId, milestones, [milestoneId]);
 }
 
+/** Unfinished work cannot stay in a closed sprint, where nobody would find it anymore. */
+async function sprintAfterChange(
+  transaction: Database,
+  { projectId, sprintId, finishedAt }: Current,
+  columns: TaskColumns,
+) {
+  if (columns.sprintId && columns.sprintId !== sprintId) {
+    await requireOpenSprint(transaction, { projectId, sprintId: columns.sprintId });
+  }
+  const isReopened = columns.finishedAt === null && finishedAt !== null;
+  const nextSprintId = columns.sprintId === undefined ? sprintId : columns.sprintId;
+  if (!isReopened || !nextSprintId) return columns.sprintId;
+  return (await hasSprintClosed(transaction, nextSprintId)) ? null : columns.sprintId;
+}
+
 export async function toTaskColumns(
   transaction: Database,
   current: Current,
@@ -57,6 +74,8 @@ export async function toTaskColumns(
     const { category } = await requireStatus(transaction, projectId, values.statusId);
     columns.finishedAt = finishedAtFor(category, current.finishedAt);
   }
+  const sprintId = await sprintAfterChange(transaction, current, columns);
+  if (sprintId !== undefined) columns.sprintId = sprintId;
   if (parentKey !== undefined) {
     const type = values.type ?? current.type;
     columns.parentId = parentKey

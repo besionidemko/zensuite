@@ -6,7 +6,7 @@ import {
   type SaveWorkflow,
   type WorkflowStatus,
 } from '@zensuite/contracts';
-import { tasks, workflowStatuses, type Database } from '@zensuite/db';
+import { sprints, tasks, workflowStatuses, type Database } from '@zensuite/db';
 import type { ActorContext } from '../context.ts';
 import { DomainError } from '../domain-error.ts';
 import { loadStatuses } from './get-project.ts';
@@ -68,6 +68,19 @@ async function updateFinishedTimes(transaction: Database, projectId: string) {
   `);
 }
 
+/** Tasks that are open again cannot stay in a sprint that is over. */
+async function leaveClosedSprints(transaction: Database, projectId: string) {
+  await transaction.execute(sql`
+    UPDATE ${tasks}
+    SET sprint_id = NULL
+    FROM ${sprints}
+    WHERE ${sprints.id} = ${tasks.sprintId}
+      AND ${sprints.status} = 'completed'
+      AND ${tasks.projectId} = ${projectId}
+      AND ${tasks.finishedAt} IS NULL
+  `);
+}
+
 export function saveWorkflow(
   context: ActorContext,
   projectKey: string,
@@ -88,6 +101,7 @@ export function saveWorkflow(
         await removeStatus(transaction, status, isUsable ? replacementId : undefined);
       }
       await updateFinishedTimes(transaction, project.id);
+      await leaveClosedSprints(transaction, project.id);
     },
   });
 }

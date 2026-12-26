@@ -40,6 +40,11 @@ export function useFilterFields(project: ProjectChoices): FilterField[] {
       options: [options.nothing, ...options.component],
     },
     {
+      name: 'sprint',
+      label: t('tasks.fields.sprint'),
+      options: [options.nothing, ...options.sprint],
+    },
+    {
       name: 'milestone',
       label: t('tasks.fields.milestone'),
       options: [options.nothing, ...options.milestone],

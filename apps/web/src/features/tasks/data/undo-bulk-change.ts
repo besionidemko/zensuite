@@ -19,6 +19,7 @@ function previousValues(task: TaskSummary, changes: BulkChanges): BulkChanges {
     ...(changes.priority !== undefined && { priority: task.priority }),
     ...(changes.assigneeId !== undefined && { assigneeId: task.assignee?.id ?? null }),
     ...(changes.componentId !== undefined && { componentId: task.componentId }),
+    ...(changes.sprintId !== undefined && { sprintId: task.sprintId }),
     ...(changes.milestoneId !== undefined && { milestoneId: task.milestoneId }),
     ...(changes.dueDate !== undefined && { dueDate: task.dueDate }),
     ...previousLabel(task, changes),

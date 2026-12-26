@@ -1,7 +1,14 @@
 /** Checks that sample data is complete and that seeding twice adds nothing. */
 import { eq, isNull, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, inject, it } from 'vitest';
-import { projectMembers, tasks, users, type DatabaseConnection } from '../src/index.ts';
+import {
+  projectMembers,
+  sprintReports,
+  sprints,
+  tasks,
+  users,
+  type DatabaseConnection,
+} from '../src/index.ts';
 import { sampleEmail, samplePeople, sampleProjects, seedDatabase } from '../src/seed/index.ts';
 import { createTestDatabase } from '../src/testing/index.ts';
 
@@ -25,6 +32,24 @@ it('adds everyone once, with only the chief executive lacking a manager', async 
     .from(users)
     .where(isNull(users.managerId));
   expect(withoutManager).toEqual([{ fullName: 'Arta Hoxha' }]);
+});
+
+it('gives sprints a past that fits their tasks', async () => {
+  const { database } = connection;
+  const rows = await database.select().from(sprints).orderBy(sprints.startDate);
+  expect(rows.map(({ status }) => status)).toEqual([
+    ...['completed', 'completed', 'completed', 'active', 'planned'],
+  ]);
+  for (const { report } of await database.select().from(sprintReports)) {
+    expect(report.committed.tasks + report.added.tasks).toBe(
+      report.completed.tasks + report.unfinished.tasks,
+    );
+    expect(report.days.at(-1)).toEqual({
+      day: report.endDate,
+      scope: expect.objectContaining({ tasks: report.tasks.length }) as object,
+      done: report.completed,
+    });
+  }
 });
 
 it('assigns work only to people in the project, with something due today', async () => {

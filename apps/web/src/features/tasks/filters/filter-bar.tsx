@@ -7,7 +7,12 @@ import { FilterSearch } from '../../../components/filter-search.tsx';
 import type { ProjectChoices } from '../components/use-task-options.tsx';
 import { AllFiltersDialog } from './all-filters-dialog.tsx';
 import { FilterPicker } from './filter-picker.tsx';
-import { countFilters, noFilters, type TaskFilterValues } from './task-filter-values.ts';
+import {
+  countFilters,
+  noFilters,
+  type ChoiceFilter,
+  type TaskFilterValues,
+} from './task-filter-values.ts';
 import { useFilterFields } from './use-filter-fields.ts';
 
 /** The filters used most stay visible; the rest are one click away. */
@@ -17,14 +22,22 @@ type FilterBarProps = {
   project: ProjectChoices;
   filters: TaskFilterValues;
   onFiltersChange: (filters: TaskFilterValues) => void;
+  /** A filter that the current view decides itself. */
+  fixedFilter?: ChoiceFilter;
   /** Controls of the current view, such as grouping. */
   children?: ReactNode;
 };
 
-export function FilterBar({ project, filters, onFiltersChange, children }: FilterBarProps) {
+export function FilterBar({
+  project,
+  filters,
+  onFiltersChange,
+  fixedFilter,
+  children,
+}: FilterBarProps) {
   const { t } = useTranslation();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const fields = useFilterFields(project);
+  const fields = useFilterFields(project).filter(({ name }) => name !== fixedFilter);
   const activeCount = countFilters(filters);
 
   const clear = () => onFiltersChange(noFilters);
