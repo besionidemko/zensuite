@@ -22,7 +22,7 @@ FROM source AS build
 # The manifest serves the size check only and is not for the public.
 RUN pnpm build && rm -r apps/web/dist/.vite
 
-# Production images hold Node.js and one bundled file, without package managers.
+# Production images hold Node.js, one bundled file and the fonts it uses, without package managers.
 FROM node:24-alpine AS runtime
 # Security fixes reach the package repository before they reach the base image.
 RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules /opt/yarn-* \

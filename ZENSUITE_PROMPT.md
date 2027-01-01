@@ -360,12 +360,12 @@ Build the components and a page showing all of them in every state **before** bu
    *Done when* two browsers see each other's changes within a second and the 500-task board meets its budget.
 3. **Sprints:** section 5.
    *Done when* a sprint can be planned, run, closed and reported with correct charts.
-4. **Azure DevOps:** importer, Repos, Pipelines.
-   *Done when* importing twice from the fake creates no duplicates and the comparison report matches.
-5. **Timesheets:** section 6.
+4. **Timesheets:** section 6.
    *Done when* a full week goes from timer to locked, and export totals match the screen.
-6. **HR and leave:** section 7.
+5. **HR and leave:** section 7.
    *Done when* approved leave changes the calendar, capacity and timesheet, and cancelling reverses it.
+6. **Azure DevOps:** importer, Repos, Pipelines.
+   *Done when* importing twice from the fake creates no duplicates and the comparison report matches.
 7. **GitHub**
    *Done when* a merged PR moves its task and a repeated webhook does nothing.
 8. **Slack, then Teams**

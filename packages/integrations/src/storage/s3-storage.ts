@@ -49,6 +49,17 @@ export class S3Storage implements FileStorage {
     return { url: signed.url, headers: { 'content-type': contentType } };
   }
 
+  async save(storageKey: string, content: Uint8Array, contentType: string) {
+    const address = this.#addressOf(this.#options.endpoint, storageKey);
+    // Copied, because the content may be a view into a larger, shared buffer.
+    const body = new Uint8Array(content);
+    const headers = { 'content-type': contentType };
+    requireSuccess(
+      await this.#client.fetch(address, { method: 'PUT', body, headers }),
+      'save a file',
+    );
+  }
+
   async createDownload(
     storageKey: string,
     { fileName, isInline }: { fileName: string; isInline: boolean },

@@ -1,17 +1,17 @@
 /** Compares the time each person has during a sprint with the time their tasks need. */
 import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { OpenSprint, PersonCapacity } from '@zensuite/contracts';
+import { formatDuration, type OpenSprint, type PersonCapacity } from '@zensuite/contracts';
 import { Avatar, iconSize, Meter } from '@zensuite/ui';
-import { describeWork, hoursText } from '../measures.ts';
+import { describeWork } from '../measures.ts';
 
 function PersonRow({ entry }: { entry: PersonCapacity }) {
   const { t } = useTranslation();
   const { person, availableMinutes, planned, unestimatedTasks } = entry;
   const excess = planned.minutes - availableMinutes;
   const text = t('sprints.plannedOf', {
-    planned: hoursText(planned.minutes),
-    available: hoursText(availableMinutes),
+    planned: formatDuration(planned.minutes),
+    available: formatDuration(availableMinutes),
   });
   return (
     <li className="flex items-center gap-3 py-1.5">
@@ -33,7 +33,7 @@ function PersonRow({ entry }: { entry: PersonCapacity }) {
           <span className="flex flex-wrap gap-x-3 text-xs">
             {excess > 0 && (
               <span className="text-danger-ink">
-                {t('sprints.tooMuch', { time: hoursText(excess) })}
+                {t('sprints.tooMuch', { time: formatDuration(excess) })}
               </span>
             )}
             {unestimatedTasks > 0 && (
@@ -65,8 +65,8 @@ export function SprintCapacity({ sprint, isOpenAtFirst }: SprintCapacityProps) {
         <span className="font-medium">{t('sprints.capacity')}</span>
         <span className="tabular-nums">
           {t('sprints.plannedOf', {
-            planned: hoursText(scope.minutes),
-            available: hoursText(available),
+            planned: formatDuration(scope.minutes),
+            available: formatDuration(available),
           })}
         </span>
       </summary>
@@ -79,7 +79,7 @@ export function SprintCapacity({ sprint, isOpenAtFirst }: SprintCapacityProps) {
         <p className="pb-2 text-sm text-ink-muted">
           {t('sprints.withoutAssignee', {
             tasks: describeWork(unassigned, 'tasks', t),
-            time: hoursText(unassigned.minutes),
+            time: formatDuration(unassigned.minutes),
           })}
         </p>
       )}

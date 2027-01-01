@@ -37,6 +37,7 @@ export const rolePermissions = {
     manager: 'direct_reports',
     member: 'nobody',
   },
+  manage_time_settings: { admin: 'anyone', hr: 'anyone', manager: 'nobody', member: 'nobody' },
   view_time_reports: {
     admin: 'anyone',
     hr: 'anyone',

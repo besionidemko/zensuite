@@ -42,7 +42,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
       </Button>
       <Suspense
         fallback={
-          <span className="flex w-20 justify-end">
+          <span className="flex w-30 justify-end">
             <Skeleton className="size-7 rounded-full" />
           </span>
         }

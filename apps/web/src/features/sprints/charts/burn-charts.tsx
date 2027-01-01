@@ -1,10 +1,9 @@
 /** Burndown and burnup of a sprint, with the same numbers as a table. */
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { SprintProgress } from '@zensuite/contracts';
+import { formatDuration, type SprintProgress } from '@zensuite/contracts';
 import { useFormatters } from '../../../i18n/use-formatters.ts';
 import type { WorkMeasure } from '../../tasks/views/view-search.ts';
-import { hoursText } from '../measures.ts';
 import { BurnChart } from './burn-chart.tsx';
 import { burnRowsOf } from './chart-rows.ts';
 import { DataTable } from './data-table.tsx';
@@ -15,7 +14,7 @@ export function BurnCharts({ progress, measure }: BurnChartsProps) {
   const { t } = useTranslation();
   const format = useFormatters();
   const rows = useMemo(() => burnRowsOf(progress, measure), [progress, measure]);
-  const inWords = measure === 'minutes' ? hoursText : format.number;
+  const inWords = measure === 'minutes' ? formatDuration : format.number;
 
   return (
     <div className="flex flex-col gap-4">

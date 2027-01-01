@@ -7,6 +7,8 @@ export type FileStorage = {
     storageKey: string,
     file: StoredFile,
   ) => Promise<{ url: string; headers: Record<string, string> }>;
+  /** Stores a file that ZenSuite itself made. */
+  save: (storageKey: string, content: Uint8Array, contentType: string) => Promise<void>;
   /** A short-lived address to download the file under its original name. */
   createDownload: (
     storageKey: string,

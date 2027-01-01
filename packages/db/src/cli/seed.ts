@@ -9,9 +9,9 @@ if (process.env.NODE_ENV === 'production') {
 
 const connection = connectDatabase({ url: requireDatabaseUrl() });
 try {
-  const { people, projects } = await seedDatabase(connection.database);
+  const { people, projects, weeks } = await seedDatabase(connection.database);
   console.log(
-    `Sample data ready: ${String(people)} people and ${String(projects)} projects added.`,
+    `Sample data ready: ${String(people)} people, ${String(projects)} projects and ${String(weeks)} weeks of time added.`,
   );
 } finally {
   await connection.close();

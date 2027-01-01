@@ -9,7 +9,7 @@ export type FieldControlProps = {
 
 type FieldProps = {
   label: string;
-  help?: string;
+  help?: string | undefined;
   error?: string | undefined;
   children: (controlProps: FieldControlProps) => ReactNode;
 };

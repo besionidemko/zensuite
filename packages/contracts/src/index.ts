@@ -1,6 +1,7 @@
 /** Public entry point for the schemas and types shared by the API and its clients. */
 export * from './access.ts';
 export * from './audit.ts';
+export * from './durations.ts';
 export * from './errors.ts';
 export * from './file-storage.ts';
 export * from './live-events.ts';
@@ -9,6 +10,7 @@ export * from './notifications.ts';
 export * from './pagination.ts';
 export * from './people.ts';
 export * from './projects.ts';
+export * from './reports.ts';
 export * from './return-path.ts';
 export * from './saved-views.ts';
 export * from './search.ts';
@@ -18,6 +20,11 @@ export * from './sprints.ts';
 export * from './task-details.ts';
 export * from './task-queries.ts';
 export * from './tasks.ts';
+export * from './time-settings.ts';
+export * from './time-values.ts';
+export * from './time.ts';
+export * from './timesheet-approvals.ts';
+export * from './timesheets.ts';
 export * from './users.ts';
 export * from './values.ts';
 export * from './work-days.ts';

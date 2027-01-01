@@ -2,6 +2,7 @@
 import { sql, type SQL } from 'drizzle-orm';
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -126,8 +127,11 @@ export const notifications = pgTable(
     id: id(),
     userId: userId('user_id'),
     kind: notificationKind().notNull(),
-    taskId: taskId(),
-    actorId: userId('actor_id'),
+    /** Empty for messages about a week or an export. */
+    taskId: uuid('task_id').references(() => tasks.id, { onDelete: 'cascade' }),
+    /** Empty for messages from ZenSuite itself. */
+    actorId: uuid('actor_id').references(() => users.id, { onDelete: 'restrict' }),
+    weekStart: date('week_start'),
     createdAt: createdAt(),
     readAt: timestamp('read_at', { withTimezone: true }),
   },

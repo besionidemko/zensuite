@@ -1,6 +1,6 @@
 # Performance
 
-Measured on 25 December 2026, at the end of phase 2.
+Measured on 25 December 2026, at the end of phase 2. Recorded time and the first download were measured on 1 January 2027, at the end of phase 4.
 
 ## Setup
 
@@ -13,7 +13,7 @@ Measured on 25 December 2026, at the end of phase 2.
 
 | Measure                                          | Budget | Measured           | Met    |
 | ------------------------------------------------ | ------ | ------------------ | ------ |
-| Initial JavaScript, compressed                   | 200 KB | 190.1 KB           | Yes    |
+| Initial JavaScript, compressed                   | 200 KB | 195.3 KB           | Yes    |
 | Largest Contentful Paint                         | 1.5 s  | 0.4–0.9 s          | Yes    |
 | Dragging on a board with 500 tasks               | 60 fps | 60 fps             | Yes    |
 | Interaction to Next Paint: menus, search, typing | 100 ms | 24–96 ms           | Yes    |
@@ -40,7 +40,29 @@ p95 values move by up to a third between runs on this laptop. The board with 500
 | One project                       | 17 ms  | 41 ms  |
 | One task                          | 24 ms  | 28 ms  |
 
+## Recorded time
+
+With 1,990,000 time entries of about 200 people. These times are for the work behind each screen, without HTTP. The test data has few tasks, so each holds far more entries than a real one, which makes the estimates report slower than it would be.
+
+| Work                                        | Median | p95    |
+| ------------------------------------------- | ------ | ------ |
+| One person's week                           | 22 ms  | 42 ms  |
+| Weeks to approve, 190 people                | 37 ms  | 47 ms  |
+| Report on recorded time, one month          | 38 ms  | 44 ms  |
+| Report on recorded time, one year           | 248 ms | 264 ms |
+| Report on hours against schedule, one month | 75 ms  | 92 ms  |
+| Report on hours against schedule, one year  | 685 ms | 735 ms |
+| Report on single entries, one month         | 34 ms  | 47 ms  |
+| Report on single entries, one year          | 179 ms | 190 ms |
+| Report on estimates, one month              | 731 ms | 780 ms |
+| Report on estimates, one year               | 816 ms | 862 ms |
+
+Reports on a month meet the budget of 150 ms for reads, except the one on estimates. Reports on a year do not.
+
 ## What made the difference
+
+- **Report on single entries, 5.2 s to 0.2 s for a year.** The screen reads only the rows it shows, and the total comes from the database.
+- **Report on hours, 2.1 s to 0.7 s for a year.** The days of each schedule are worked out once, not for every person.
 
 - **Project list, 3.1 s to 0.1 s.** Tasks were counted twice for each project from the table itself. They are now counted once, from an index that holds all a count needs.
 - **Board.** The indexes for comments, files and checklists also hold all their counts need, and PostgreSQL has enough memory for the tables in use.
@@ -50,5 +72,6 @@ p95 values move by up to a third between runs on this laptop. The board with 500
 
 ## Left for phase 11
 
+- Speed up reports on a year and the report on estimates.
 - Send the timeline fewer values for each task.
 - Measure again on hardware like production, and going between views with a graphics card.

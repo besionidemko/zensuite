@@ -1,8 +1,8 @@
 /** Estimate typed as people say it: `2h`, `90m` or `1h 30m`. */
 import { useTranslation } from 'react-i18next';
+import { formatDuration, parseDuration } from '@zensuite/contracts';
 import { useInlineEdit } from '../../../use-inline-edit.ts';
 import { inlineFieldClasses } from '../components/inline-classes.ts';
-import { formatDuration, parseDuration } from './duration.ts';
 
 const MAXIMUM_MINUTES = 600_000;
 

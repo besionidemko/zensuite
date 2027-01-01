@@ -1,10 +1,10 @@
 /** Committed next to completed work for each finished sprint. */
 import { useTranslation } from 'react-i18next';
-import type { CompletedSprint } from '@zensuite/contracts';
+import { formatDuration, type CompletedSprint } from '@zensuite/contracts';
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 import { useFormatters } from '../../../i18n/use-formatters.ts';
 import type { WorkMeasure } from '../../tasks/views/view-search.ts';
-import { describeWork, hoursText } from '../measures.ts';
+import { describeWork } from '../measures.ts';
 import {
   chartMargin,
   ChartFrame,
@@ -29,7 +29,7 @@ type VelocityChartProps = {
 export function VelocityChart({ sprints, measure }: VelocityChartProps) {
   const { t } = useTranslation();
   const format = useFormatters();
-  const inWords = measure === 'minutes' ? hoursText : format.number;
+  const inWords = measure === 'minutes' ? formatDuration : format.number;
   const committed = { label: t('sprints.series.committed'), look: 'context' } as const;
   const completed = { label: t('sprints.series.completed'), look: 'main' } as const;
   // Names can repeat, so bars are told apart by id.

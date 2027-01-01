@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 export type ShortcutHandlers = {
   openPalette: () => void;
   createTask: () => void;
+  openTimer: () => void;
   showShortcuts: () => void;
 };
 
@@ -26,7 +27,7 @@ export function useShortcuts(handlers: ShortcutHandlers) {
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
-      const { openPalette, createTask, showShortcuts } = latest.current;
+      const { openPalette, createTask, openTimer, showShortcuts } = latest.current;
       const key = event.key.toLowerCase();
       if ((event.ctrlKey || event.metaKey) && key === 'k') {
         event.preventDefault();
@@ -37,6 +38,7 @@ export function useShortcuts(handlers: ShortcutHandlers) {
         '/': openPalette,
         '?': showShortcuts,
         c: createTask,
+        t: openTimer,
       };
       const action = actions[key];
       if (!action || isBusyElsewhere(event)) return;

@@ -16,6 +16,7 @@
     "@zensuite/contracts": "workspace:*",
     "@zensuite/db": "workspace:*",
     "@zensuite/integrations": "workspace:*",
+    "drizzle-orm": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }

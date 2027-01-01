@@ -2,6 +2,7 @@
 import { Redis } from 'ioredis';
 import { pino } from 'pino';
 import { connectDatabase } from '@zensuite/db';
+import { createPublisher } from '@zensuite/integrations/live';
 import { S3Storage } from '@zensuite/integrations/storage';
 import { readConfiguration } from './configuration.ts';
 import { scheduleMaintenance, startMaintenanceWorker } from './jobs/maintenance-queue.ts';
@@ -22,6 +23,7 @@ await scheduleMaintenance(redis);
 const worker = startMaintenanceWorker(redis, {
   database: connection.database,
   storage: new S3Storage(configuration.storage),
+  publish: createPublisher(redis, log),
 });
 worker.on('completed', (job, result) => log.info({ job: job.name, result }, 'Job completed'));
 worker.on('failed', (job, error) => log.error({ job: job?.name, err: error }, 'Job failed'));

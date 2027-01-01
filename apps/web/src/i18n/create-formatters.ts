@@ -12,6 +12,7 @@ export function createFormatters(locale: Locale, timeZone: string) {
     timeStyle: 'short',
     timeZone,
   });
+  const time = new Intl.DateTimeFormat(locale, { timeStyle: 'short', timeZone });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone });
   // Plan dates have no time, so they are the same day everywhere.
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -34,6 +35,7 @@ export function createFormatters(locale: Locale, timeZone: string) {
 
   return {
     dateTime: (instant: string) => dateTime.format(new Date(instant)),
+    time: (instant: string) => time.format(new Date(instant)),
     /** For plan dates, written as `2026-03-31`. */
     day: (planDate: string) => day.format(new Date(planDate)),
     shortDay: (planDate: string) => shortDay.format(new Date(planDate)),

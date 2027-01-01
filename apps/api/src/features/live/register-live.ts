@@ -1,9 +1,9 @@
 /** Connects live messages to open browsers for as long as the server runs. */
 import websocket from '@fastify/websocket';
 import type { FastifyInstance } from 'fastify';
+import { createPublisher, subscribeToMessages } from '@zensuite/integrations/live';
 import type { ServerDependencies } from '../../server-dependencies.ts';
 import { LiveConnections } from './live-connections.ts';
-import { createPublisher, subscribeToMessages } from './live-messages.ts';
 
 /** Browsers never send anything, so even a small message is a mistake or an attack. */
 const MAXIMUM_MESSAGE_BYTES = 1024;

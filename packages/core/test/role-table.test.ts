@@ -56,6 +56,10 @@ const table: TableRow[] = [
     { admin: nothing, hr: nothing, manager: ['directReport'], member: nothing },
   ],
   [
+    'manage_time_settings',
+    { admin: everySubject, hr: everySubject, manager: nothing, member: nothing },
+  ],
+  [
     'view_time_reports',
     {
       admin: everySubject,

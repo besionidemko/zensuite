@@ -29,6 +29,7 @@ const firstPage = { limit: 50 };
 const emptyStorage: FileStorage = {
   createUpload: () => Promise.reject(new Error('Not used here.')),
   createDownload: () => Promise.reject(new Error('Not used here.')),
+  save: () => Promise.reject(new Error('Not used here.')),
   describe: () => Promise.resolve(undefined),
   remove: () => Promise.resolve(),
 };

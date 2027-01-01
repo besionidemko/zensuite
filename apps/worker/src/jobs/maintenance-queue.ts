@@ -1,36 +1,52 @@
 /** The queue for regular housekeeping, and the schedule of each job in it. */
 import { Queue, Worker, type ConnectionOptions } from 'bullmq';
-import type { FileStorage } from '@zensuite/contracts';
+import type { FileStorage, LiveMessage } from '@zensuite/contracts';
 import {
   deleteExpiredSessions,
+  processWaitingExports,
   purgeTrash,
   removeAbandonedUploads,
+  removeOldExports,
+  sendTimeReminders,
   takeSprintSnapshots,
 } from '@zensuite/core';
 import type { Database } from '@zensuite/db';
 
 const QUEUE_NAME = 'maintenance';
-const MINUTE = 60 * 1000;
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const jobSchedules = {
   'delete-expired-sessions': { every: HOUR },
+  // Often, because someone waits for the file.
+  'process-exports': { every: 15 * SECOND },
   'purge-trash': { every: DAY },
   'remove-abandoned-uploads': { every: DAY },
+  'remove-old-exports': { every: DAY },
+  // Everyone is reminded in the morning of their own time zone.
+  'send-time-reminders': { every: 10 * MINUTE },
   // Often, so the last snapshot of a day is close to how the day ended.
   'take-sprint-snapshots': { every: 10 * MINUTE },
 };
 type MaintenanceJobName = keyof typeof jobSchedules;
 
-export type MaintenanceDependencies = { database: Database; storage: FileStorage };
+export type MaintenanceDependencies = {
+  database: Database;
+  storage: FileStorage;
+  publish: (message: LiveMessage) => void;
+};
 type JobHandler = (dependencies: MaintenanceDependencies) => Promise<unknown>;
 
 /** What a handler returns is written to the log when the job is done. */
 const jobHandlers: Record<MaintenanceJobName, JobHandler> = {
   'delete-expired-sessions': ({ database }) => deleteExpiredSessions(database),
+  'process-exports': (dependencies) => processWaitingExports(dependencies),
   'purge-trash': ({ database, storage }) => purgeTrash(database, storage),
   'remove-abandoned-uploads': ({ database, storage }) => removeAbandonedUploads(database, storage),
+  'remove-old-exports': ({ database, storage }) => removeOldExports(database, storage),
+  'send-time-reminders': ({ database, publish }) => sendTimeReminders(database, publish),
   'take-sprint-snapshots': ({ database }) => takeSprintSnapshots(database),
 };
 
