@@ -129,3 +129,27 @@ test('weeks are filled by keyboard, and reports and files agree with them', asyn
   await expect(page.getByRole('list', { name: 'My exports' }).getByText('Ready')).toHaveCount(3);
   await lead.close();
 });
+
+for (const { screen, width, hasTouch } of [
+  { screen: 'a narrow window', width: 800, hasTouch: false },
+  { screen: 'a tablet', width: 800, hasTouch: true },
+  { screen: 'a phone', width: 375, hasTouch: true },
+]) {
+  test(`the longest time fits in a cell on ${screen}`, async ({ browser }) => {
+    const context = await browser.newContext({
+      storageState: signedInAs.planner,
+      viewport: { width, height: 800 },
+      hasTouch,
+      isMobile: hasTouch,
+    });
+    const page = await context.newPage();
+    await page.goto('/timesheet');
+    const field = grid(page).getByRole('textbox').filter({ visible: true }).first();
+    await field.fill('23h 59m');
+    const hiddenWidth = await field.evaluate((input) => input.scrollWidth - input.clientWidth);
+    expect(hiddenWidth).toBe(0);
+    // Nothing is saved.
+    await field.press('Escape');
+    await context.close();
+  });
+}
