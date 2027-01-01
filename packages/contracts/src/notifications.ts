@@ -1,14 +1,17 @@
-/** Messages about tasks that concern a person. */
+/** Messages about tasks, weeks and exports that concern a person. */
 import * as z from 'zod';
 import { pageOf } from './pagination.ts';
-import { personReferenceSchema } from './shared-fields.ts';
+import { personReferenceSchema, planDateSchema } from './shared-fields.ts';
 import { notificationKinds } from './work-values.ts';
 
 export const notificationSchema = z.object({
   id: z.uuid(),
   kind: z.enum(notificationKinds),
-  actor: personReferenceSchema,
-  task: z.object({ key: z.string(), title: z.string() }),
+  /** Nobody when ZenSuite itself sends it, as with reminders. */
+  actor: personReferenceSchema.nullable(),
+  task: z.object({ key: z.string(), title: z.string() }).nullable(),
+  /** The first day of the week it is about. */
+  weekStart: planDateSchema.nullable(),
   createdAt: z.iso.datetime(),
   isRead: z.boolean(),
 });

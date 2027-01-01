@@ -76,7 +76,20 @@ export type RelationKind = (typeof relationKinds)[number];
 export const reactionNames = ['thumbs_up', 'heart', 'celebrate', 'eyes', 'check'] as const;
 export type ReactionName = (typeof reactionNames)[number];
 
-export const notificationKinds = ['assigned', 'mentioned', 'commented', 'status_changed'] as const;
+export const notificationKinds = [
+  'assigned',
+  'mentioned',
+  'commented',
+  'status_changed',
+  'timesheet_due',
+  'timesheet_approved',
+  'timesheet_rejected',
+  'correction_approved',
+  'correction_rejected',
+  'approvals_waiting',
+  'export_ready',
+  'export_failed',
+] as const;
 export type NotificationKind = (typeof notificationKinds)[number];
 
 export const taskViews = ['board', 'list', 'backlog', 'timeline', 'calendar'] as const;

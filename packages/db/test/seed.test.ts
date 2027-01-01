@@ -6,6 +6,7 @@ import {
   sprintReports,
   sprints,
   tasks,
+  timesheets,
   users,
   type DatabaseConnection,
 } from '../src/index.ts';
@@ -21,11 +22,10 @@ beforeAll(async () => {
 afterAll(() => connection.close());
 
 it('adds everyone once, with only the chief executive lacking a manager', async () => {
-  expect(await seedDatabase(connection.database)).toEqual({
-    people: samplePeople.length,
-    projects: sampleProjects.length,
-  });
-  expect(await seedDatabase(connection.database)).toEqual({ people: 0, projects: 0 });
+  const { weeks, ...added } = await seedDatabase(connection.database);
+  expect(added).toEqual({ people: samplePeople.length, projects: sampleProjects.length });
+  expect(weeks).toBeGreaterThan(0);
+  expect(await seedDatabase(connection.database)).toEqual({ people: 0, projects: 0, weeks: 0 });
 
   const withoutManager = await connection.database
     .select({ fullName: users.fullName })
@@ -64,6 +64,13 @@ it('assigns work only to people in the project, with something due today', async
   expect(rows).toEqual([]);
   const dueToday = eq(tasks.dueDate, new Date().toISOString().slice(0, 10));
   expect(await connection.database.$count(tasks, dueToday)).toBeGreaterThan(0);
+});
+
+it('records time in weeks of every state', async () => {
+  const { database } = connection;
+  const weeks = await database.select().from(timesheets);
+  const statuses = new Set(weeks.map(({ status }) => status));
+  expect([...statuses].sort()).toEqual(['approved', 'draft', 'rejected', 'submitted']);
 });
 
 it('builds plain email addresses from names with diacritics', () => {

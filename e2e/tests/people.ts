@@ -13,6 +13,9 @@ export const people = {
   losesAccess: 'Luan Meta',
   changesPreferences: 'Nora Zeka',
   signsInAndOut: 'Vesa Morina',
+  recordsTime: 'Dritan Basha',
+  fillsWeeks: 'Çlirim Duka',
+  setsRules: 'Teuta Gashi',
 } as const;
 
 /** Where the setup keeps the signed-in browser state of the shared people. */

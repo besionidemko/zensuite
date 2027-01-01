@@ -1,4 +1,4 @@
-/** First page of the day: my next tasks, running sprints, my projects and what happened. */
+/** First page of the day: my next tasks and hours, what waits for me, and what happened. */
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,7 @@ import { TaskLine } from '../tasks/components/task-line.tsx';
 import { useCreateTask } from '../tasks/create/create-task-context.ts';
 import { HomeSection } from './home-section.tsx';
 import { SprintLinks } from './sprint-links.tsx';
+import { WaitingApprovals, WeekHours } from './time-sections.tsx';
 
 const SHOWN_TASKS = 8;
 const SHOWN_PROJECTS = 6;
@@ -83,6 +84,8 @@ export function HomePage() {
           )}
         </HomeSection>
         <div className="flex flex-col gap-8">
+          <WeekHours />
+          <WaitingApprovals />
           <HomeSection
             title={t('home.sprints')}
             items={sprints.data}

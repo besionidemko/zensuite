@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '../api/current-user.ts';
 import { useLiveUpdates } from '../features/live/use-live-updates.ts';
 import { useShortcuts } from '../features/shortcuts/use-shortcuts.ts';
+import { openTimer } from '../features/timer/open-timer.ts';
 import { useCreateTask } from '../features/tasks/create/create-task-context.ts';
 import { CreateTaskProvider } from '../features/tasks/create/create-task-provider.tsx';
 import { useApplyPreferences } from '../preferences/use-apply-preferences.ts';
@@ -43,6 +44,7 @@ function Overlays({ open, onOpen }: { open: Overlay; onOpen: (overlay: Overlay) 
     openPalette: () => onOpen('palette'),
     showShortcuts: () => onOpen('shortcuts'),
     createTask: () => createTask(),
+    openTimer,
   });
   return (
     <Suspense>

@@ -16,6 +16,14 @@ The role table of the specification is data in [`role-permissions.ts`](../packag
 - People outside a project get "not found", never "not allowed", so they do not learn that it exists.
 - Task keys, search results, live updates, notifications and file addresses all go through the same check.
 
+## Time
+
+- Everyone records their own time and sees it in reports. Nobody else can change it.
+- A manager approves the weeks and corrections of their direct reports. For people without an active manager, the fallback approver of the time settings does.
+- Someone else's week is "not found" for anyone who does not approve it, also for Admins and HR, who see its hours in reports.
+- In reports, Admins and HR see everyone. Managers see their direct reports. Whoever leads a project sees all time spent on it, but not the working hours of the people.
+- Admins and HR change working hours, holidays and the other time settings.
+
 ## Changing the table
 
 1. Change the cell in `role-permissions.ts` and the expected value in `role-table.test.ts`.

@@ -26,16 +26,16 @@ Redis queues ─> worker ──────────┘     └──> contra
 | 1   | Foundation         | Monorepo, CI, database, design system, sign-in, roles, audit log | none                    |
 | 2   | Projects and tasks | Projects, workflow, task views, realtime, search, palette, files | 1                       |
 | 3   | Sprints            | Planning, capacity, snapshots, charts, closing                   | 2                       |
-| 4   | Azure DevOps       | Import wizard, Repos, Pipelines                                  | 2, 3                    |
-| 5   | Timesheets         | Timer, weekly grid, approvals, reports, exports                  | 2                       |
-| 6   | HR and leave       | Employee records, leave, calendar, offboarding                   | 5                       |
-| 7   | GitHub             | App, webhooks, automations                                       | 4 (shared linking code) |
-| 8   | Slack, Teams       | Shared notification layer, approvals from messages               | 5, 6                    |
-| 9   | Gmail, Outlook     | Linked emails, leave calendar sync                               | 2, 6                    |
-| 10  | MCP server         | Tools, OAuth, scopes                                             | 2, 3, 5                 |
+| 4   | Timesheets         | Timer, weekly grid, approvals, reports, exports                  | 2                       |
+| 5   | HR and leave       | Employee records, leave, calendar, offboarding                   | 4                       |
+| 6   | Azure DevOps       | Import wizard, Repos, Pipelines                                  | 2, 3                    |
+| 7   | GitHub             | App, webhooks, automations                                       | 6 (shared linking code) |
+| 8   | Slack, Teams       | Shared notification layer, approvals from messages               | 4, 5                    |
+| 9   | Gmail, Outlook     | Linked emails, leave calendar sync                               | 2, 5                    |
+| 10  | MCP server         | Tools, OAuth, scopes                                             | 2, 3, 4                 |
 | 11  | Hardening          | Budgets, security review, Helm, Argo CD, backups, docs           | all                     |
 
-Phase 3 computes capacity from working hours. Approved leave and holidays join that calculation in phase 6, when those records exist.
+Phase 3 computes capacity from working hours. Approved leave and holidays join that calculation in phase 5, when those records exist.
 
 ## Data model
 

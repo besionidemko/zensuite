@@ -1,6 +1,7 @@
 /** Puts one entry of a task's history into words. */
 import type { TFunction } from 'i18next';
 import {
+  formatDuration,
   taskPriorities,
   taskTypes,
   type ActivityEntry,
@@ -8,7 +9,6 @@ import {
 } from '@zensuite/contracts';
 import { oneOf } from '../../../one-of.ts';
 import type { createFormatters } from '../../../i18n/create-formatters.ts';
-import { formatDuration } from './duration.ts';
 
 type Formatters = ReturnType<typeof createFormatters>;
 

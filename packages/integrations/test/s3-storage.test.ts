@@ -36,6 +36,14 @@ describe('uploads', () => {
   });
 });
 
+it('saves a file made on the server, also from a part of a larger buffer', async () => {
+  const made = new TextEncoder().encode(`before ${content}`).subarray('before '.length);
+  await storage.save('made', made, 'text/csv');
+  expect(await storage.describe('made')).toEqual({ size: content.length, contentType: 'text/csv' });
+  const url = await storage.createDownload('made', { fileName: 'made.csv', isInline: false });
+  expect(await (await fetch(url)).text()).toBe(content);
+});
+
 describe('downloads', () => {
   it('need a signature and keep the original file name', async () => {
     await upload('named', content);

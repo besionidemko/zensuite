@@ -1,8 +1,7 @@
 /** Every task that was part of a completed sprint and what became of it. */
 import { useTranslation } from 'react-i18next';
-import type { ReportedTask, SprintOutcome } from '@zensuite/contracts';
+import { formatDuration, type ReportedTask, type SprintOutcome } from '@zensuite/contracts';
 import { Badge } from '@zensuite/ui';
-import { hoursText } from '../measures.ts';
 
 const outcomeTones: Record<SprintOutcome, 'success' | 'warning' | 'neutral'> = {
   completed: 'success',
@@ -29,7 +28,7 @@ function TaskRow({ task }: { task: ReportedTask }) {
       </td>
       <td className={smallColumn}>{task.points}</td>
       <td className={smallColumn}>
-        {task.estimateMinutes !== null && hoursText(task.estimateMinutes)}
+        {task.estimateMinutes !== null && formatDuration(task.estimateMinutes)}
       </td>
       <td className="w-28 text-right">
         <Badge tone={outcomeTones[task.outcome]}>{t(`sprints.outcomes.${task.outcome}`)}</Badge>

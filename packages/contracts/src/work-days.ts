@@ -1,35 +1,54 @@
-/** Calendar days as `YYYY-MM-DD` text, and which of them people work. Free of Zod, for the web app. */
-const DAY = 24 * 60 * 60 * 1000;
-const SUNDAY = 0;
-const SATURDAY = 6;
+/** Calendar days as `YYYY-MM-DD` text, and the weeks they form. Free of Zod, for the web app. */
+import { DAYS_PER_WEEK, type WeekStart } from './time-values.ts';
 
-/** Days begin and end at the same moment for everyone, wherever they are. */
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Sprints begin and end at the same moment for everyone, wherever they are. */
 export const COMPANY_TIME_ZONE = 'Europe/Tirane';
 
-export const MINUTES_PER_WORKDAY = 8 * 60;
+const formatters = new Map<string, Intl.DateTimeFormat>();
 
-const companyDay = new Intl.DateTimeFormat('en-CA', {
-  timeZone: COMPANY_TIME_ZONE,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
+/** The day it is at a moment, for someone in this time zone. */
+export function dayIn(timeZone: string, moment: Date) {
+  let formatter = formatters.get(timeZone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    formatters.set(timeZone, formatter);
+  }
+  return formatter.format(moment);
+}
 
-export const companyDayOf = (moment: Date) => companyDay.format(moment);
+export const companyDayOf = (moment: Date) => dayIn(COMPANY_TIME_ZONE, moment);
 
 /** Counted in UTC, so a change to or from daylight-saving time never adds or loses a day. */
+export function addDays(day: string, count: number) {
+  return new Date(Date.parse(day) + count * DAY).toISOString().slice(0, 10);
+}
+
 export function daysFrom(first: string, last: string): string[] {
   const days: string[] = [];
-  for (let time = Date.parse(first); time <= Date.parse(last); time += DAY) {
-    days.push(new Date(time).toISOString().slice(0, 10));
-  }
+  for (let day = first; day <= last; day = addDays(day, 1)) days.push(day);
   return days;
 }
 
-export function isWorkday(day: string) {
-  const weekday = new Date(day).getUTCDay();
-  return weekday !== SUNDAY && weekday !== SATURDAY;
+/** Position in a week that starts on Monday, which is how working hours are stored. */
+export const weekdayOf = (day: string) =>
+  (new Date(day).getUTCDay() + DAYS_PER_WEEK - 1) % DAYS_PER_WEEK;
+
+const FIRST_WEEKEND_DAY = 5;
+export const isWorkday = (day: string) => weekdayOf(day) < FIRST_WEEKEND_DAY;
+
+const firstWeekday: Record<WeekStart, number> = { monday: 0, saturday: 5, sunday: 6 };
+
+/** The first day of the week that holds this day. */
+export function weekStartOf(day: string, weekStartsOn: WeekStart) {
+  const position = (weekdayOf(day) - firstWeekday[weekStartsOn] + DAYS_PER_WEEK) % DAYS_PER_WEEK;
+  return addDays(day, -position);
 }
 
-export const countWorkdays = (first: string, last: string) =>
-  daysFrom(first, last).filter(isWorkday).length;
+export const weekEndOf = (weekStart: string) => addDays(weekStart, DAYS_PER_WEEK - 1);

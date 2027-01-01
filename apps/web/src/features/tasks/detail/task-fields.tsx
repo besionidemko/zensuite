@@ -1,7 +1,7 @@
 /** The facts about an open task: who, when, how much, and where it belongs. */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ProjectDetail, TaskDetail } from '@zensuite/contracts';
+import { formatDuration, type ProjectDetail, type TaskDetail } from '@zensuite/contracts';
 import { ChoiceField } from '../components/choice-field.tsx';
 import { choiceFieldOf, type ChoiceFieldName } from '../components/choice-fields.ts';
 import { DateField } from '../components/date-field.tsx';
@@ -11,7 +11,6 @@ import { PointsField } from '../components/points-field.tsx';
 import { useTaskOptions } from '../components/use-task-options.tsx';
 import { useFormatters } from '../../../i18n/use-formatters.ts';
 import type { TaskChanges } from '../data/preview-changes.ts';
-import { formatDuration } from './duration.ts';
 import { DurationField } from './duration-field.tsx';
 import { ParentField } from './parent-field.tsx';
 

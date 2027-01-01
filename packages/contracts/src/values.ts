@@ -33,6 +33,15 @@ export const auditActions = [
   'user.deactivated',
   'user.reactivated',
   'user.sessions_ended',
+  'timesheet.approved',
+  'timesheet.rejected',
+  'timesheet.correction_requested',
+  'timesheet.correction_approved',
+  'timesheet.correction_rejected',
+  'time_settings.changed',
+  'work_schedule.changed',
+  'holiday_calendar.changed',
+  'report.exported',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 
@@ -57,6 +66,14 @@ export const errorCodes = [
   'upload_incomplete',
   'sprint_already_active',
   'sprint_completed',
+  'timesheet_locked',
+  'day_too_long',
+  'future_time',
+  'timer_running',
+  'no_approver',
+  'correction_pending',
+  'week_start_in_use',
+  'export_too_large',
   'internal',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];

@@ -43,6 +43,13 @@
       "when": 1798312658236,
       "tag": "0005_sprints",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798737446758,
+      "tag": "0006_time_tracking",
+      "breakpoints": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the phase that delivers it. `[x]` means built and checked. Integration work without live credentials is marked "built, not verified live".
 
-**Current phase:** 1 and 2 are complete. Phase 3 has not started.
+**Current phase:** 1 to 4 are complete. Phase 5 has not started.
 
 ## Rules for every phase
 
@@ -43,7 +43,7 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 ## Phase 2: Projects and tasks
 
 - [x] Projects: name, unique key, description, color, status, client, lead, members, dates, milestones
-- [ ] Linked repos of a project: arrive with Azure Repos in phase 4 and GitHub in phase 7
+- [ ] Linked repos of a project: arrive with Azure Repos in phase 6 and GitHub in phase 7
 - [x] Project roles: Lead, Contributor, Viewer; API tests for the project rows of the role table
 - [x] Configurable workflow; statuses belong to a fixed category; automations and reports use the category
 - [x] Task keys never reused and still resolving after a move
@@ -59,13 +59,13 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 - [x] Realtime over WebSocket through Redis, patching the cache
 - [x] Command palette and shortcuts (`C`, `/`, `?`, arrows, `Enter`), disabled while typing
 - [x] Task side panel with its own URL and a full-page option
-- [x] Home: my tasks and running sprints (later phases add hours, who is off, approvals)
+- [x] Home: my tasks and running sprints (phase 4 added hours and approvals, phase 5 adds who is off)
 - [x] Creating a task needs only a title; undo instead of confirmation; drafts kept
 - [x] Inline editing with optimistic updates and rollback; drag alternatives; screen-reader announcements
 - [x] Optimistic concurrency on edits; 30-day trash for tasks and projects
 - [x] Files: S3-compatible storage, presigned uploads, type and size limits, short-lived URLs, separate origin (checked against SeaweedFS, not against a cloud provider)
 - [x] Rich text sanitized on the server
-- [ ] SSRF guard for user-supplied URLs: arrives in phase 4, the first to request such addresses
+- [ ] SSRF guard for user-supplied URLs: arrives in phase 6, the first to request such addresses
 - [x] In-app notifications
 - [x] Cursor pagination, no N+1 queries, virtualized lists, prefetch on hover
 - [x] _Acceptance:_ two browsers see changes within a second; 500-task board drags at 60 fps and loads within its budget
@@ -81,7 +81,35 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 - [x] Sprint field on tasks, in filters, bulk edit and history; running sprints on Home
 - [x] _Acceptance:_ a sprint is planned, run, closed and reported with correct charts
 
-## Phase 4: Azure DevOps
+## Phase 4: Timesheets
+
+- [x] One running timer per person, in the header, shared between devices; starting another stops the first and says so; `T` shortcut
+- [x] Manual entry; accepts `1h 30m`, `1.5`, `1:30`, `90m`
+- [x] Keyboard-editable weekly grid with totals and copy last week
+- [x] Integer minutes, UTC instants, plain work dates; midnight and daylight-saving handling
+- [x] No overlapping timers, future entries or days over 24 hours; prompt after 10 hours
+- [x] Settings: working hours, holiday calendar, week start, overtime threshold, billable default, fallback approver
+- [x] Draft, submitted, approved, rejected; missing-hours warnings; bulk approval with exceptions first
+- [x] Locked weeks change only by correction request, keeping both values
+- [x] Nobody approves their own; API tests for the timesheet rows of the role table
+- [x] Reminders before the deadline and to approvers
+- [x] Reports by person, project, client, task type and period; XLSX, CSV and PDF exports; large exports in the background
+- [x] _Acceptance:_ a full week goes from timer to locked; export totals match the screen
+
+## Phase 5: HR and leave
+
+- [ ] Employee records, contracts, documents
+- [ ] HR record privacy: 404 for private records, explicit audited Admin grant, reads audited
+- [ ] Org chart from the manager field; cycles rejected
+- [ ] Leave types, allowance, accrual, carry-over, half days, balance before requesting, teammate conflicts
+- [ ] Approved leave updates calendar, capacity and timesheet; cancelling reverses all three
+- [ ] Leave rules and public holidays are data edited by HR
+- [ ] Team calendar
+- [ ] Leaving employees: deactivate, end sessions and tokens, reassign work, keep history
+- [ ] API tests for the HR and leave rows of the role table
+- [ ] _Acceptance:_ approved leave changes calendar, capacity and timesheet; cancelling reverses it
+
+## Phase 6: Azure DevOps
 
 - [ ] Wizard: connect, choose project, map, preview, import, compare
 - [ ] Import items, hierarchy, iterations, area paths, states, points, estimates, completed work, assignees, comments, attachments, tags, relations, linked PRs and commits
@@ -99,34 +127,6 @@ Every requirement in [ZENSUITE_PROMPT.md](ZENSUITE_PROMPT.md), grouped by the ph
 - [ ] Azure Repos linking and automations; merged only when status is `completed`
 - [ ] Pipeline and deployment status on tasks; failure alerts
 - [ ] _Acceptance:_ importing twice from the fake creates no duplicates and the report matches
-
-## Phase 5: Timesheets
-
-- [ ] One running timer per person, in the header, shared between devices; starting another stops the first and says so; `T` shortcut
-- [ ] Manual entry; accepts `1h 30m`, `1.5`, `1:30`, `90m`
-- [ ] Keyboard-editable weekly grid with totals and copy last week
-- [ ] Integer minutes, UTC instants, plain work dates; midnight and daylight-saving handling
-- [ ] No overlapping timers, future entries or days over 24 hours; prompt after 10 hours
-- [ ] Settings: working hours, holiday calendar, week start, overtime threshold, billable default, fallback approver
-- [ ] Draft, submitted, approved, rejected; missing-hours warnings; bulk approval with exceptions first
-- [ ] Locked weeks change only by correction request, keeping both values
-- [ ] Nobody approves their own; API tests for the timesheet rows of the role table
-- [ ] Reminders before the deadline and to approvers
-- [ ] Reports by person, project, client, task type and period; XLSX, CSV and PDF exports; large exports in the background
-- [ ] _Acceptance:_ a full week goes from timer to locked; export totals match the screen
-
-## Phase 6: HR and leave
-
-- [ ] Employee records, contracts, documents
-- [ ] HR record privacy: 404 for private records, explicit audited Admin grant, reads audited
-- [ ] Org chart from the manager field; cycles rejected
-- [ ] Leave types, allowance, accrual, carry-over, half days, balance before requesting, teammate conflicts
-- [ ] Approved leave updates calendar, capacity and timesheet; cancelling reverses all three
-- [ ] Leave rules and public holidays are data edited by HR
-- [ ] Team calendar
-- [ ] Leaving employees: deactivate, end sessions and tokens, reassign work, keep history
-- [ ] API tests for the HR and leave rows of the role table
-- [ ] _Acceptance:_ approved leave changes calendar, capacity and timesheet; cancelling reverses it
 
 ## Phase 7: GitHub
 

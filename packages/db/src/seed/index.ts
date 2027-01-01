@@ -2,6 +2,7 @@
 import type { Database } from '../client.ts';
 import { addSamplePeople } from './sample-people.ts';
 import { addSampleProject } from './add-sample-project.ts';
+import { addSampleTime } from './add-sample-time.ts';
 import { sampleProjects } from './sample-projects/index.ts';
 
 export { sampleEmail, samplePeople } from './sample-people.ts';
@@ -14,5 +15,5 @@ export async function seedDatabase(database: Database) {
   for (const project of sampleProjects) {
     if (await addSampleProject(database, project)) projects += 1;
   }
-  return { people, projects };
+  return { people, projects, weeks: await addSampleTime(database) };
 }

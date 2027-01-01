@@ -7,6 +7,7 @@ import { useAnnounce } from '@zensuite/ui';
 import { currentUserQuery } from '../../api/current-user.ts';
 import { projectQuery, projectsQuery } from '../../api/projects.ts';
 import { SPRINTS_KEY } from '../../api/sprints.ts';
+import { approvalsQuery, TIME_KEY } from '../../api/time.ts';
 import {
   applySavedTask,
   findCachedTask,
@@ -16,6 +17,7 @@ import {
 import { countPendingChanges } from '../tasks/data/task-mutations.ts';
 import { TASK_LISTS_KEY, taskKeyOf, taskQuery } from '../tasks/data/task-queries.ts';
 import { notificationsKey } from '../notifications/notifications-api.ts';
+import { exportsQuery, REPORTS_KEY } from '../../api/reports.ts';
 import { openLiveConnection } from './live-connection.ts';
 
 /** Many changes in a row, such as a bulk edit, cause one refresh of filtered lists. */
@@ -76,6 +78,15 @@ function applyLiveEvent(queryClient: QueryClient, event: LiveEvent, effects: Eve
         SPRINTS_KEY,
         TASK_LISTS_KEY,
       );
+      break;
+    case 'time.changed':
+      invalidate(queryClient, TIME_KEY, REPORTS_KEY);
+      break;
+    case 'approvals.changed':
+      invalidate(queryClient, approvalsQuery.queryKey);
+      break;
+    case 'exports.changed':
+      invalidate(queryClient, exportsQuery.queryKey);
       break;
     case 'notifications.changed':
       invalidate(queryClient, notificationsKey);

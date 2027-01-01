@@ -8,7 +8,17 @@ const WEB_PORT = 4300;
 
 export default defineConfig({
   plugins: [tanstackRouter({ target: 'react', autoCodeSplitting: true }), react(), tailwindcss()],
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // One file instead of dozens. Every page lists the files it needs, which adds up.
+          groups: [{ name: 'start', tags: ['$initial'], test: /node_modules|packages/ }],
+        },
+      },
+    },
+  },
   server: {
     host: process.env.WEB_HOST ?? '127.0.0.1',
     port: Number(process.env.WEB_PORT ?? WEB_PORT),

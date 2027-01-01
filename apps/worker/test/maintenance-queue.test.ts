@@ -8,7 +8,7 @@ import { sessions, users, type DatabaseConnection } from '@zensuite/db';
 import { createTestDatabase } from '@zensuite/db/testing';
 import { scheduleMaintenance, startMaintenanceWorker } from '../src/jobs/maintenance-queue.ts';
 
-const JOB_COUNT = 4;
+const JOB_COUNT = 7;
 
 let container: StartedRedisContainer;
 let redis: Redis;
@@ -30,6 +30,7 @@ const storage: FileStorage = {
   createUpload: () => Promise.reject(new Error('Not used here.')),
   createDownload: () => Promise.reject(new Error('Not used here.')),
   describe: () => Promise.reject(new Error('Not used here.')),
+  save: () => Promise.reject(new Error('Not used here.')),
   remove: () => Promise.resolve(),
 };
 
@@ -50,7 +51,7 @@ it('runs every job as soon as the worker starts', async () => {
 
   await scheduleMaintenance(redis);
   const results = new Map<string, unknown>();
-  const worker = startMaintenanceWorker(redis, { database, storage });
+  const worker = startMaintenanceWorker(redis, { database, storage, publish: () => undefined });
   await new Promise<void>((resolve, reject) => {
     worker.on('completed', (job, value) => {
       results.set(job.name, value);
@@ -60,10 +61,15 @@ it('runs every job as soon as the worker starts', async () => {
   });
   await worker.close();
 
+  // How many are reminded depends on the time of day at which the test runs.
+  expect(results.get('send-time-reminders')).toBeTypeOf('number');
+  results.delete('send-time-reminders');
   expect(Object.fromEntries(results)).toEqual({
     'delete-expired-sessions': 1,
+    'process-exports': 0,
     'purge-trash': { tasks: 0, projects: 0 },
     'remove-abandoned-uploads': 0,
+    'remove-old-exports': 0,
     'take-sprint-snapshots': 0,
   });
   expect(await database.$count(sessions)).toBe(0);

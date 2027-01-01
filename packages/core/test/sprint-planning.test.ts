@@ -1,7 +1,15 @@
 /** Plans and runs sprints: capacity, membership, one at a time, and what counts as added later. */
 import { and, eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { projectMembers, sprintCommitments, tasks, users } from '@zensuite/db';
+import {
+  holidayCalendars,
+  holidays,
+  projectMembers,
+  sprintCommitments,
+  tasks,
+  timeSettings,
+  workSchedules,
+} from '@zensuite/db';
 import {
   createSprint,
   deleteSprint,
@@ -34,7 +42,13 @@ describe('planning', () => {
   it('compares the working time of each person with their estimated tasks', async () => {
     const { database } = connection;
     const contributorId = team.contributor.actor.userId;
-    await database.update(users).set({ minutesPerWorkday: 240 }).where(eq(users.id, contributorId));
+    const [calendar] = await database.insert(holidayCalendars).values({ name: 'Here' }).returning();
+    const calendarId = calendar?.id ?? '';
+    await database.insert(holidays).values({ calendarId, day: '2026-03-03', name: 'Off' });
+    await database.update(timeSettings).set({ holidayCalendarId: calendarId });
+    await database
+      .insert(workSchedules)
+      .values({ userId: contributorId, minutesByWeekday: [240, 240, 240, 240, 240, 0, 0] });
     const sprintId = await addSprint();
     await team.addTask('Estimated', {
       sprintId,
@@ -53,13 +67,13 @@ describe('planning', () => {
     expect(sprint.capacity).toEqual([
       {
         person: { id: contributorId, fullName: 'Cara Contributor' },
-        availableMinutes: 10 * 240,
+        availableMinutes: 9 * 240,
         planned: { points: 5, minutes: 90, tasks: 2 },
         unestimatedTasks: 1,
       },
       {
         person: { id: team.lead.actor.userId, fullName: 'Lena Lead' },
-        availableMinutes: 10 * 480,
+        availableMinutes: 9 * 480,
         planned: { points: 0, minutes: 0, tasks: 0 },
         unestimatedTasks: 0,
       },

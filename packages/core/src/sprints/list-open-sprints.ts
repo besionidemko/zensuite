@@ -1,11 +1,6 @@
 /** The planned and running sprints of a project, with what fits into each per person. */
 import { and, asc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
-import {
-  countWorkdays,
-  type OpenSprint,
-  type PersonCapacity,
-  type WorkAmount,
-} from '@zensuite/contracts';
+import type { OpenSprint, PersonCapacity, WorkAmount } from '@zensuite/contracts';
 import {
   projectMembers,
   sprintCommitments,
@@ -17,6 +12,8 @@ import {
 } from '@zensuite/db';
 import type { ActorContext } from '../context.ts';
 import { openProject } from '../projects/project-access.ts';
+import { availableMinutesOf } from '../time/hours-balance.ts';
+import { loadSchedules, type Schedules } from '../time/schedules.ts';
 import type { SprintRow } from './sprint-access.ts';
 import { isDone, isInScope, noWork, sumOfWork, taskWorkColumns } from './work-amounts.ts';
 
@@ -54,7 +51,7 @@ type PersonWork = Awaited<ReturnType<typeof loadWorkPerPerson>>[number];
 /** Viewers read along and do no work in the project. */
 const loadTeam = (database: Database, projectId: string) =>
   database
-    .select({ id: users.id, fullName: users.fullName, minutesPerWorkday: users.minutesPerWorkday })
+    .select({ id: users.id, fullName: users.fullName })
     .from(projectMembers)
     .innerJoin(users, eq(users.id, projectMembers.userId))
     .where(
@@ -77,14 +74,16 @@ const total = (amounts: readonly WorkAmount[]): WorkAmount =>
     noWork,
   );
 
-/** Leave and public holidays will shorten the available time once those records exist. */
-function capacityOf(sprint: SprintRow, team: Team, work: readonly PersonWork[]): PersonCapacity[] {
-  const workdays = countWorkdays(sprint.startDate, sprint.endDate);
-  const entryFor = (person: { id: string; fullName: string }, minutesPerWorkday: number) => {
+type CapacityFacts = { team: Team; schedules: Schedules; work: readonly PersonWork[] };
+
+/** Working hours without public holidays. Leave will shorten them once those records exist. */
+function capacityOf(sprint: SprintRow, { team, schedules, work }: CapacityFacts): PersonCapacity[] {
+  const period = { first: sprint.startDate, last: sprint.endDate };
+  const entryFor = (person: { id: string; fullName: string }, availableMinutes: number) => {
     const own = work.find(({ assigneeId }) => assigneeId === person.id);
     return {
       person: { id: person.id, fullName: person.fullName },
-      availableMinutes: workdays * minutesPerWorkday,
+      availableMinutes,
       planned: own?.scope ?? noWork,
       unestimatedTasks: own?.unestimatedTasks ?? 0,
     };
@@ -97,7 +96,9 @@ function capacityOf(sprint: SprintRow, team: Team, work: readonly PersonWork[]):
       : [],
   );
   return [
-    ...team.map((person) => entryFor(person, person.minutesPerWorkday)),
+    ...team.map((person) =>
+      entryFor(person, availableMinutesOf(schedules.daysOf(person.id, period))),
+    ),
     ...formerMembers.map((person) => entryFor(person, 0)),
   ];
 }
@@ -122,6 +123,15 @@ export async function listOpenSprints(
     database.select().from(sprintCommitments).where(inArray(sprintCommitments.sprintId, sprintIds)),
   ]);
 
+  const schedules = await loadSchedules(
+    database,
+    team.map(({ id }) => id),
+    {
+      first: rows.map(({ startDate }) => startDate).reduce((one, two) => (one < two ? one : two)),
+      last: rows.map(({ endDate }) => endDate).reduce((one, two) => (one > two ? one : two)),
+    },
+  );
+
   return rows.filter(isOpen).map((sprint) => {
     const { id, name, goal, status, startDate, endDate, version } = sprint;
     const own = work.filter(({ sprintId }) => sprintId === id);
@@ -132,7 +142,7 @@ export async function listOpenSprints(
       done: total(own.map(({ done }) => done)),
       committed: isActive ? sumOfWork(commitments.filter(({ sprintId }) => sprintId === id)) : null,
       addedTasks: isActive ? own.reduce((sum, { addedTasks }) => sum + addedTasks, 0) : 0,
-      capacity: capacityOf(sprint, team, own),
+      capacity: capacityOf(sprint, { team, schedules, work: own }),
       unassigned: own.find(({ assigneeId }) => assigneeId === null)?.scope ?? noWork,
     };
   });

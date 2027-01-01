@@ -7,7 +7,11 @@ export type LiveEvent =
   | { type: 'task.removed'; taskKey: string; projectKey: string }
   | { type: 'task.discussion_changed'; taskKey: string }
   | { type: 'project.changed'; projectKey: string }
-  | { type: 'notifications.changed' };
+  | { type: 'notifications.changed' }
+  /** The person's timer or one of their weeks. */
+  | { type: 'time.changed' }
+  | { type: 'approvals.changed' }
+  | { type: 'exports.changed' };
 
 /** Who receives an event. The API adds everyone allowed to see every project. */
 export type LiveAudience = { projectId: string } | { userId: string };

@@ -15,12 +15,17 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppMyWorkRouteImport } from './routes/_app/my-work'
 import { Route as AppPeopleRouteImport } from './routes/_app/people'
+import { Route as AppReportsRouteImport } from './routes/_app/reports'
+import { Route as AppTimesheetRouteImport } from './routes/_app/timesheet'
+import { Route as AppApprovalsIndexRouteImport } from './routes/_app/approvals/index'
 import { Route as AppProjectsIndexRouteImport } from './routes/_app/projects/index'
 import { Route as AppProjectsProjectKeyRouteImport } from './routes/_app/projects/$projectKey'
 import { Route as AppSettingsAuditLogRouteImport } from './routes/_app/settings/audit-log'
 import { Route as AppSettingsPreferencesRouteImport } from './routes/_app/settings/preferences'
+import { Route as AppSettingsTimeRouteImport } from './routes/_app/settings/time'
 import { Route as AppSettingsUsersRouteImport } from './routes/_app/settings/users'
 import { Route as AppTasksTaskKeyRouteImport } from './routes/_app/tasks/$taskKey'
+import { Route as AppApprovalsPersonIdDayRouteImport } from './routes/_app/approvals/$personId/$day'
 import { Route as AppProjectsProjectKeyIndexRouteImport } from './routes/_app/projects/$projectKey/index'
 import { Route as AppProjectsProjectKeyBacklogRouteImport } from './routes/_app/projects/$projectKey/backlog'
 import { Route as AppProjectsProjectKeyBoardRouteImport } from './routes/_app/projects/$projectKey/board'
@@ -61,6 +66,21 @@ const AppPeopleRoute = AppPeopleRouteImport.update({
   path: '/people',
   getParentRoute: () => AppRoute,
 } as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTimesheetRoute = AppTimesheetRouteImport.update({
+  id: '/timesheet',
+  path: '/timesheet',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsIndexRoute = AppApprovalsIndexRouteImport.update({
+  id: '/approvals/',
+  path: '/approvals/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProjectsIndexRoute = AppProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -81,6 +101,11 @@ const AppSettingsPreferencesRoute = AppSettingsPreferencesRouteImport.update({
   path: '/settings/preferences',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsTimeRoute = AppSettingsTimeRouteImport.update({
+  id: '/settings/time',
+  path: '/settings/time',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsUsersRoute = AppSettingsUsersRouteImport.update({
   id: '/settings/users',
   path: '/settings/users',
@@ -89,6 +114,11 @@ const AppSettingsUsersRoute = AppSettingsUsersRouteImport.update({
 const AppTasksTaskKeyRoute = AppTasksTaskKeyRouteImport.update({
   id: '/tasks/$taskKey',
   path: '/tasks/$taskKey',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsPersonIdDayRoute = AppApprovalsPersonIdDayRouteImport.update({
+  id: '/approvals/$personId/$day',
+  path: '/approvals/$personId/$day',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProjectsProjectKeyIndexRoute =
@@ -158,12 +188,17 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/my-work': typeof AppMyWorkRoute
   '/people': typeof AppPeopleRoute
+  '/reports': typeof AppReportsRoute
+  '/timesheet': typeof AppTimesheetRoute
   '/projects/$projectKey': typeof AppProjectsProjectKeyRouteWithChildren
   '/settings/audit-log': typeof AppSettingsAuditLogRoute
   '/settings/preferences': typeof AppSettingsPreferencesRoute
+  '/settings/time': typeof AppSettingsTimeRoute
   '/settings/users': typeof AppSettingsUsersRoute
   '/tasks/$taskKey': typeof AppTasksTaskKeyRoute
+  '/approvals/': typeof AppApprovalsIndexRoute
   '/projects/': typeof AppProjectsIndexRoute
+  '/approvals/$personId/$day': typeof AppApprovalsPersonIdDayRoute
   '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRoute
   '/projects/$projectKey/calendar': typeof AppProjectsProjectKeyCalendarRoute
@@ -180,12 +215,17 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/my-work': typeof AppMyWorkRoute
   '/people': typeof AppPeopleRoute
+  '/reports': typeof AppReportsRoute
+  '/timesheet': typeof AppTimesheetRoute
   '/': typeof AppIndexRoute
   '/settings/audit-log': typeof AppSettingsAuditLogRoute
   '/settings/preferences': typeof AppSettingsPreferencesRoute
+  '/settings/time': typeof AppSettingsTimeRoute
   '/settings/users': typeof AppSettingsUsersRoute
   '/tasks/$taskKey': typeof AppTasksTaskKeyRoute
+  '/approvals': typeof AppApprovalsIndexRoute
   '/projects': typeof AppProjectsIndexRoute
+  '/approvals/$personId/$day': typeof AppApprovalsPersonIdDayRoute
   '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRoute
   '/projects/$projectKey/calendar': typeof AppProjectsProjectKeyCalendarRoute
@@ -204,13 +244,18 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/_app/my-work': typeof AppMyWorkRoute
   '/_app/people': typeof AppPeopleRoute
+  '/_app/reports': typeof AppReportsRoute
+  '/_app/timesheet': typeof AppTimesheetRoute
   '/_app/': typeof AppIndexRoute
   '/_app/projects/$projectKey': typeof AppProjectsProjectKeyRouteWithChildren
   '/_app/settings/audit-log': typeof AppSettingsAuditLogRoute
   '/_app/settings/preferences': typeof AppSettingsPreferencesRoute
+  '/_app/settings/time': typeof AppSettingsTimeRoute
   '/_app/settings/users': typeof AppSettingsUsersRoute
   '/_app/tasks/$taskKey': typeof AppTasksTaskKeyRoute
+  '/_app/approvals/': typeof AppApprovalsIndexRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
+  '/_app/approvals/$personId/$day': typeof AppApprovalsPersonIdDayRoute
   '/_app/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/_app/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRoute
   '/_app/projects/$projectKey/calendar': typeof AppProjectsProjectKeyCalendarRoute
@@ -230,12 +275,17 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/my-work'
     | '/people'
+    | '/reports'
+    | '/timesheet'
     | '/projects/$projectKey'
     | '/settings/audit-log'
     | '/settings/preferences'
+    | '/settings/time'
     | '/settings/users'
     | '/tasks/$taskKey'
+    | '/approvals/'
     | '/projects/'
+    | '/approvals/$personId/$day'
     | '/projects/$projectKey/backlog'
     | '/projects/$projectKey/board'
     | '/projects/$projectKey/calendar'
@@ -252,12 +302,17 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/my-work'
     | '/people'
+    | '/reports'
+    | '/timesheet'
     | '/'
     | '/settings/audit-log'
     | '/settings/preferences'
+    | '/settings/time'
     | '/settings/users'
     | '/tasks/$taskKey'
+    | '/approvals'
     | '/projects'
+    | '/approvals/$personId/$day'
     | '/projects/$projectKey/backlog'
     | '/projects/$projectKey/board'
     | '/projects/$projectKey/calendar'
@@ -275,13 +330,18 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/_app/my-work'
     | '/_app/people'
+    | '/_app/reports'
+    | '/_app/timesheet'
     | '/_app/'
     | '/_app/projects/$projectKey'
     | '/_app/settings/audit-log'
     | '/_app/settings/preferences'
+    | '/_app/settings/time'
     | '/_app/settings/users'
     | '/_app/tasks/$taskKey'
+    | '/_app/approvals/'
     | '/_app/projects/'
+    | '/_app/approvals/$personId/$day'
     | '/_app/projects/$projectKey/backlog'
     | '/_app/projects/$projectKey/board'
     | '/_app/projects/$projectKey/calendar'
@@ -344,6 +404,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPeopleRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/timesheet': {
+      id: '/_app/timesheet'
+      path: '/timesheet'
+      fullPath: '/timesheet'
+      preLoaderRoute: typeof AppTimesheetRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/approvals/': {
+      id: '/_app/approvals/'
+      path: '/approvals'
+      fullPath: '/approvals/'
+      preLoaderRoute: typeof AppApprovalsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/projects/': {
       id: '/_app/projects/'
       path: '/projects'
@@ -372,6 +453,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsPreferencesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/time': {
+      id: '/_app/settings/time'
+      path: '/settings/time'
+      fullPath: '/settings/time'
+      preLoaderRoute: typeof AppSettingsTimeRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/users': {
       id: '/_app/settings/users'
       path: '/settings/users'
@@ -384,6 +472,13 @@ declare module '@tanstack/react-router' {
       path: '/tasks/$taskKey'
       fullPath: '/tasks/$taskKey'
       preLoaderRoute: typeof AppTasksTaskKeyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/approvals/$personId/$day': {
+      id: '/_app/approvals/$personId/$day'
+      path: '/approvals/$personId/$day'
+      fullPath: '/approvals/$personId/$day'
+      preLoaderRoute: typeof AppApprovalsPersonIdDayRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/projects/$projectKey/': {
@@ -496,25 +591,35 @@ const AppProjectsProjectKeyRouteWithChildren =
 interface AppRouteChildren {
   AppMyWorkRoute: typeof AppMyWorkRoute
   AppPeopleRoute: typeof AppPeopleRoute
+  AppReportsRoute: typeof AppReportsRoute
+  AppTimesheetRoute: typeof AppTimesheetRoute
   AppIndexRoute: typeof AppIndexRoute
   AppProjectsProjectKeyRoute: typeof AppProjectsProjectKeyRouteWithChildren
   AppSettingsAuditLogRoute: typeof AppSettingsAuditLogRoute
   AppSettingsPreferencesRoute: typeof AppSettingsPreferencesRoute
+  AppSettingsTimeRoute: typeof AppSettingsTimeRoute
   AppSettingsUsersRoute: typeof AppSettingsUsersRoute
   AppTasksTaskKeyRoute: typeof AppTasksTaskKeyRoute
+  AppApprovalsIndexRoute: typeof AppApprovalsIndexRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
+  AppApprovalsPersonIdDayRoute: typeof AppApprovalsPersonIdDayRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppMyWorkRoute: AppMyWorkRoute,
   AppPeopleRoute: AppPeopleRoute,
+  AppReportsRoute: AppReportsRoute,
+  AppTimesheetRoute: AppTimesheetRoute,
   AppIndexRoute: AppIndexRoute,
   AppProjectsProjectKeyRoute: AppProjectsProjectKeyRouteWithChildren,
   AppSettingsAuditLogRoute: AppSettingsAuditLogRoute,
   AppSettingsPreferencesRoute: AppSettingsPreferencesRoute,
+  AppSettingsTimeRoute: AppSettingsTimeRoute,
   AppSettingsUsersRoute: AppSettingsUsersRoute,
   AppTasksTaskKeyRoute: AppTasksTaskKeyRoute,
+  AppApprovalsIndexRoute: AppApprovalsIndexRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,
+  AppApprovalsPersonIdDayRoute: AppApprovalsPersonIdDayRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

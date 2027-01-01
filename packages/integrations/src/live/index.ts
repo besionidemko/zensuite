@@ -1,4 +1,4 @@
-/** Carries live messages between all running copies of the API, through Redis. */
+/** Carries live messages from any program to all running copies of the API, through Redis. */
 import type { Redis } from 'ioredis';
 import type { LiveMessage } from '@zensuite/contracts';
 

@@ -193,6 +193,10 @@ function createMemoryStorage() {
     createDownload: (storageKey, { isInline }) =>
       Promise.resolve(`https://files.example/${storageKey}?inline=${String(isInline)}`),
     describe: (storageKey) => Promise.resolve(files.get(storageKey)),
+    save: (storageKey, content, contentType) => {
+      files.set(storageKey, { size: content.length, contentType });
+      return Promise.resolve();
+    },
     remove: (storageKey) => {
       files.delete(storageKey);
       return Promise.resolve();

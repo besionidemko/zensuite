@@ -2,10 +2,13 @@
   "$schema": "https://turborepo.com/schema.json",
   "globalPassThroughEnv": ["DOCKER_HOST", "TESTCONTAINERS_*"],
   "tasks": {
-    "build": { "outputs": ["dist/**"] },
-    "typecheck": {},
-    "test": {},
-    "@zensuite/api#test": { "dependsOn": ["build"] },
+    // Runs nothing. It makes a change in a package count as a change in all that use it.
+    "transit": { "dependsOn": ["^transit"] },
+    "build": { "dependsOn": ["transit"], "outputs": ["dist/**"] },
+    "typecheck": { "dependsOn": ["transit"] },
+    "test": { "dependsOn": ["transit"] },
+    "@zensuite/api#test": { "dependsOn": ["transit", "build"] },
+    "@zensuite/worker#test": { "dependsOn": ["transit", "build"] },
     "dev": { "cache": false, "persistent": true }
   }
 }

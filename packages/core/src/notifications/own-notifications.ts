@@ -1,5 +1,5 @@
 /** The signed-in person's notifications: reading them and marking them as read. */
-import { and, desc, eq, inArray, isNull, lt } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import type { NotificationsPage, PageQuery } from '@zensuite/contracts';
 import { notifications, projects, tasks, users } from '@zensuite/db';
 import type { ActorContext } from '../context.ts';
@@ -7,13 +7,16 @@ import { decodeIdCursor, encodeCursor, toPage } from '../cursor.ts';
 import { visibleProjects } from '../projects/project-access.ts';
 import { taskKeyColumn } from '../tasks/task-key.ts';
 
-/** Leaves out tasks the person can no longer open. */
+/** Leaves out tasks the person can no longer open. Messages about time have no task. */
 function selectOwn(context: ActorContext) {
-  return and(
-    eq(notifications.userId, context.actor.userId),
+  const isTaskOpen = and(
     isNull(tasks.deletedAt),
     isNull(projects.deletedAt),
     visibleProjects(context),
+  );
+  return and(
+    eq(notifications.userId, context.actor.userId),
+    or(isNull(notifications.taskId), isTaskOpen),
   );
 }
 
@@ -28,15 +31,16 @@ export async function listNotifications(
         id: notifications.id,
         kind: notifications.kind,
         actor: { id: users.id, fullName: users.fullName },
-        taskKey: taskKeyColumn,
-        taskTitle: tasks.title,
+        task: { key: taskKeyColumn, title: tasks.title },
+        taskId: notifications.taskId,
+        weekStart: notifications.weekStart,
         createdAt: notifications.createdAt,
         readAt: notifications.readAt,
       })
       .from(notifications)
-      .innerJoin(users, eq(users.id, notifications.actorId))
-      .innerJoin(tasks, eq(tasks.id, notifications.taskId))
-      .innerJoin(projects, eq(projects.id, tasks.projectId))
+      .leftJoin(users, eq(users.id, notifications.actorId))
+      .leftJoin(tasks, eq(tasks.id, notifications.taskId))
+      .leftJoin(projects, eq(projects.id, tasks.projectId))
       .where(
         and(selectOwn(context), cursor ? lt(notifications.id, decodeIdCursor(cursor)) : undefined),
       )
@@ -45,16 +49,16 @@ export async function listNotifications(
     database
       .select({ id: notifications.id })
       .from(notifications)
-      .innerJoin(tasks, eq(tasks.id, notifications.taskId))
-      .innerJoin(projects, eq(projects.id, tasks.projectId))
+      .leftJoin(tasks, eq(tasks.id, notifications.taskId))
+      .leftJoin(projects, eq(projects.id, tasks.projectId))
       .where(and(selectOwn(context), isNull(notifications.readAt))),
   ]);
   const page = toPage(
     rows,
     limit,
-    ({ taskKey, taskTitle, createdAt, readAt, ...row }) => ({
+    ({ task, taskId, createdAt, readAt, ...row }) => ({
       ...row,
-      task: { key: taskKey, title: taskTitle },
+      task: taskId === null ? null : task,
       createdAt: createdAt.toISOString(),
       isRead: readAt !== null,
     }),

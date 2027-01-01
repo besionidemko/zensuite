@@ -1,7 +1,15 @@
 /** Removes for good what has been in the trash for 30 days, and uploads nobody finished. */
-import { and, eq, isNull, lt, or } from 'drizzle-orm';
+import { and, eq, inArray, isNull, lt, notExists, or, sql } from 'drizzle-orm';
 import { TRASH_DAYS, type FileStorage } from '@zensuite/contracts';
-import { attachments, projects, tasks, type Database } from '@zensuite/db';
+import {
+  attachments,
+  correctedCells,
+  projects,
+  runningTimers,
+  tasks,
+  timeEntries,
+  type Database,
+} from '@zensuite/db';
 
 const DAY = 24 * 60 * 60 * 1000;
 const BATCH_SIZE = 500;
@@ -18,9 +26,44 @@ async function removeFiles(
   }
 }
 
+const timeTables = [timeEntries, runningTimers, correctedCells];
+
+/** Reports and approved weeks need to know what time was spent on, so that stays in the trash. */
+const isTaskWithoutTime = (database: Database) =>
+  and(
+    ...timeTables.map((table) =>
+      notExists(
+        database
+          .select({ found: sql`1` })
+          .from(table)
+          .where(eq(table.taskId, tasks.id)),
+      ),
+    ),
+  );
+
+/** Time stays with the project it was recorded in, but also needs a task that moved since. */
+const isProjectWithoutTime = (database: Database) =>
+  and(
+    ...timeTables.map((table) => {
+      const ownTasks = database
+        .select({ id: tasks.id })
+        .from(tasks)
+        .where(eq(tasks.projectId, projects.id));
+      const isInProject = or(eq(table.projectId, projects.id), inArray(table.taskId, ownTasks));
+      return notExists(
+        database
+          .select({ found: sql`1` })
+          .from(table)
+          .where(isInProject),
+      );
+    }),
+  );
+
 export async function purgeTrash(database: Database, storage: FileStorage, now = new Date()) {
   const cutoff = new Date(now.getTime() - TRASH_DAYS * DAY);
-  const isExpired = or(lt(tasks.deletedAt, cutoff), lt(projects.deletedAt, cutoff));
+  const isTaskExpired = and(lt(tasks.deletedAt, cutoff), isTaskWithoutTime(database));
+  const isProjectExpired = and(lt(projects.deletedAt, cutoff), isProjectWithoutTime(database));
+  const isExpired = or(isTaskExpired, isProjectExpired);
 
   const expiredFiles = () =>
     database
@@ -34,8 +77,8 @@ export async function purgeTrash(database: Database, storage: FileStorage, now =
     await removeFiles(database, storage, files);
   }
 
-  const purgedTasks = await database.delete(tasks).where(lt(tasks.deletedAt, cutoff));
-  const purgedProjects = await database.delete(projects).where(lt(projects.deletedAt, cutoff));
+  const purgedTasks = await database.delete(tasks).where(isTaskExpired);
+  const purgedProjects = await database.delete(projects).where(isProjectExpired);
   return { tasks: purgedTasks.rowCount ?? 0, projects: purgedProjects.rowCount ?? 0 };
 }
 
