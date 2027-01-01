@@ -81,9 +81,10 @@ export function WeekCell({ label, minutes, row, column, isDisabled, onChange }: 
       onBlur={save}
       onKeyDown={handleKey}
       className={clsx(
-        'h-control w-full rounded-sm border border-line bg-transparent px-1.5 text-right tabular-nums transition-colors',
+        // Never narrower than the longest time, such as 23h 59m.
+        'h-control w-full min-w-19 rounded-sm border border-line bg-transparent px-1.5 text-right tabular-nums transition-colors',
         'hover:border-line-control focus:border-line-control focus:bg-surface-raised disabled:pointer-events-none disabled:border-transparent',
-        'aria-invalid:border-danger aria-invalid:text-danger-ink pointer-coarse:border-line-control pointer-coarse:text-lg',
+        'aria-invalid:border-danger aria-invalid:text-danger-ink pointer-coarse:min-w-22 pointer-coarse:border-line-control pointer-coarse:text-lg',
       )}
     />
   );

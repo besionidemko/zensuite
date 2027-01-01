@@ -158,7 +158,10 @@ export function WeekGrid({ days, rows, editing }: WeekGridProps) {
         />
       </div>
       <div className="overflow-x-auto">
-        <table aria-label={t('timesheet.grid')} className="w-full tabular-nums md:min-w-3xl">
+        <table
+          aria-label={t('timesheet.grid')}
+          className="w-full tabular-nums md:min-w-4xl md:pointer-coarse:min-w-5xl"
+        >
           <thead>
             <tr className="border-b border-line text-sm text-ink-muted">
               <th scope="col" className="py-1.5 pr-3 text-left align-top font-medium">
